@@ -2,7 +2,7 @@ import { Badge } from "@/components/ui/badge";
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { UserDetailTableRowType } from "@/typesnschemas/types/DataTypes";
 import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
-import { AccountActionMenu } from "./AccountActionMenu";
+import { AccountTableActionMenu } from "./AccountTableActionMenu";
 
 export const AccountUserDetailRow = (props: UserDetailTableRowType) => {
   return (
@@ -33,7 +33,7 @@ export const AccountUserDetailRow = (props: UserDetailTableRowType) => {
         <TableCell className="table_cell_centered">{props.dateJoined}</TableCell>
         <TableCell className="table_cell_centered">{props.lastDateActive}</TableCell>
         <TableCell className="table_cell_centered">
-          <AccountActionMenu />
+          <AccountTableActionMenu />
         </TableCell>
       </TableRow>
     </>

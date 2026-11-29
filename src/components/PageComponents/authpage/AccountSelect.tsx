@@ -16,12 +16,18 @@ export const AccountSelect = ({ control, errors }: AccountSelectType) => {
         <MousePointerClick className="w-5 h-5" />
         Select Account Type
       </Label>
-      <RadioGroup id="accounttype" value={field.value ?? ""} onValueChange={field.onChange} className="flex flex-row justify-center items-center mb-3" disabled>
-        <div className="flex items-center gap-3">
+      <RadioGroup
+        id="accounttype"
+        value={field.value ?? ""}
+        onValueChange={field.onChange}
+        className="flex flex-row justify-center items-center mb-3 space-x-2"
+        disabled
+      >
+        <div className="flex items-center gap-1 cursor-pointer">
           <RadioGroupItem value="learner" id="learner" />
           <Label htmlFor="learner">Learner Account</Label>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-1 cursor-pointer">
           <RadioGroupItem value="tutor" id="tutor" />
           <Label htmlFor="tutor">Tutor Account</Label>
         </div>

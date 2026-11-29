@@ -13,8 +13,10 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import { useState } from "react";
 import { type SubmitHandler, useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 
 export const RandomQuizDialog = () => {
+  const navigate = useNavigate();
   const { setRandomQuizDialogShow } = useLearnerQuizStore();
   const [submitLoading, setSubmitLoading] = useState(false);
 
@@ -30,6 +32,8 @@ export const RandomQuizDialog = () => {
     setTimeout(() => {
       console.log(data);
       setSubmitLoading(false);
+
+      navigate("/userpage/extras/quizflow/e213dw-32dqdw-321213", { replace: false });
     }, 1000);
   };
 

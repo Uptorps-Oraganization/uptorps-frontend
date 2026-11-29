@@ -12,8 +12,8 @@ export const AdminActionLayout = () => {
   const [isNotificationSheetOpen, setIsNotificationSheetOpen] = useState<boolean>(false);
 
   const cleanPath = currentLocation.pathname.replace(/\/$/, "");
-  const isUserAccountPage = matchPath("/adminpage/accountmanagement/activity/:userID", cleanPath);
-  const isQuestionsPage = matchPath("/adminpage/configurations/quizzes/:quizID", cleanPath);
+  const isUserAccountPage = matchPath("/adminpage/extras/activity/:userID", cleanPath);
+  const isQuestionsPage = matchPath("/adminpage/extras/quizzes/:quizID", cleanPath);
 
   return (
     <SidebarProvider className="select-none">

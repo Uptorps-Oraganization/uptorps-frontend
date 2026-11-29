@@ -20,7 +20,7 @@ const triggerConfig = [
   { icon: "deleteQuiz", trigger: "hover" },
 ] as const;
 
-export const QuizActionMenu = () => {
+export const QuizTableActionMenu = () => {
   const navigate = useNavigate();
   const { setQuizDetailDialogOpen, setQuizEditDialogOpen, setQuizDeletionDialogOpen } = useAdminQuizStore();
 
@@ -51,7 +51,11 @@ export const QuizActionMenu = () => {
               <SquarePenIcon className="size-4!" {...editQuiz} /> Edit Quiz
             </DropdownMenuItem>
 
-            <DropdownMenuItem className="text-amber-400" onClick={() => navigate("/adminpage/configurations/quizzes/2d8d44d7-7c5d-4bd7-bf96-1f1d51547ce1")} {...trigger}>
+            <DropdownMenuItem
+              className="text-amber-400"
+              onClick={() => navigate("/adminpage/extras/quizzes/2d8d44d7-7c5d-4bd7-bf96-1f1d51547ce1")}
+              {...trigger}
+            >
               <ArrowUpRight className="size-4!" {...viewQuestion} /> Quiz Questions
             </DropdownMenuItem>
           </DropdownMenuGroup>

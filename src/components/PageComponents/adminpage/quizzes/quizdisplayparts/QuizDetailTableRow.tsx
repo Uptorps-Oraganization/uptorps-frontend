@@ -1,6 +1,6 @@
 import { TableCell, TableRow } from "@/components/ui/table";
 import type { QuizDetailTableRowType } from "@/typesnschemas/types/DataTypes";
-import { QuizActionMenu } from "./QuizActionMenu";
+import { QuizTableActionMenu } from "./QuizTableActionMenu";
 
 export const QuizDetailTableRow = (props: QuizDetailTableRowType) => {
   return (
@@ -14,7 +14,7 @@ export const QuizDetailTableRow = (props: QuizDetailTableRowType) => {
         </TableCell>
         <TableCell className="table_cell_centered">{props.date_created}</TableCell>
         <TableCell className="table_cell_centered">
-          <QuizActionMenu />
+          <QuizTableActionMenu />
         </TableCell>
       </TableRow>
     </>

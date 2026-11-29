@@ -20,7 +20,7 @@ const trig = [
   { icon: "trashIco", trigger: "hover" },
 ] as const;
 
-export const AccountActionMenu = () => {
+export const AccountTableActionMenu = () => {
   const navigate = useNavigate();
   const {
     icon: { activity, configure, trashIco },
@@ -42,7 +42,7 @@ export const AccountActionMenu = () => {
         <DropdownMenuGroup>
           <DropdownMenuLabel>Account Action</DropdownMenuLabel>
 
-          <DropdownMenuItem onClick={() => navigate("/adminpage/accountmanagement/activity/ebd55528-7467-4cc7-815b-7de54c9cf1ff")} {...trigger}>
+          <DropdownMenuItem onClick={() => navigate("/adminpage/extras/activity/ebd55528-7467-4cc7-815b-7de54c9cf1ff")} {...trigger}>
             <ActivityIcon className="size-4!" {...activity} /> Account Activity
           </DropdownMenuItem>
         </DropdownMenuGroup>

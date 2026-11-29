@@ -1,40 +1,41 @@
 import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
-import { AdminActionLayout } from "@/pages/adminpage/AdminActionLayout";
-import { AdminAnalytics } from "@/pages/adminpage/Analytics";
-import { AdminDashboard } from "@/pages/adminpage/Dashboard";
-import { AdminSettings } from "@/pages/adminpage/Settings";
-import { AdminCourses } from "@/pages/adminpage/configurations/Courses";
-import { AdminQuizzes } from "@/pages/adminpage/configurations/Quizzes";
-import { AdminPayouts } from "@/pages/adminpage/finance/Payouts";
-import { AdminRevenue } from "@/pages/adminpage/finance/Revenue";
-import { LearnerReports } from "@/pages/adminpage/reports/LearnerReports";
-import { TutorReports } from "@/pages/adminpage/reports/TutorReports";
-import { AdminUserAccounts } from "@/pages/adminpage/useraccounts/UserAccounts";
-import { AccountPasswordReset } from "@/pages/authpage/AccountPasswordReset";
-import { AccountReset } from "@/pages/authpage/AccountReset";
-import { AccountResetLinkSent } from "@/pages/authpage/AccountResetLinkSent";
-import { AuthLayout } from "@/pages/authpage/AuthLayout";
-import { SignIn } from "@/pages/authpage/SignIn";
-import { SignUp } from "@/pages/authpage/SignUp";
-import { VerificationConfirm } from "@/pages/authpage/VerificationConfirm";
-import { VerificationLinkSent } from "@/pages/authpage/VerificationLinkSent";
-import { LearnerCourses } from "@/pages/userpage/learnerpage/Courses";
-import { LearnerDashboard } from "@/pages/userpage/learnerpage/Dashboard";
-import { LearnerActionLayout } from "@/pages/userpage/learnerpage/LearnerActionLayout";
-import { LearnerQuizzes } from "@/pages/userpage/learnerpage/Quizzes";
-import { LearnerReferrals } from "@/pages/userpage/learnerpage/Referrals";
-import { LearnerSettings } from "@/pages/userpage/learnerpage/Settings";
-import { LearnerWallet } from "@/pages/userpage/learnerpage/Wallet";
-import { TutorCourses } from "@/pages/userpage/tutorpage/Courses";
-import { TutorDashboard } from "@/pages/userpage/tutorpage/Dashboard";
-import { TutorQuizzes } from "@/pages/userpage/tutorpage/Quizzes";
-import { TutorSettings } from "@/pages/userpage/tutorpage/Settings";
-import { TutorActionLayout } from "@/pages/userpage/tutorpage/TutorActionLayout";
-import { TutorWallet } from "@/pages/userpage/tutorpage/Wallet";
+import { AdminActionLayout } from "@/pages/admin/AdminActionLayout";
+import { AdminAnalytics } from "@/pages/admin/Analytics";
+import { AdminDashboard } from "@/pages/admin/Dashboard";
+import { AdminSettings } from "@/pages/admin/Settings";
+import { AdminCourses } from "@/pages/admin/configurations/Courses";
+import { AdminQuizzes } from "@/pages/admin/configurations/Quizzes";
+import { AdminPayouts } from "@/pages/admin/finance/Payouts";
+import { AdminRevenue } from "@/pages/admin/finance/Revenue";
+import { LearnerReports } from "@/pages/admin/reports/LearnerReports";
+import { TutorReports } from "@/pages/admin/reports/TutorReports";
+import { AdminUserAccounts } from "@/pages/admin/useraccounts/UserAccounts";
+import { AccountPasswordReset } from "@/pages/auth/AccountPasswordReset";
+import { AccountReset } from "@/pages/auth/AccountReset";
+import { AccountResetLinkSent } from "@/pages/auth/AccountResetLinkSent";
+import { AuthLayout } from "@/pages/auth/AuthLayout";
+import { SignIn } from "@/pages/auth/SignIn";
+import { SignUp } from "@/pages/auth/SignUp";
+import { VerificationConfirm } from "@/pages/auth/VerificationConfirm";
+import { VerificationLinkSent } from "@/pages/auth/VerificationLinkSent";
+import { AdminQuizQuestionsViewPage } from "@/pages/extras/admin/QuizQuestionsViewPage";
+import { UserAccountActivity } from "@/pages/extras/admin/UserAccountActivity";
+import { QuizFlowDisplay } from "@/pages/extras/learner/QuizFlowDisplay";
+import { LearnerCourses } from "@/pages/learner/Courses";
+import { LearnerDashboard } from "@/pages/learner/Dashboard";
+import { LearnerActionLayout } from "@/pages/learner/LearnerActionLayout";
+import { LearnerQuizzes } from "@/pages/learner/Quizzes";
+import { LearnerReferrals } from "@/pages/learner/Referrals";
+import { LearnerSettings } from "@/pages/learner/Settings";
+import { LearnerWallet } from "@/pages/learner/Wallet";
+import { TutorCourses } from "@/pages/tutor/Courses";
+import { TutorDashboard } from "@/pages/tutor/Dashboard";
+import { TutorQuizzes } from "@/pages/tutor/Quizzes";
+import { TutorSettings } from "@/pages/tutor/Settings";
+import { TutorActionLayout } from "@/pages/tutor/TutorActionLayout";
+import { TutorWallet } from "@/pages/tutor/Wallet";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
-import { AdminQuizQuestionsViewPage } from "./pages/adminpage/configurations/QuizQuestionsViewPage";
-import { UserAccountActivity } from "./pages/adminpage/useraccounts/UserAccountActivity";
 
 function App() {
   return (
@@ -44,7 +45,7 @@ function App() {
         <Routes>
           <Route index element={<LandingPage />} />
 
-          <Route path="/auth" element={<AuthLayout />}>
+          <Route path="auth" element={<AuthLayout />}>
             {/* <Route element={<RememberAuthState />}> */}
             <Route path="signup" element={<SignUp />} />
             <Route path="signin" element={<SignIn />} />
@@ -57,22 +58,18 @@ function App() {
             <Route path="passwordreset/:resetlink" element={<AccountPasswordReset />} />
           </Route>
 
-          <Route path="/adminpage" element={<AdminActionLayout />}>
+          <Route path="adminpage" element={<AdminActionLayout />}>
             <Route index element={<Navigate to="dashboard" replace />} />
             {/* <Route element={<ProtectedRoutes />}> */}
             <Route path="dashboard" element={<AdminDashboard />} />
 
-            <Route path="accountmanagement">
-              <Route index element={<AdminUserAccounts />} />
-              <Route path="activity/:userID" element={<UserAccountActivity />} />
-            </Route>
+            <Route path="accountmanagement" element={<AdminUserAccounts />} />
 
             <Route path="analytics" element={<AdminAnalytics />} />
 
             <Route path="configurations">
               <Route path="courses" element={<AdminCourses />} />
               <Route path="quizzes" element={<AdminQuizzes />} />
-              <Route path="quizzes/:quizID" element={<AdminQuizQuestionsViewPage />} />
             </Route>
 
             <Route path="finance">
@@ -86,10 +83,16 @@ function App() {
             </Route>
 
             <Route path="settings" element={<AdminSettings />} />
+
+            <Route path="extras">
+              <Route path="activity/:userID" element={<UserAccountActivity />} />
+              <Route path="quizzes/:quizID" element={<AdminQuizQuestionsViewPage />} />
+            </Route>
+
             {/* </Route> */}
           </Route>
 
-          <Route path="/userpage">
+          <Route path="userpage">
             <Route index element={<Navigate to="/auth/signin" replace />} />
 
             <Route path="learneractionpage" element={<LearnerActionLayout />}>
@@ -102,6 +105,7 @@ function App() {
               <Route path="referrals" element={<LearnerReferrals />} />
               <Route path="wallet" element={<LearnerWallet />} />
               <Route path="settings" element={<LearnerSettings />} />
+
               {/* </Route> */}
             </Route>
 
@@ -115,6 +119,10 @@ function App() {
               <Route path="wallet" element={<TutorWallet />} />
               <Route path="settings" element={<TutorSettings />} />
               {/* </Route> */}
+            </Route>
+
+            <Route path="extras">
+              <Route path="quizflow/:attemptID" element={<QuizFlowDisplay />} />
             </Route>
           </Route>
         </Routes>
