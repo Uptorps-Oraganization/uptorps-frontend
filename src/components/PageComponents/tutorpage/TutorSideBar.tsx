@@ -1,20 +1,16 @@
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
 import { tutorMenuOptions } from "@/lib/data";
-import { Moon, Settings, Sun } from "@animateicons/react/lucide";
+import { Settings } from "@animateicons/react/lucide";
 import { UserLock } from "lucide-react";
 import { SidebarAccountHeader } from "../sharedcomponents/SidebarAccountHeader";
 import { SidebarLogOutButton } from "../sharedcomponents/sidebarunits/SidebarLogOutButton";
 import { SidebarMenuButtonWithIcon } from "../sharedcomponents/sidebarunits/SidebarMenuButtonWithIcon";
 
 export const TutorSideBar = () => {
-  const { theme, setTheme } = useTheme();
-
   return (
     <Sidebar collapsible="icon" className="text-primary-foreground!">
       <SidebarHeader className="p-2 mt-2 text-primary-foreground!">
         <SidebarAccountHeader
-          theme={theme}
           headerImgUrl={
             "https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=e8f3f0&skinColor=cfe4de&hairColor=0f3d38&outlineColor=0f3d38&eyebrowsColor=0f3d38&eyesColor=0f3d38&noseColor=0f3d38&mouthColor=0f3d38&frecklesColor=0f3d38&glassesColor=0f3d38&earringsColor=0f3d38&hairAccessoriesColor=0f3d38&flip=horizontal&seed=9fshn2vk"
           }
@@ -49,12 +45,6 @@ export const TutorSideBar = () => {
 
           <SidebarMenuItem>
             <SidebarLogOutButton />
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton className="w-fit!" onClick={() => setTheme(theme == "dark" ? "light" : "dark")}>
-              {theme == "dark" ? <Sun /> : <Moon />}
-            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

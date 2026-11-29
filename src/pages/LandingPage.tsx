@@ -152,7 +152,8 @@ const LandingPage = () => {
                 </article>
 
                 <h2 className="text-sm">
-                  Uptorps integrates teaching, learning and earning into a unified platform. Start your journey to educational and financial inclusion today.
+                  Uptorps integrates teaching, learning and earning into a unified platform. Start your journey to educational and financial inclusion
+                  today.
                 </h2>
 
                 <div className="flex flex-col justify-center md:justify-start items-center md:flex-row mt-5 space-x-0 md:space-x-2 space-y-2 md:space-y-0  pointer-events-auto">
@@ -245,9 +246,14 @@ const LandingPage = () => {
             <p className="w-11/12 lg:w-8/12 py-6 text-xl md:text-3xl text-secondary text-center text-pretty">
               Subscribe to our newsletter to get updates on our features, policies and processes.
             </p>
-            <span className="w-8/12 py-2 text-[14px] text-green-500/90 text-center">Get the latest updates, tips, and exclusive offers delivered to your inbox.</span>
+            <span className="w-8/12 py-2 text-[14px] text-green-500/90 text-center">
+              Get the latest updates, tips, and exclusive offers delivered to your inbox.
+            </span>
 
-            <form onSubmit={handleSubmit(handleNewsletterSub)} className="flex flex-col md:flex-row items-center md:items-start py-3 space-x-0 space-y-2 md:space-x-4 md:space-y-0">
+            <form
+              onSubmit={handleSubmit(handleNewsletterSub)}
+              className="flex flex-col md:flex-row items-center md:items-start py-3 space-x-0 space-y-2 md:space-x-4 md:space-y-0"
+            >
               <div>
                 <InputGroup className="w-85 h-10 border border-green-500">
                   <InputGroupAddon align="inline-end">

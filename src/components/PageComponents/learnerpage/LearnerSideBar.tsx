@@ -1,19 +1,15 @@
 import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
 import { userMenuOptions } from "@/lib/data";
-import { Moon, Settings, Sun, UserLock } from "@animateicons/react/lucide";
+import { Settings, UserLock } from "@animateicons/react/lucide";
 import { SidebarAccountHeader } from "../sharedcomponents/SidebarAccountHeader";
 import { SidebarLogOutButton } from "../sharedcomponents/sidebarunits/SidebarLogOutButton";
 import { SidebarMenuButtonWithIcon } from "../sharedcomponents/sidebarunits/SidebarMenuButtonWithIcon";
 
 export const LearnerSideBar = () => {
-  const { theme, setTheme } = useTheme();
-
   return (
     <Sidebar collapsible="icon" className="text-primary-foreground!">
       <SidebarHeader className="p-2 mt-2">
         <SidebarAccountHeader
-          theme={theme}
           headerImgUrl={
             "https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=d6bd97&skinColor=e9d3b0&hairColor=4a3526&outlineColor=4a3526&eyebrowsColor=4a3526&eyesColor=4a3526&noseColor=4a3526&mouthColor=4a3526&frecklesColor=4a3526&glassesColor=4a3526&earringsColor=4a3526&hairAccessoriesColor=4a3526&seed=62tesywc"
           }
@@ -48,12 +44,6 @@ export const LearnerSideBar = () => {
 
           <SidebarMenuItem>
             <SidebarLogOutButton />
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton className="w-fit!" onClick={() => setTheme(theme == "dark" ? "light" : "dark")}>
-              {theme == "dark" ? <Sun /> : <Moon />}
-            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>

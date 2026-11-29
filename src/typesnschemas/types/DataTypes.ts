@@ -72,7 +72,6 @@ export type TestimonialDataType = {
 };
 
 export type SidebarAccountHeaderType = {
-  theme: Theme;
   headerImgUrl: string;
   accountName: string;
   accountRole: string;
@@ -88,7 +87,7 @@ export type PageAccountHeaderType = {
   accountImgUrl: string;
   accountName: string;
   accountRole: string;
-  notificationToggle: (state: boolean) => void;
+  notificationToggle?: (state: boolean) => void;
 };
 
 export type UserDetailTableRowType = {

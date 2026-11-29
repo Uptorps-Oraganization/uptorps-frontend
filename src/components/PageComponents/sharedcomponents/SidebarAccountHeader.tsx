@@ -1,5 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
+import { useTheme } from "@/contexthandlers/ThemeProvider";
 import type { SidebarAccountHeaderType } from "@/typesnschemas/types/DataTypes";
 import { ShieldUser } from "@animateicons/react/lucide";
 import { CircleUserRoundIcon, LineDotLeftHorizontal, SquareUserRoundIcon } from "lucide-react";
@@ -7,12 +8,14 @@ import { DynamicUptorpLogo } from "./DynamicUptorpLogo";
 import { UserProfileImg } from "./UserProfileImg";
 
 export const SidebarAccountHeader = (props: SidebarAccountHeaderType) => {
+  const { theme } = useTheme();
+
   return (
     <>
       <SidebarMenu className="text-primary-foreground!">
         <SidebarMenuItem>
           <section className="flex flex-row items-center p-0 space-x-2 side_element_collapse">
-            <DynamicUptorpLogo className="size-6" theme={props.theme} />
+            <DynamicUptorpLogo className="size-6" theme={theme} />
             <h1 className="text-[16px] text-primary-foreground font-bold truncate group-data-[collapsible=icon]:hidden">Uptorps</h1>
           </section>
         </SidebarMenuItem>

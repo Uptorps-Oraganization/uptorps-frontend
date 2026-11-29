@@ -1,7 +1,6 @@
-import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSubItem } from "@/components/ui/sidebar";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { Sidebar, SidebarContent, SidebarFooter, SidebarHeader, SidebarMenu, SidebarMenuItem, SidebarMenuSubItem } from "@/components/ui/sidebar";
 import { adminMenuOptions } from "@/lib/data";
-import { Moon, Settings, Sun } from "@animateicons/react/lucide";
+import { Settings } from "@animateicons/react/lucide";
 import { SidebarAccountHeader } from "../sharedcomponents/SidebarAccountHeader";
 import { SidebarLogOutButton } from "../sharedcomponents/sidebarunits/SidebarLogOutButton";
 import { SidebarMenuButtonWithIcon } from "../sharedcomponents/sidebarunits/SidebarMenuButtonWithIcon";
@@ -9,13 +8,10 @@ import { SidebarSubMenuButtonWithIcon } from "../sharedcomponents/sidebarunits/S
 import { CollapsableMenuOption } from "./CollapsableMenuOption";
 
 export const AdminSideBar = () => {
-  const { theme, setTheme } = useTheme();
-
   return (
     <Sidebar collapsible="icon" className="text-primary-foreground!">
       <SidebarHeader className="p-2 mt-2">
         <SidebarAccountHeader
-          theme={theme}
           headerImgUrl={
             "https://api.dicebear.com/10.x/micah/svg?backgroundColor=e3d2b4&baseColor=d8b48c,c19a70,a37e58&hairColor=5a3d28,6b4f35,7d6047&shirtColor=8a6a48,9c7c58&eyebrowsColor=3f2d1e&eyesColor=3f2d1e&mouthColor=3f2d1e&facialHairColor=3f2d1e&eyeShadowColor=f0e2cc&glassesColor=3f2d1e&earringColor=8a6a48&mouthVariant=frown,nervous,pucker,sad,smile,smirk&seed=4t9tlzqh"
           }
@@ -54,15 +50,8 @@ export const AdminSideBar = () => {
           <SidebarMenuItem>
             <SidebarMenuButtonWithIcon name={"Account Settings"} link={"/adminpage/settings"} icon={Settings} />
           </SidebarMenuItem>
-
           <SidebarMenuItem>
             <SidebarLogOutButton />
-          </SidebarMenuItem>
-
-          <SidebarMenuItem>
-            <SidebarMenuButton className="w-fit!" onClick={() => setTheme(theme == "dark" ? "light" : "dark")}>
-              {theme == "dark" ? <Sun /> : <Moon />}
-            </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
