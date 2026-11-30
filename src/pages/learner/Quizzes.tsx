@@ -1,7 +1,7 @@
-import { AvailableQuizzesPanel } from "@/components/PageComponents/learnerpage/quizzes/AvailableQuizzesPanel";
-import { RandomQuizDialog } from "@/components/PageComponents/learnerpage/quizzes/dialogs/RandomQuizDialog";
-import { PendingQuizzesContainer } from "@/components/PageComponents/learnerpage/quizzes/PendingQuizzesContainer";
-import { QuizzesResultDisplayCard } from "@/components/PageComponents/learnerpage/quizzes/quizresultdisplaytable/QuizzesResultDisplayCard";
+import { AvailableQuizzesPanel } from "@/components/PageComponents/learner/quizzes/AvailableQuizzesPanel";
+import { RandomQuizDialog } from "@/components/PageComponents/learner/quizzes/dialogs/RandomQuizDialog";
+import { PendingQuizzesContainer } from "@/components/PageComponents/learner/quizzes/PendingQuizzesContainer";
+import { QuizzesResultDisplayCard } from "@/components/PageComponents/learner/quizzes/quizresultdisplaytable/QuizzesResultDisplayCard";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { Button } from "@/components/ui/button";
 import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
@@ -26,9 +26,17 @@ export const LearnerQuizzes = () => {
           <p className="font-semibold">Quiz Statistcs</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Completed Quizzes"}
+              figure={15}
+              trendicon={CircleDotIcon}
+            />
 
-            <UserStatCard title={"Pending Quizzes"} figure={3} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Pending Quizzes"}
+              figure={3}
+              trendicon={CircleDotIcon}
+            />
           </div>
         </section>
 
@@ -36,7 +44,11 @@ export const LearnerQuizzes = () => {
           <p className="font-semibold">Quiz Actions</p>
 
           <div className="flex flex-row items-center pt-2">
-            <Button onClick={setRandomQuizDialogShow} className="px-6 h-10 max-w-fit" {...triggerProps}>
+            <Button
+              onClick={setRandomQuizDialogShow}
+              className="px-6 h-10 max-w-fit"
+              {...triggerProps}
+            >
               <BrainIcon ref={BrainIconRef} />
               Attempt a Randomized Quiz
             </Button>

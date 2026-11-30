@@ -1,6 +1,6 @@
 import Particles from "@/components/AnimatedComponents/Particles";
-import { FeatureCard } from "@/components/PageComponents/landingpage/FeatureCard";
-import { TestimonialCard } from "@/components/PageComponents/landingpage/TestimonialCard";
+import { FeatureCard } from "@/components/PageComponents/landing/FeatureCard";
+import { TestimonialCard } from "@/components/PageComponents/landing/TestimonialCard";
 import { DynamicUptorpLogo } from "@/components/PageComponents/sharedcomponents/DynamicUptorpLogo";
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";

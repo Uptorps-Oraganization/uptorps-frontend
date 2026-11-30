@@ -7,8 +7,8 @@ import { Spinner } from "@/components/ui/spinner";
 import { displayLongDate } from "@/lib/utils";
 import type { NotificationSheetType } from "@/typesnschemas/types/DataTypes";
 import { useEffect, useState } from "react";
-import { PayoutNotificationCard } from "../adminpage/notifications/PayoutNotificationCard";
-import { ReportNotificationCard } from "../adminpage/notifications/ReportNotificationCard";
+import { PayoutNotificationCard } from "../admin/notifications/PayoutNotificationCard";
+import { ReportNotificationCard } from "../admin/notifications/ReportNotificationCard";
 
 export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationSheetType) => {
   const [currentTime, setCurrentTime] = useState<string>("");
@@ -33,7 +33,10 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
 
   return (
     <>
-      <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+      <Sheet
+        open={isSheetOpen}
+        onOpenChange={setIsSheetOpen}
+      >
         <SheetContent>
           <SheetHeader className="font-semibold text-green-500">Notifications</SheetHeader>
 
@@ -60,7 +63,10 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
 
                   <AccordionContent>
                     <PayoutNotificationCard status={"unread"} />
-                    <ReportNotificationCard roletype={"Learner"} status={"unread"} />
+                    <ReportNotificationCard
+                      roletype={"Learner"}
+                      status={"unread"}
+                    />
                   </AccordionContent>
                 </section>
               </AccordionItem>
@@ -77,7 +83,10 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
 
                   <AccordionContent>
                     <PayoutNotificationCard status={"read"} />
-                    <ReportNotificationCard roletype={"Tutor"} status={"read"} />
+                    <ReportNotificationCard
+                      roletype={"Tutor"}
+                      status={"read"}
+                    />
                   </AccordionContent>
                 </section>
               </AccordionItem>

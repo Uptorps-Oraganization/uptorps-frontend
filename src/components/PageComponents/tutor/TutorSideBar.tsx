@@ -8,7 +8,10 @@ import { SidebarMenuButtonWithIcon } from "../sharedcomponents/sidebarunits/Side
 
 export const TutorSideBar = () => {
   return (
-    <Sidebar collapsible="icon" className="text-primary-foreground!">
+    <Sidebar
+      collapsible="icon"
+      className="text-primary-foreground!"
+    >
       <SidebarHeader className="p-2 mt-2 text-primary-foreground!">
         <SidebarAccountHeader
           headerImgUrl={
@@ -24,13 +27,17 @@ export const TutorSideBar = () => {
         <SidebarMenu>
           {tutorMenuOptions.map((option) => (
             <SidebarMenuItem key={option.name}>
-              <SidebarMenuButtonWithIcon name={option.name} link={option.link} icon={option.icon} />
+              <SidebarMenuButtonWithIcon
+                name={option.name}
+                link={option.link}
+                icon={option.icon}
+              />
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarContent>
 
-      <SidebarFooter className="text-primary-foreground!">
+      <SidebarFooter className="text-primary-foreground! mb-2">
         <SidebarMenu>
           <SidebarMenuItem className="pointer-events-none">
             <SidebarMenuButton tooltip={"Free Account"}>
@@ -40,7 +47,11 @@ export const TutorSideBar = () => {
           </SidebarMenuItem>
 
           <SidebarMenuItem>
-            <SidebarMenuButtonWithIcon name={"Account Settings"} link={"/userpage/tutoractionpage/settings"} icon={Settings} />
+            <SidebarMenuButtonWithIcon
+              name={"Account Settings"}
+              link={"/userpage/tutoractionpage/settings"}
+              icon={Settings}
+            />
           </SidebarMenuItem>
 
           <SidebarMenuItem>

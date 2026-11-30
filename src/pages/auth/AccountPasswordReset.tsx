@@ -1,5 +1,5 @@
-import { AuthMobileHeader } from "@/components/PageComponents/authpage/AuthMobileHeader";
-import { PasswordInputField } from "@/components/PageComponents/authpage/PasswordInputField";
+import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
+import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/statemanagers/AuthStore";
@@ -59,10 +59,27 @@ export const AccountPasswordReset = () => {
 
       <p className="text-sm">Please enter your email to receive account reset link</p>
 
-      <form onSubmit={handleSubmit(handleEmailSubmit)} className="flex flex-col w-75 md:w-85  text-primary space-y-1">
-        <PasswordInputField label="New Password" fieldname="password" register={register} placeholder="Enter new password" required={true} errors={errors} />
+      <form
+        onSubmit={handleSubmit(handleEmailSubmit)}
+        className="flex flex-col w-75 md:w-85  text-primary space-y-1"
+      >
+        <PasswordInputField
+          label="New Password"
+          fieldname="password"
+          register={register}
+          placeholder="Enter new password"
+          required={true}
+          errors={errors}
+        />
 
-        <PasswordInputField label="Confirm New Password" fieldname="confirmpassword" register={register} placeholder="Enter new password again" required={true} errors={errors} />
+        <PasswordInputField
+          label="Confirm New Password"
+          fieldname="confirmpassword"
+          register={register}
+          placeholder="Enter new password again"
+          required={true}
+          errors={errors}
+        />
 
         <Button
           type="submit"

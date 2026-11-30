@@ -1,5 +1,5 @@
-import { ActiveAccountStatCard } from "@/components/PageComponents/adminpage/dashboard/ActiveAccountStatCard";
-import { RevenueChartCard } from "@/components/PageComponents/adminpage/dashboard/RevenueChartCard";
+import { ActiveAccountStatCard } from "@/components/PageComponents/admin/dashboard/ActiveAccountStatCard";
+import { RevenueChartCard } from "@/components/PageComponents/admin/dashboard/RevenueChartCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { CircleDotIcon, TrendingUp } from "@animateicons/react/lucide";
@@ -28,7 +28,13 @@ export const AdminDashboard = () => {
               overallcomment={"Learners for the last 6 months: 1,453"}
             />
 
-            <UserStatCard title={"Total Tutors"} figure={345} trend={"+10.5%"} trendicon={TrendingUp} overallcomment={"Tutors for the last 6 months: 45"} />
+            <UserStatCard
+              title={"Total Tutors"}
+              figure={345}
+              trend={"+10.5%"}
+              trendicon={TrendingUp}
+              overallcomment={"Tutors for the last 6 months: 45"}
+            />
           </div>
         </section>
 
@@ -36,11 +42,27 @@ export const AdminDashboard = () => {
           <p className="font-semibold">Revenue Statistics</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={CircleDotIcon} overallcomment={"All time revenue generated"} />
+            <RevenueStatCard
+              title={"Overall Revenue"}
+              amount={100200}
+              trendicon={CircleDotIcon}
+              overallcomment={"All time revenue generated"}
+            />
 
-            <RevenueStatCard title={"Recent Revenue"} amount={20265} trend={"+1.5%"} trendicon={TrendingUp} overallcomment={"Revenue for the last 6 months"} />
+            <RevenueStatCard
+              title={"Recent Revenue"}
+              amount={20265}
+              trend={"+1.5%"}
+              trendicon={TrendingUp}
+              overallcomment={"Revenue for the last 6 months"}
+            />
 
-            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={CircleDotIcon} overallcomment={"All time successful payouts"} />
+            <RevenueStatCard
+              title={"Total Payouts"}
+              amount={40200}
+              trendicon={CircleDotIcon}
+              overallcomment={"All time successful payouts"}
+            />
           </div>
         </section>
 

@@ -1,8 +1,8 @@
-import { PayoutApprovalDetailDialog } from "@/components/PageComponents/adminpage/finance/payouts/payoutapproval/dialogs/PayoutApprovalDetailDialog";
-import { PayoutApprovalRetryDialog } from "@/components/PageComponents/adminpage/finance/payouts/payoutapproval/dialogs/PayoutApprovalRetryDialog";
-import { PayoutManagementDisplay } from "@/components/PageComponents/adminpage/finance/payouts/PayoutManagementDisplay";
-import { PayoutPendingApprovalDialog } from "@/components/PageComponents/adminpage/finance/payouts/payoutpending/dialogs/PayoutPendingApprovalDialog";
-import { PayoutPendingRejectDialog } from "@/components/PageComponents/adminpage/finance/payouts/payoutpending/dialogs/PayoutPendingRejectDialog";
+import { PayoutApprovalDetailDialog } from "@/components/PageComponents/admin/finance/payouts/payoutapproval/dialogs/PayoutApprovalDetailDialog";
+import { PayoutApprovalRetryDialog } from "@/components/PageComponents/admin/finance/payouts/payoutapproval/dialogs/PayoutApprovalRetryDialog";
+import { PayoutManagementDisplay } from "@/components/PageComponents/admin/finance/payouts/PayoutManagementDisplay";
+import { PayoutPendingApprovalDialog } from "@/components/PageComponents/admin/finance/payouts/payoutpending/dialogs/PayoutPendingApprovalDialog";
+import { PayoutPendingRejectDialog } from "@/components/PageComponents/admin/finance/payouts/payoutpending/dialogs/PayoutPendingRejectDialog";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { usePayoutApprovalStore, usePayoutPendingStore } from "@/statemanagers/adminpagestore/PayoutStore";
 import { CircleDotIcon } from "@animateicons/react/lucide";
@@ -18,11 +18,23 @@ export const AdminPayouts = () => {
           <p className="font-semibold">Payouts Statistics</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Pending Payout Requests"} figure={100} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Pending Payout Requests"}
+              figure={100}
+              trendicon={CircleDotIcon}
+            />
 
-            <UserStatCard title={"Successful Payouts"} figure={9234} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Successful Payouts"}
+              figure={9234}
+              trendicon={CircleDotIcon}
+            />
 
-            <UserStatCard title={"Failed Payouts"} figure={34} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Failed Payouts"}
+              figure={34}
+              trendicon={CircleDotIcon}
+            />
           </div>
         </section>
 

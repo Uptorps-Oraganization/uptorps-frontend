@@ -1,5 +1,5 @@
-import { AuthMobileHeader } from "@/components/PageComponents/authpage/AuthMobileHeader";
-import { TextInputField } from "@/components/PageComponents/authpage/TextInputField";
+import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
+import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/statemanagers/AuthStore";
@@ -57,7 +57,10 @@ export const AccountReset = () => {
 
       <p className="font-bold text-sm md:text-2xl lg:text-4xl">Account Password Reset</p>
 
-      <form onSubmit={handleSubmit(handleEmailSubmit)} className="flex flex-col w-75 md:w-85  text-primary space-y-1">
+      <form
+        onSubmit={handleSubmit(handleEmailSubmit)}
+        className="flex flex-col w-75 md:w-85  text-primary space-y-1"
+      >
         <TextInputField
           type={"email"}
           label="Confirm Account Email"

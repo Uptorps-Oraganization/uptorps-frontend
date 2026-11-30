@@ -1,7 +1,7 @@
-import { DeleteAccountDialog } from "@/components/PageComponents/adminpage/accounts/accountdialogs/DeleteAccountDialog";
-import { SendEmailDialog } from "@/components/PageComponents/adminpage/accounts/accountdialogs/SendEmailDialog";
-import { SuspendAccountDialog } from "@/components/PageComponents/adminpage/accounts/accountdialogs/SuspendAccountDialog";
-import { AccountTransactionDisplayCard } from "@/components/PageComponents/adminpage/accounts/transactions/AccountTransactionDisplayCard";
+import { DeleteAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/DeleteAccountDialog";
+import { SendEmailDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/SendEmailDialog";
+import { SuspendAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/SuspendAccountDialog";
+import { AccountTransactionDisplayCard } from "@/components/PageComponents/extras/admin/usertransactiontable/AccountTransactionDisplayCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
 import { UserProfileImg } from "@/components/PageComponents/sharedcomponents/UserProfileImg";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
@@ -40,17 +40,28 @@ export const UserAccountActivity = () => {
             </section>
 
             <section className="flex flex-row gap-2 pt-3">
-              <Button onClick={setSendEmailOpen} variant="outline">
+              <Button
+                onClick={setSendEmailOpen}
+                variant="outline"
+              >
                 <SendIcon />
                 Send Email
               </Button>
 
-              <Button onClick={setSuspendAccountOpen} className="text-amber-500" variant="outline">
+              <Button
+                onClick={setSuspendAccountOpen}
+                className="text-amber-500"
+                variant="outline"
+              >
                 <BanIcon />
                 Suspend Account
               </Button>
 
-              <Button onClick={setDeleteAccoutOpen} className="text-destructive" variant="outline">
+              <Button
+                onClick={setDeleteAccoutOpen}
+                className="text-destructive"
+                variant="outline"
+              >
                 <Trash2Icon />
                 Delete Account
               </Button>
@@ -62,9 +73,21 @@ export const UserAccountActivity = () => {
           <p className="font-semibold">Activity Summary</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Quizzes Completed"} figure={23} trendicon={BrainIcon} />
-            <UserStatCard title={"Courses Completed"} figure={10} trendicon={GraduationCapIcon} />
-            <UserStatCard title={"Referrals Achieved"} figure={22} trendicon={UserGroupIcon} />
+            <UserStatCard
+              title={"Quizzes Completed"}
+              figure={23}
+              trendicon={BrainIcon}
+            />
+            <UserStatCard
+              title={"Courses Completed"}
+              figure={10}
+              trendicon={GraduationCapIcon}
+            />
+            <UserStatCard
+              title={"Referrals Achieved"}
+              figure={22}
+              trendicon={UserGroupIcon}
+            />
           </div>
         </section>
 
@@ -72,9 +95,21 @@ export const UserAccountActivity = () => {
           <p className="font-semibold">Wallet Summary</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <RevenueStatCard title={"Wallet Balance"} amount={120} trendicon={CircleDotIcon} />
-            <RevenueStatCard title={"Total Earnings"} amount={200} trendicon={CircleDotIcon} />
-            <RevenueStatCard title={"Total Withdrawal"} amount={80} trendicon={CircleDotIcon} />
+            <RevenueStatCard
+              title={"Wallet Balance"}
+              amount={120}
+              trendicon={CircleDotIcon}
+            />
+            <RevenueStatCard
+              title={"Total Earnings"}
+              amount={200}
+              trendicon={CircleDotIcon}
+            />
+            <RevenueStatCard
+              title={"Total Withdrawal"}
+              amount={80}
+              trendicon={CircleDotIcon}
+            />
           </div>
         </section>
 

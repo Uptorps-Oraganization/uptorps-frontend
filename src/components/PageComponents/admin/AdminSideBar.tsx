@@ -45,7 +45,7 @@ export const AdminSideBar = () => {
         </SidebarMenu>
       </SidebarContent>
 
-      <SidebarFooter className="text-primary-foreground!">
+      <SidebarFooter className="text-primary-foreground! mb-2">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButtonWithIcon name={"Account Settings"} link={"/adminpage/settings"} icon={Settings} />

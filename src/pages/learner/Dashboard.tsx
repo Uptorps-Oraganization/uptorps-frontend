@@ -1,7 +1,7 @@
-import { PendingCourseCard } from "@/components/PageComponents/learnerpage/courses/PendingCourseCard";
-import { RecentActivityCard } from "@/components/PageComponents/learnerpage/dashboard/RecentActivityCard";
-import { ReferralNetworkCard } from "@/components/PageComponents/learnerpage/dashboard/ReferralNetworkCard";
-import { PendingQuizCard } from "@/components/PageComponents/learnerpage/quizzes/PendingQuizCard";
+import { PendingCourseCard } from "@/components/PageComponents/learner/courses/PendingCourseCard";
+import { RecentActivityCard } from "@/components/PageComponents/learner/dashboard/RecentActivityCard";
+import { ReferralNetworkCard } from "@/components/PageComponents/learner/dashboard/ReferralNetworkCard";
+import { PendingQuizCard } from "@/components/PageComponents/learner/quizzes/PendingQuizCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { Badge } from "@/components/ui/badge";
@@ -30,19 +30,45 @@ export const LearnerDashboard = () => {
           <p className="font-semibold">User Activity Overview</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <RevenueStatCard title={"Total Earnings"} amount={1200} trend={"+1.5%"} trendicon={TrendingUpIcon} />
+            <RevenueStatCard
+              title={"Total Earnings"}
+              amount={1200}
+              trend={"+1.5%"}
+              trendicon={TrendingUpIcon}
+            />
 
-            <RevenueStatCard title={"Wallet Balance"} amount={1000} trendicon={WalletIcon} />
+            <RevenueStatCard
+              title={"Wallet Balance"}
+              amount={1000}
+              trendicon={WalletIcon}
+            />
 
-            <RevenueStatCard title={"Referral Earnings"} amount={120} trend={"+2.5%"} trendicon={TrendingUpIcon} />
+            <RevenueStatCard
+              title={"Referral Earnings"}
+              amount={120}
+              trend={"+2.5%"}
+              trendicon={TrendingUpIcon}
+            />
           </div>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
+            <UserStatCard
+              title={"Completed Quizzes"}
+              figure={15}
+              trendicon={BrainIcon}
+            />
 
-            <UserStatCard title={"Enrolled Courses"} figure={10} trendicon={GraduationCapIcon} />
+            <UserStatCard
+              title={"Enrolled Courses"}
+              figure={10}
+              trendicon={GraduationCapIcon}
+            />
 
-            <UserStatCard title={"Referrals Count"} figure={35} trendicon={UserGroupIcon} />
+            <UserStatCard
+              title={"Referrals Count"}
+              figure={35}
+              trendicon={UserGroupIcon}
+            />
           </div>
         </section>
 
@@ -51,28 +77,34 @@ export const LearnerDashboard = () => {
           <span className="text-xs">Showing recent 3</span>
 
           <div className="grid grid-cols-3 gap-2 pt-2">
-            {[...pendingQuizzes]
-              .reverse()
-              .map(
-                ({ title, description, timing, remainingTime, numbOfAnsweredQuestions, numbOfQuestions }, index) =>
-                  index < 3 && (
-                    <PendingQuizCard
-                      key={index}
-                      title={title}
-                      description={description}
-                      timing={timing}
-                      numbOfQuestions={numbOfQuestions}
-                      remainingTime={remainingTime}
-                      numbOfAnsweredQuestions={numbOfAnsweredQuestions}
-                    />
-                  ),
-              )}
+            {[...pendingQuizzes].reverse().map(
+              ({ title, description, timing, remainingTime, numbOfAnsweredQuestions, numbOfQuestions }, index) =>
+                index < 3 && (
+                  <PendingQuizCard
+                    key={index}
+                    title={title}
+                    description={description}
+                    timing={timing}
+                    numbOfQuestions={numbOfQuestions}
+                    remainingTime={remainingTime}
+                    numbOfAnsweredQuestions={numbOfAnsweredQuestions}
+                  />
+                ),
+            )}
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <Badge onClick={() => navigate("/userpage/learneractionpage/quizzes")} className="p-0" variant="link" {...trigger}>
+            <Badge
+              onClick={() => navigate("/userpage/learneractionpage/quizzes")}
+              className="p-0"
+              variant="link"
+              {...trigger}
+            >
               Go to Quizzes
-              <ArrowRight02Icon {...quizzes} size={18} />
+              <ArrowRight02Icon
+                {...quizzes}
+                size={18}
+              />
             </Badge>
           </div>
         </section>
@@ -88,9 +120,17 @@ export const LearnerDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <Badge onClick={() => navigate("/userpage/learneractionpage/courses")} className="p-0" variant="link" {...trigger}>
+            <Badge
+              onClick={() => navigate("/userpage/learneractionpage/courses")}
+              className="p-0"
+              variant="link"
+              {...trigger}
+            >
               Go to Courses
-              <ArrowRight02Icon {...courses} size={18} />
+              <ArrowRight02Icon
+                {...courses}
+                size={18}
+              />
             </Badge>
           </div>
         </section>

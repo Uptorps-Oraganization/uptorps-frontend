@@ -5,6 +5,7 @@ import { useTheme } from "@/contexthandlers/ThemeProvider";
 import { TimerIcon } from "@animateicons/react/lucide";
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
+import { ConfigDisplayStepper } from "../../../components/PageComponents/extras/learner/ConfigDisplayStepper";
 
 export const QuizFlowDisplay = () => {
   const { theme } = useTheme();
@@ -24,15 +25,17 @@ export const QuizFlowDisplay = () => {
   return (
     <>
       <div className="h-dvh flex flex-col">
-        <header className="sticky top-0 flex flex-row p-41-- py-4 justify-between z-10">
+        <header className="sticky top-0 flex flex-row px-8 py-4 justify-between z-10">
           <section className="flex flex-row items-center p-1 space-x-2">
-            <DynamicUptorpLogo className="size-8" theme={theme} />
+            <DynamicUptorpLogo
+              className="size-8"
+              theme={theme}
+            />
 
             <Link to={"/"}>
               <h1 className="text-sm md:text-[16px] lg:text-xl font-bold text-primary cursor-pointer">Uptorps</h1>
             </Link>
           </section>
-
 
           <PageAccountHeader
             accountImgUrl={
@@ -44,23 +47,24 @@ export const QuizFlowDisplay = () => {
         </header>
 
         <main className="flex flex-1 flex-col">
-          <div className="flex flex-row items-center justify-between px-4">
+          <div className="flex flex-row items-center justify-between px-8 py-4">
             <section>
               <article className="flex gap-1 p-2">
                 <span className="text-sm font-normal">Attempt ID:</span>
                 <span className="text-sm font-semibold italic">{attemptID}</span>
               </article>
 
-              <article className="flex">
-                <span className="text-red-500 bg-red-500/10 px-3 text-sm">Difficulty</span>
-                <span className="text-teal-500 bg-teal-500/10 px-3 text-sm">Level</span>
-                <span className="text-amber-500 bg-amber-500/10 px-3 text-sm">Programme</span>
-                <span className="text-green-500 bg-green-500/10 px-3 text-sm">Course</span>
-              </article>
+              <ConfigDisplayStepper />
             </section>
 
-            <Progress value={progress} className="w-full max-w-sm items-center">
-              <TimerIcon className="text-green-500" size={16} />
+            <Progress
+              value={progress}
+              className="w-full max-w-sm items-center"
+            >
+              <TimerIcon
+                className="text-green-500"
+                size={16}
+              />
               <ProgressLabel className="text-sm font-normal">Time Left:</ProgressLabel>
               <ProgressLabel className="text-sm font-semibold">6:05 out of 10 minutes</ProgressLabel>
             </Progress>
@@ -68,17 +72,19 @@ export const QuizFlowDisplay = () => {
 
           <div className="h-full grid grid-cols-4">
             <section className="flex flex-col justify-center items-center p-3">
-              <article className="flex flex-row gap-1 p-2">
+              {/*  <article className="flex flex-row gap-1 p-2">
                 <span className="text-2xl font-normal">Q</span>
                 <span className="text-6xl font-bold tabular-nums">2/10</span>
-              </article>
+              </article> */}
 
               <div className="w-full flex flex-1 border p-2">
                 <span className="text-sm">Questions Panel</span>
               </div>
             </section>
 
-            <section className="col-span-2 p-3">dsdsd</section>
+            <section className="col-span-2 p-3">
+              <span className="text-sm font-medium">Question 2 out of 10</span>
+            </section>
             <section id="adsifpossible">dssds</section>
           </div>
         </main>

@@ -1,6 +1,6 @@
-import { DeleteAccountDialog } from "@/components/PageComponents/adminpage/accounts/accountdialogs/DeleteAccountDialog";
-import { SuspendAccountDialog } from "@/components/PageComponents/adminpage/accounts/accountdialogs/SuspendAccountDialog";
-import { AccountDisplayCard } from "@/components/PageComponents/adminpage/accounts/AccountDisplayCard";
+import { DeleteAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/DeleteAccountDialog";
+import { SuspendAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/SuspendAccountDialog";
+import { AccountDisplayCard } from "@/components/PageComponents/admin/accounts/AccountDisplayCard";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 
@@ -21,19 +21,46 @@ export const AdminUserAccounts = () => {
           <p className="font-semibold">User Account Statistics</p>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Total Users"} figure={10345} trend={"+12.5%"} trendicon={TrendingUp} />
+            <UserStatCard
+              title={"Total Users"}
+              figure={10345}
+              trend={"+12.5%"}
+              trendicon={TrendingUp}
+            />
 
-            <UserStatCard title={"Total Learners"} figure={10000} trend={"+2.5%"} trendicon={TrendingUp} />
+            <UserStatCard
+              title={"Total Learners"}
+              figure={10000}
+              trend={"+2.5%"}
+              trendicon={TrendingUp}
+            />
 
-            <UserStatCard title={"Total Tutors"} figure={345} trend={"+10.5%"} trendicon={TrendingUp} />
+            <UserStatCard
+              title={"Total Tutors"}
+              figure={345}
+              trend={"+10.5%"}
+              trendicon={TrendingUp}
+            />
           </div>
 
           <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Premium Accounts"} figure={9234} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Premium Accounts"}
+              figure={9234}
+              trendicon={CircleDotIcon}
+            />
 
-            <UserStatCard title={"Free Accounts"} figure={1000} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Free Accounts"}
+              figure={1000}
+              trendicon={CircleDotIcon}
+            />
 
-            <UserStatCard title={"Suspended Accounts"} figure={345} trendicon={CircleDotIcon} />
+            <UserStatCard
+              title={"Suspended Accounts"}
+              figure={345}
+              trendicon={CircleDotIcon}
+            />
           </div>
         </section>
 

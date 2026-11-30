@@ -1,8 +1,8 @@
 import { registerUser } from "@/api/requests/authqueries";
-import { AccountSelect } from "@/components/PageComponents/authpage/AccountSelect";
-import { AuthMobileHeader } from "@/components/PageComponents/authpage/AuthMobileHeader";
-import { PasswordInputField } from "@/components/PageComponents/authpage/PasswordInputField";
-import { TextInputField } from "@/components/PageComponents/authpage/TextInputField";
+import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
+import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
+import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
+import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthStore } from "@/statemanagers/AuthStore";
@@ -82,16 +82,54 @@ export const SignUp = () => {
 
         <p className="font-bold text-sm md:text-2xl lg:text-4xl">Create a new account</p>
 
-        <form onSubmit={handleSubmit(handleSignUpSubmit)} className="flex flex-col w-75 md:w-85 text-primary space-y-1">
-          <AccountSelect control={control} errors={errors} />
+        <form
+          onSubmit={handleSubmit(handleSignUpSubmit)}
+          className="flex flex-col w-75 md:w-85 text-primary space-y-1"
+        >
+          <AccountSelect
+            control={control}
+            errors={errors}
+          />
 
-          <TextInputField type={"text"} label="Username" fieldname={"username"} fieldicon={UserIcon} register={register} placeholder={"Enter your username"} required={true} errors={errors} />
+          <TextInputField
+            type={"text"}
+            label="Username"
+            fieldname={"username"}
+            fieldicon={UserIcon}
+            register={register}
+            placeholder={"Enter your username"}
+            required={true}
+            errors={errors}
+          />
 
-          <TextInputField type={"email"} label="Email" fieldname={"email"} fieldicon={MailIcon} register={register} placeholder={"Enter your email"} required={true} errors={errors} />
+          <TextInputField
+            type={"email"}
+            label="Email"
+            fieldname={"email"}
+            fieldicon={MailIcon}
+            register={register}
+            placeholder={"Enter your email"}
+            required={true}
+            errors={errors}
+          />
 
-          <PasswordInputField label="Password" fieldname="password" register={register} placeholder={"Enter your password"} required={true} errors={errors} />
+          <PasswordInputField
+            label="Password"
+            fieldname="password"
+            register={register}
+            placeholder={"Enter your password"}
+            required={true}
+            errors={errors}
+          />
 
-          <PasswordInputField label="Confirm Password" fieldname="confirmpassword" register={register} placeholder={"Enter your password again"} required={true} errors={errors} />
+          <PasswordInputField
+            label="Confirm Password"
+            fieldname="confirmpassword"
+            register={register}
+            placeholder={"Enter your password again"}
+            required={true}
+            errors={errors}
+          />
 
           <TextInputField
             type={"text"}
@@ -103,7 +141,11 @@ export const SignUp = () => {
             errors={errors}
           />
 
-          <Button type="submit" className="w-80 h-12 md:h-10 mt-6  self-center text-sm bg-green-500 text-primary-foreground hover:text-secondary" disabled={authLoadingState && true}>
+          <Button
+            type="submit"
+            className="w-80 h-12 md:h-10 mt-6  self-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+            disabled={authLoadingState && true}
+          >
             {authLoadingState ? <Spinner /> : <UserPlus />}
             Create Account
           </Button>

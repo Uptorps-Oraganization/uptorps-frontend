@@ -1,4 +1,4 @@
-import { AuthMobileHeader } from "@/components/PageComponents/authpage/AuthMobileHeader";
+import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
@@ -58,7 +58,11 @@ export const VerificationLinkSent = () => {
     <div className="flex flex-col justify-center items-center text-primary space-y-6">
       <AuthMobileHeader welcome={false} />
 
-      <img className="size-20 md:size-25" src={maildelivery} alt="CheckmarkAnimation" />
+      <img
+        className="size-20 md:size-25"
+        src={maildelivery}
+        alt="CheckmarkAnimation"
+      />
 
       <section className="flex flex-col justify-center items-center px-2 lg:px-6 space-y-4 text-center text-pretty">
         <span className="text-sm md:text-[15px] font-bold">If you entered a correct email address, then you will find a mail containing a verification link in your mailbox.</span>
@@ -71,12 +75,20 @@ export const VerificationLinkSent = () => {
         <span className="mt-4 text-xs md:text-sm">If you didn't receive the verification link or it has expired, click the button below</span>
       </section>
 
-      <Button onClick={() => resendVerification()} className="w-80 h-12 md:h-10 text-sm bg-green-500 text-primary-foreground hover:text-secondary" disabled={mailLoadingState && true}>
+      <Button
+        onClick={() => resendVerification()}
+        className="w-80 h-12 md:h-10 text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+        disabled={mailLoadingState && true}
+      >
         {mailLoadingState ? <Spinner /> : <Send />}
         Resend Verification Mail
       </Button>
 
-      <Button onClick={() => confirmVerification()} className="w-80 h-12 md:h-10 text-sm bg-green-500 text-primary-foreground hover:text-secondary" disabled={confirmVerificationLoadingState && true}>
+      <Button
+        onClick={() => confirmVerification()}
+        className="w-80 h-12 md:h-10 text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+        disabled={confirmVerificationLoadingState && true}
+      >
         {confirmVerificationLoadingState ? <Spinner /> : <Check />}
         Confirm Verification
       </Button>
