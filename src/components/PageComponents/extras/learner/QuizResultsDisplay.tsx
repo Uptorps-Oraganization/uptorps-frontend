@@ -3,10 +3,13 @@ import { useIconHover } from "@animateicons/react";
 import { Scroll01Icon } from "@animateicons/react/huge";
 import { ArrowUpRight } from "@animateicons/react/lucide";
 import { CheckCheck, TimerIcon } from "lucide-react";
+import { useNavigate } from "react-router";
 import { QuizResultChartDisplay } from "./QuizResultChartDisplay";
 
 export const QuizResultsDisplay = () => {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+
+  const navigate = useNavigate();
 
   return (
     <>
@@ -41,9 +44,9 @@ export const QuizResultsDisplay = () => {
           </section>
 
           <section>
-            <Button className="p-5 px-8" {...triggerProps}>
+            <Button onClick={() => navigate("/userpage/learneractionpage/quizzes")} className="p-5 px-10" {...triggerProps}>
               <ArrowUpRight ref={ref} />
-              Go to Dashboard
+              Go to Quizzes
             </Button>
           </section>
         </div>
