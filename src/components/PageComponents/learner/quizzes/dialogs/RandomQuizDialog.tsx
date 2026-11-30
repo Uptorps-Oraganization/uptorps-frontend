@@ -2,7 +2,6 @@ import { QuizConfigSelection, QuizTimingSelection } from "@/components/PageCompo
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Spinner } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contexthandlers/QuizConfigSelectionProvider";
 import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
@@ -51,7 +50,7 @@ export const RandomQuizDialog = () => {
               <DialogDescription>Generate a random quiz based on your preference</DialogDescription>
             </DialogHeader>
 
-            <ScrollArea className="max-h-[80vh]">
+            <div className="-mx-4 no-scrollbar max-h-[70vh] overflow-y-auto px-4">
               <FieldGroup className="gap-2!">
                 <QuizConfigSelectionProvider>
                   <QuizConfigSelection label="Quiz Difficulty" name={"difficulty"} control={control} />
@@ -65,7 +64,7 @@ export const RandomQuizDialog = () => {
 
                 <QuizTimingSelection label="Quiz Timing" name={"timing"} control={control} />
               </FieldGroup>
-            </ScrollArea>
+            </div>
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="quiz-creation-form" className="px-6 h-10 min-w-50">

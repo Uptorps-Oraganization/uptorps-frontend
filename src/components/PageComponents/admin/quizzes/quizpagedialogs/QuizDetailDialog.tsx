@@ -20,37 +20,39 @@ export const QuizDetailDialog = () => {
             <DialogDescription>Full details of the quiz configuration</DialogDescription>
           </DialogHeader>
 
-          <FieldGroup className="gap-2!">
-            <Field>
-              <span className="text-xs font-bold">Quiz Title</span>
-              <span className="text-sm">Lucky Quiz</span>
-            </Field>
+          <div className="-mx-4 no-scrollbar max-h-[70vh] overflow-y-auto px-4">
+            <FieldGroup className="gap-2!">
+              <Field>
+                <span className="text-xs font-bold">Quiz Title</span>
+                <span className="text-sm">Lucky Quiz</span>
+              </Field>
 
-            <Field>
-              <span className="text-xs font-bold">Quiz Description</span>
-              <span className="text-sm">A lucky quiz</span>
-            </Field>
+              <Field>
+                <span className="text-xs font-bold">Quiz Description</span>
+                <span className="text-sm">A lucky quiz</span>
+              </Field>
 
-            <Field>
-              <span className="text-xs font-bold">Quiz Difficulty</span>
-              <span className="text-sm">Basic</span>
-            </Field>
+              <Field>
+                <span className="text-xs font-bold">Quiz Difficulty</span>
+                <span className="text-sm">Basic</span>
+              </Field>
 
-            <Field>
-              <span className="text-xs font-bold">Quiz Level</span>
-              <span className="text-sm">Level 2</span>
-            </Field>
+              <Field>
+                <span className="text-xs font-bold">Quiz Level</span>
+                <span className="text-sm">Level 2</span>
+              </Field>
 
-            <Field>
-              <span className="text-xs font-bold">Quiz Programme</span>
-              <span className="text-sm">Mathematics</span>
-            </Field>
+              <Field>
+                <span className="text-xs font-bold">Quiz Programme</span>
+                <span className="text-sm">Mathematics</span>
+              </Field>
 
-            <Field>
-              <span className="text-xs font-bold">Quiz Course</span>
-              <span className="text-sm">Algebra</span>
-            </Field>
-          </FieldGroup>
+              <Field>
+                <span className="text-xs font-bold">Quiz Course</span>
+                <span className="text-sm">Algebra</span>
+              </Field>
+            </FieldGroup>
+          </div>
         </DialogContent>
       </Dialog>
     </>

@@ -3,7 +3,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { Spinner } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contexthandlers/QuizConfigSelectionProvider";
 import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
@@ -55,7 +54,7 @@ export const QuizCreationDialog = () => {
               <DialogDescription>Setup a quiz that can be accessed by learners</DialogDescription>
             </DialogHeader>
 
-            <ScrollArea className="max-h-[80vh]">
+            <div className="-mx-4 no-scrollbar max-h-[70vh] overflow-y-auto px-4">
               <FieldGroup className="gap-2!">
                 <Field>
                   <Label htmlFor="title" className="after:content-['_*'] after:text-destructive after:font-bold">
@@ -87,7 +86,7 @@ export const QuizCreationDialog = () => {
 
                 <QuizTimingSelection label="Quiz Timing" name={"timing"} control={control} />
               </FieldGroup>
-            </ScrollArea>
+            </div>
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="quiz-creation-form" className="px-6 h-10 min-w-50">

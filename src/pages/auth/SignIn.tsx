@@ -72,47 +72,18 @@ export const SignIn = () => {
 
         <p className="font-bold text-sm md:text-2xl lg:text-4xl">Log into your account</p>
 
-        <form
-          onSubmit={handleSubmit(handleSignInSubmit)}
-          className="flex flex-col w-75 md:w-85 text-primary space-y-1"
-        >
-          <AccountSelect
-            control={control}
-            errors={errors}
-          />
+        <form onSubmit={handleSubmit(handleSignInSubmit)} className="flex flex-col w-75 md:w-85 text-primary space-y-1">
+          <AccountSelect control={control} errors={errors} />
 
-          <TextInputField
-            type="email"
-            label="Email"
-            fieldname="email"
-            fieldicon={MailIcon}
-            register={register}
-            placeholder="Enter your email"
-            required={true}
-            errors={errors}
-          />
+          <TextInputField type="email" label="Email" fieldname="email" fieldicon={MailIcon} register={register} placeholder="Enter your email" required={true} errors={errors} />
 
-          <PasswordInputField
-            label="Password"
-            fieldname="password"
-            register={register}
-            placeholder="Enter your password"
-            required={true}
-            errors={errors}
-          />
+          <PasswordInputField label="Password" fieldname="password" register={register} placeholder="Enter your password" required={true} errors={errors} />
 
           <section className="flex flex-row justify-start items-center space-x-2 mt-4">
             <Controller
               name="remember_me"
               control={control}
-              render={({ field }) => (
-                <Checkbox
-                  id="terms"
-                  checked={field.value}
-                  onCheckedChange={field.onChange}
-                  ref={field.ref}
-                />
-              )}
+              render={({ field }) => <Checkbox id="terms" checked={field.value} onCheckedChange={field.onChange} ref={field.ref} />}
             />
             <Label htmlFor="remember-me">Remember me</Label>
           </section>
@@ -147,10 +118,7 @@ export const SignIn = () => {
         <div className="flex flex-col justify-center items-center space-y-2">
           <p className="text-sm text-primary">
             Forgot your password?{" "}
-            <Link
-              to={"/auth/passwordreset"}
-              className="text-green-500 transition-[font] hover:font-semibold"
-            >
+            <Link to={"/auth/passwordreset"} className="text-green-500 transition-[font] hover:font-semibold">
               Reset Password
             </Link>
           </p>
