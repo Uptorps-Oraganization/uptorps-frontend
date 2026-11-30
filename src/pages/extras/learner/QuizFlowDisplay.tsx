@@ -1,14 +1,14 @@
-import { QuestionsFlow } from "@/components/PageComponents/extras/learner/QuestionsFlow";
-import { QuizProgressPanel } from "@/components/PageComponents/extras/learner/QuizProgressPanel";
-import { QuizTimer } from "@/components/PageComponents/extras/learner/QuizTimer";
+import { QuizQuestionsDisplay } from "@/components/PageComponents/extras/learner/QuizQuestionsDisplay";
+import { QuizResultsDisplay } from "@/components/PageComponents/extras/learner/QuizResultsDisplay";
 import { DynamicUptorpLogo } from "@/components/PageComponents/sharedcomponents/DynamicUptorpLogo";
 import { PageAccountHeader } from "@/components/PageComponents/sharedcomponents/PageAccountHeader";
 import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { useState } from "react";
 import { Link } from "react-router";
-import { ConfigDisplayStepper } from "../../../components/PageComponents/extras/learner/ConfigDisplayStepper";
 
 export const QuizFlowDisplay = () => {
   const { theme } = useTheme();
+  const [resultsReady, setResultsReady] = useState(false);
 
   return (
     <>
@@ -32,23 +32,8 @@ export const QuizFlowDisplay = () => {
         </header>
 
         <main className="flex flex-1 flex-col">
-          <div className="flex flex-row items-center justify-between pl-4 pr-8 py-4">
-            <ConfigDisplayStepper />
-
-            <QuizTimer />
-          </div>
-
-          <div className="h-full grid grid-cols-4">
-            <section className="flex p-3">
-              <QuizProgressPanel />
-            </section>
-
-            <section className="col-span-2 flex p-4">
-              <QuestionsFlow />
-            </section>
-
-            <section id="adsifpossible"></section>
-          </div>
+          {!resultsReady && <QuizQuestionsDisplay setResultsReady={setResultsReady} />}
+          {resultsReady && <QuizResultsDisplay />}
         </main>
       </div>
     </>

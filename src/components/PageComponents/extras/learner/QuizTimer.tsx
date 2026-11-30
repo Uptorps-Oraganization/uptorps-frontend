@@ -22,7 +22,7 @@ export const QuizTimer = () => {
       }
     }, 1000);
     return () => clearTimeout(timer);
-  }, []);
+  });
 
   return (
     <Progress value={progress} max={10 * 60} className="w-full max-w-sm items-center">

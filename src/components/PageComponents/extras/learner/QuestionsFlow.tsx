@@ -6,7 +6,11 @@ import { Spinner } from "@/components/ui/spinner";
 import { ArrowRight, ArrowUpRightSquare } from "lucide-react";
 import { useState } from "react";
 
-export const QuestionsFlow = () => {
+type QuestionsFlowType = {
+  setResultsReady: (resultsReady: boolean) => void;
+};
+
+export const QuestionsFlow = (props: QuestionsFlowType) => {
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const handleQuizSubmission = () => {
@@ -14,6 +18,7 @@ export const QuestionsFlow = () => {
 
     setTimeout(() => {
       setSubmitLoading(false);
+      props.setResultsReady(true);
     }, 1000);
   };
 

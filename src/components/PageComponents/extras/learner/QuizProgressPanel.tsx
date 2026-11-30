@@ -29,8 +29,8 @@ export const QuizProgressPanel = () => {
             </section>
 
             <section className="flex flex-wrap justify-center items-center gap-2">
-              {Array.from({ length: 30 }, (_, index) => (
-                <Button className={`size-12 border border-primary ${index <= 5 && "bg-secondary-foreground text-primary-foreground font-semibold"}`} variant="ghost">
+              {Array.from({ length: 10 }, (_, index) => (
+                <Button key={index} className={`size-12 border border-primary ${index <= 5 && "bg-secondary-foreground text-primary-foreground font-semibold"}`} variant="ghost">
                   {index + 1}
                 </Button>
               ))}
