@@ -72,7 +72,7 @@ export const SignIn = () => {
 
         <p className="font-bold text-sm md:text-2xl lg:text-4xl">Log into your account</p>
 
-        <form onSubmit={handleSubmit(handleSignInSubmit)} className="flex flex-col w-75 md:w-85 text-primary space-y-1">
+        <form onSubmit={handleSubmit(handleSignInSubmit)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-1">
           <AccountSelect control={control} errors={errors} />
 
           <TextInputField type="email" label="Email" fieldname="email" fieldicon={MailIcon} register={register} placeholder="Enter your email" required={true} errors={errors} />
@@ -90,7 +90,7 @@ export const SignIn = () => {
 
           <Button
             type="submit"
-            className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+            className="w-80 h-12 md:h-10 mt-6 text-sm flex flex-row items-center bg-green-500 text-primary-foreground hover:text-secondary"
             disabled={authLoadingState && true}
           >
             {authLoadingState ? <Spinner /> : <LogIn />}
@@ -98,30 +98,30 @@ export const SignIn = () => {
           </Button>
         </form>
 
-        <div>
-          <span>Demo Access Buttons</span>
-          <Button
-            onClick={() => navigate("/adminpage/dashboard", { replace: true })}
-            className="w-80 h-9 flex flex-row self-center items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
-          >
-            Go to Admin Page
-          </Button>
-
-          <Button
-            onClick={() => navigate("/userpage/tutoractionpage/dashboard", { replace: true })}
-            className="w-80 h-9 flex flex-row self-center items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
-          >
-            Go to Tutor Page
-          </Button>
-        </div>
-
-        <div className="flex flex-col justify-center items-center space-y-2">
+        <div className="flex flex-col justify-center items-center">
           <p className="text-sm text-primary">
             Forgot your password?{" "}
             <Link to={"/auth/passwordreset"} className="text-green-500 transition-[font] hover:font-semibold">
               Reset Password
             </Link>
           </p>
+        </div>
+
+        <div>
+          <span>Demo Access Buttons</span>
+          <Button
+            onClick={() => navigate("/adminpage/dashboard", { replace: true })}
+            className="w-80 h-9 flex flex-row items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+          >
+            Go to Admin Page
+          </Button>
+
+          <Button
+            onClick={() => navigate("/userpage/tutoractionpage/dashboard", { replace: true })}
+            className="w-80 h-9 flex flex-row  items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+          >
+            Go to Tutor Page
+          </Button>
         </div>
       </div>
     </>

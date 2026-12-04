@@ -82,14 +82,8 @@ export const SignUp = () => {
 
         <p className="font-bold text-sm md:text-2xl lg:text-4xl">Create a new account</p>
 
-        <form
-          onSubmit={handleSubmit(handleSignUpSubmit)}
-          className="flex flex-col w-75 md:w-85 text-primary space-y-1"
-        >
-          <AccountSelect
-            control={control}
-            errors={errors}
-          />
+        <form onSubmit={handleSubmit(handleSignUpSubmit)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-1">
+          <AccountSelect control={control} errors={errors} />
 
           <TextInputField
             type={"text"}
@@ -113,23 +107,9 @@ export const SignUp = () => {
             errors={errors}
           />
 
-          <PasswordInputField
-            label="Password"
-            fieldname="password"
-            register={register}
-            placeholder={"Enter your password"}
-            required={true}
-            errors={errors}
-          />
+          <PasswordInputField label="Password" fieldname="password" register={register} placeholder={"Enter your password"} required={true} errors={errors} />
 
-          <PasswordInputField
-            label="Confirm Password"
-            fieldname="confirmpassword"
-            register={register}
-            placeholder={"Enter your password again"}
-            required={true}
-            errors={errors}
-          />
+          <PasswordInputField label="Confirm Password" fieldname="confirmpassword" register={register} placeholder={"Enter your password again"} required={true} errors={errors} />
 
           <TextInputField
             type={"text"}
@@ -141,11 +121,7 @@ export const SignUp = () => {
             errors={errors}
           />
 
-          <Button
-            type="submit"
-            className="w-80 h-12 md:h-10 mt-6  self-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
-            disabled={authLoadingState && true}
-          >
+          <Button type="submit" className="w-80 h-12 md:h-10 mt-4 text-sm bg-green-500 text-primary-foreground hover:text-secondary" disabled={authLoadingState && true}>
             {authLoadingState ? <Spinner /> : <UserPlus />}
             Create Account
           </Button>

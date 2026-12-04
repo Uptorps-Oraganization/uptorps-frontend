@@ -1,3 +1,7 @@
 export const AdminSecuritySettings = () => {
-  return <div>AdminSecuritySettings</div>;
+  return (
+    <>
+      <div></div>
+    </>
+  );
 };

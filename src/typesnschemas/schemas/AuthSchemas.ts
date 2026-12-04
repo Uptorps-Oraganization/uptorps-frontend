@@ -11,7 +11,11 @@ export const signUpDataSchema = z
     accounttype: z.enum(["learner", "tutor"], {
       error: "Please select an account type",
     }),
-    username: z.string().min(3, "Username must be at least 3 letters long"),
+    username: z
+      .string()
+      .min(4, "Username must be at least 4 characters long")
+      .max(20, "Username cannot exceed 20 characters")
+      .regex(/^[a-zA-Z][a-zA-Z0-9]*$/, "Username must start with a letter and can only contain letters and numbers"),
     email: z.email("Please enter a valid email address"),
     password: z
       .string()

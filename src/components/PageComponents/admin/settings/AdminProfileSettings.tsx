@@ -1,16 +1,129 @@
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
+import { useIconHover } from "@animateicons/react";
+import { ImagePlusIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleCheckBig, CircleXIcon, SaveCheck } from "lucide-react";
+import { useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { accountprofileSettingsSchema, type AccountProfileSettingsType } from "../../../../typesnschemas/schemas/AccountSchema";
+import { TextInputField } from "../../auth/TextInputField";
+import BeepingDot from "../../sharedcomponents/BeepingDot";
 import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
 
 export const AdminProfileSettings = () => {
+  const { ref: ImagePlusIconRef, triggerProps } = useIconHover({ trigger: "hover" });
+
+  const [profpicchangeState, setprofpicchangeState] = useState(false);
+  const [profdetailchangeState, setprofdetailchangeState] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm({
+    resolver: zodResolver(accountprofileSettingsSchema),
+  });
+
+  const handleProfilePicChange = () => {
+    setprofpicchangeState(true);
+    setTimeout(() => {
+      setprofpicchangeState(false);
+    }, 2000);
+  };
+
+  const handleProfileDetailChange: SubmitHandler<AccountProfileSettingsType> = (data) => {
+    setprofdetailchangeState(true);
+    setTimeout(() => {
+      console.log(data);
+      setprofdetailchangeState(false);
+    }, 2000);
+  };
+
   return (
-    <section className="flex flex-row justify-start items-center">
-      <UserProfileImg
-        size="size-35"
-        borderStyle="border-8"
-        headerImgUrl={
-          "https://api.dicebear.com/10.x/micah/svg?backgroundColor=e3d2b4&baseColor=d8b48c,c19a70,a37e58&hairColor=5a3d28,6b4f35,7d6047&shirtColor=8a6a48,9c7c58&eyebrowsColor=3f2d1e&eyesColor=3f2d1e&mouthColor=3f2d1e&facialHairColor=3f2d1e&eyeShadowColor=f0e2cc&glassesColor=3f2d1e&earringColor=8a6a48&mouthVariant=frown,nervous,pucker,sad,smile,smirk&seed=4t9tlzqh"
-        }
-        altText={"UserImg"}
-      />
-    </section>
+    <>
+      <div className="h-full flex flex-row items-start py-5 space-x-5">
+        <section className="w-5/12 h-full flex flex-col justify-between items-center space-y-6">
+          <div className="flex flex-col justify-center items-center space-y-6">
+            <UserProfileImg
+              size="size-35"
+              borderStyle="border-8"
+              headerImgUrl={
+                "https://api.dicebear.com/10.x/micah/svg?backgroundColor=e3d2b4&baseColor=d8b48c,c19a70,a37e58&hairColor=5a3d28,6b4f35,7d6047&shirtColor=8a6a48,9c7c58&eyebrowsColor=3f2d1e&eyesColor=3f2d1e&mouthColor=3f2d1e&facialHairColor=3f2d1e&eyeShadowColor=f0e2cc&glassesColor=3f2d1e&earringColor=8a6a48&mouthVariant=frown,nervous,pucker,sad,smile,smirk&seed=4t9tlzqh"
+              }
+              altText={"UserImg"}
+            />
+
+            <Button variant={"outline"} onClick={() => handleProfilePicChange()} className="px-8 h-9 max-w-fit" {...triggerProps}>
+              {profpicchangeState ? <Spinner /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
+              Change Profile Picture
+            </Button>
+          </div>
+
+          <div className="flex flex-col justify-center items-center space-y-2">
+            <BeepingDot color="red" size="sm" />
+
+            <span>Your new email is awaiting verification.</span>
+
+            <span>
+              <i className="text-green-500">Verify or </i>
+              <i className="text-destructive">Forfeit</i>
+            </span>
+
+            <span className="border border-destructive p-1 px-3 rounded-full">newemail@whoseewho.com</span>
+
+            <Button className="w-70 h-12 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary" disabled={profpicchangeState && true}>
+              <CircleCheckBig />
+              Verify Pending Email
+            </Button>
+
+            <Button variant={"destructive"} className="w-70 h-12 md:h-8 font-semibold" disabled={profpicchangeState && true}>
+              <CircleXIcon />
+              Forfeit Change
+            </Button>
+          </div>
+        </section>
+
+        <Separator orientation="vertical" />
+
+        <section className="size-full flex flex-col px-8 items-center">
+          <form onSubmit={handleSubmit(handleProfileDetailChange)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-2">
+            <TextInputField
+              type={"text"}
+              label="Username"
+              fieldname={"username"}
+              fieldicon={UserIcon}
+              register={register}
+              placeholder={"Enter your username"}
+              required={true}
+              errors={errors}
+            />
+
+            <TextInputField
+              type={"email"}
+              label="Email"
+              fieldname={"email"}
+              fieldicon={MailIcon}
+              register={register}
+              placeholder={"Enter your email"}
+              required={true}
+              errors={errors}
+            />
+
+            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-500 text-primary-foreground hover:text-secondary" disabled={profpicchangeState && true}>
+              {profdetailchangeState ? <Spinner /> : <SaveCheck />}
+              Save Changes
+            </Button>
+          </form>
+
+          <span className="w-full pt-6">
+            <i className="text-green-500">NB: </i>
+            Changing email would require a verification, so your new email will be pending until verification. Please check this page for a "Verify Pending Email" button to verify
+            your new email.
+          </span>
+        </section>
+      </div>
+    </>
   );
 };
