@@ -16,7 +16,7 @@ export const TextInputField = (props: TextInputType) => {
         </InputGroupAddon>
         <InputGroupInput id={props.fieldname} {...props.register(props.fieldname)} type={props.type} className="text-[14px]! text-primary" placeholder={props.placeholder} />
       </InputGroup>
-      {props.errors[props.fieldname] && <p className="text-xs text-destructive">{props.errors[props.fieldname]?.message as string}</p>}
+      {props.errors[props.fieldname] && <p className="self-start text-xs text-destructive">{props.errors[props.fieldname]?.message as string}</p>}
     </>
   );
 };

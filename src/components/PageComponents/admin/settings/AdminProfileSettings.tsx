@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { CircleCheckBig, CircleXIcon, SaveCheck } from "lucide-react";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
-import { accountprofileSettingsSchema, type AccountProfileSettingsType } from "../../../../typesnschemas/schemas/AccountSchema";
+import { accountProfileSettingsSchema, type AccountProfileSettingsType } from "../../../../typesnschemas/schemas/AccountSchema";
 import { TextInputField } from "../../auth/TextInputField";
 import BeepingDot from "../../sharedcomponents/BeepingDot";
 import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
@@ -15,21 +15,21 @@ import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
 export const AdminProfileSettings = () => {
   const { ref: ImagePlusIconRef, triggerProps } = useIconHover({ trigger: "hover" });
 
-  const [profpicchangeState, setprofpicchangeState] = useState(false);
+  const [picChangeState, setpicChangeState] = useState(false);
   const [profdetailchangeState, setprofdetailchangeState] = useState(false);
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm({
-    resolver: zodResolver(accountprofileSettingsSchema),
+  } = useForm<AccountProfileSettingsType>({
+    resolver: zodResolver(accountProfileSettingsSchema),
   });
 
   const handleProfilePicChange = () => {
-    setprofpicchangeState(true);
+    setpicChangeState(true);
     setTimeout(() => {
-      setprofpicchangeState(false);
+      setpicChangeState(false);
     }, 2000);
   };
 
@@ -56,12 +56,12 @@ export const AdminProfileSettings = () => {
             />
 
             <Button variant={"outline"} onClick={() => handleProfilePicChange()} className="px-8 h-9 max-w-fit" {...triggerProps}>
-              {profpicchangeState ? <Spinner /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
+              {picChangeState ? <Spinner /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
               Change Profile Picture
             </Button>
           </div>
 
-          <div className="flex flex-col justify-center items-center space-y-2">
+          <div className="flex flex-col justify-center items-center space-y-2 border p-2">
             <BeepingDot color="red" size="sm" />
 
             <span>Your new email is awaiting verification.</span>
@@ -73,12 +73,12 @@ export const AdminProfileSettings = () => {
 
             <span className="border border-destructive p-1 px-3 rounded-full">newemail@whoseewho.com</span>
 
-            <Button className="w-70 h-12 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary" disabled={profpicchangeState && true}>
+            <Button className="w-70 h-12 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary">
               <CircleCheckBig />
               Verify Pending Email
             </Button>
 
-            <Button variant={"destructive"} className="w-70 h-12 md:h-8 font-semibold" disabled={profpicchangeState && true}>
+            <Button variant={"destructive"} className="w-70 h-12 md:h-8 font-semibold" disabled={picChangeState && true}>
               <CircleXIcon />
               Forfeit Change
             </Button>
@@ -111,7 +111,7 @@ export const AdminProfileSettings = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-500 text-primary-foreground hover:text-secondary" disabled={profpicchangeState && true}>
+            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-500 text-primary-foreground hover:text-secondary" disabled={picChangeState && true}>
               {profdetailchangeState ? <Spinner /> : <SaveCheck />}
               Save Changes
             </Button>

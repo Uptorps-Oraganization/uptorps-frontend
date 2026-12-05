@@ -51,7 +51,7 @@ export type TextInputType = {
 
 export type PassInputType = {
   label: string;
-  fieldname: "password" | "confirmpassword";
+  fieldname: "password" | "confirmpassword" | "currentpassword" | "newpassword" | "confirmnewpassword";
   register: any;
   placeholder: string;
   required?: boolean;

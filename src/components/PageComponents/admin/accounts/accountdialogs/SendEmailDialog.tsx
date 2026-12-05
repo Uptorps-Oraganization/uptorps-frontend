@@ -7,7 +7,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
-import { sendEmailSchema, type SendEmailType } from "@/typesnschemas/schemas/AccountSchema";
+import { sendEmailSchema, type SendEmailType } from "@/typesnschemas/schemas/EmailSchema";
+
 import { XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";

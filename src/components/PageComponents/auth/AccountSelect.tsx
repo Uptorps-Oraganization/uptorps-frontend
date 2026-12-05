@@ -12,7 +12,7 @@ export const AccountSelect = ({ control, errors }: AccountSelectType) => {
 
   return (
     <>
-      <Label htmlFor={field.value == "learner" ? "learner" : "tutor"} className="inline-flex text-[14px] mb-3">
+      <Label htmlFor={field.value == "learner" ? "learner" : "tutor"} className="self-start inline-flex text-[14px] mb-3">
         <MousePointerClick className="w-5 h-5" />
         Select Account Type
       </Label>

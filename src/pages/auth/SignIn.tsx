@@ -67,7 +67,7 @@ export const SignIn = () => {
         <title>Sign In | Uptorps</title>
       </Helmet>
 
-      <div className="flex flex-col justify-center items-center text-primary space-y-6">
+      <div className="flex flex-col justify-center items-center text-primary space-y-2">
         <AuthMobileHeader />
 
         <p className="font-bold text-sm md:text-2xl lg:text-4xl">Log into your account</p>
@@ -79,7 +79,7 @@ export const SignIn = () => {
 
           <PasswordInputField label="Password" fieldname="password" register={register} placeholder="Enter your password" required={true} errors={errors} />
 
-          <section className="flex flex-row justify-start items-center space-x-2 mt-4">
+          <section className="flex flex-row self-start items-center space-x-2 mt-4">
             <Controller
               name="remember_me"
               control={control}
@@ -90,7 +90,7 @@ export const SignIn = () => {
 
           <Button
             type="submit"
-            className="w-80 h-12 md:h-10 mt-6 text-sm flex flex-row items-center bg-green-500 text-primary-foreground hover:text-secondary"
+            className="w-80 h-12 md:h-10 mt-4 text-sm flex flex-row items-center bg-green-500 text-primary-foreground hover:text-secondary"
             disabled={authLoadingState && true}
           >
             {authLoadingState ? <Spinner /> : <LogIn />}

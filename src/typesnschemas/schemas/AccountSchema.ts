@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const accountprofileSettingsSchema = z.object({
+export const accountProfileSettingsSchema = z.object({
   username: z
     .string()
     .min(4, "Username must be at least 4 characters long")
@@ -9,11 +9,35 @@ export const accountprofileSettingsSchema = z.object({
   email: z.email("Please enter a valid email address"),
 });
 
-export type AccountProfileSettingsType = z.infer<typeof accountprofileSettingsSchema>;
+export type AccountProfileSettingsType = z.infer<typeof accountProfileSettingsSchema>;
 
-export const sendEmailSchema = z.object({
-  title: z.string().nonempty("Email title cannot be empty"),
-  message: z.string().nonempty("Email message cannot be empty"),
-});
+export const accountPasswordSettingsSchema = z
+  .object({
+    currentpassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters long")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+      .regex(/[0-9]/, "Password must contain at least one number")
+      .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character"),
+    newpassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters long")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+      .regex(/[0-9]/, "Password must contain at least one number")
+      .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character"),
+    confirmnewpassword: z
+      .string()
+      .min(8, "Password must be at least 8 characters long")
+      .regex(/[A-Z]/, "Password must contain at least one uppercase letter")
+      .regex(/[a-z]/, "Password must contain at least one lowercase letter")
+      .regex(/[0-9]/, "Password must contain at least one number")
+      .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character"),
+  })
+  .refine((data) => data.newpassword === data.confirmnewpassword, {
+    message: "Passwords do not match",
+    path: ["confirmnewpassword"],
+  });
 
-export type SendEmailType = z.infer<typeof sendEmailSchema>;
+export type AccountPasswordSettingsType = z.infer<typeof accountPasswordSettingsSchema>;

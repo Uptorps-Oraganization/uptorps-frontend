@@ -7,7 +7,7 @@ import { ShieldCogCorner, UserRoundCog } from "lucide-react";
 export const AdminSettings = () => {
   return (
     <>
-      <Tabs defaultValue="free" className="flex-1 pt-2 pb-1 px-10">
+      <Tabs defaultValue="security" className="flex-1 pt-2 pb-1 px-10">
         <TabsList>
           <TabsTrigger value="details" className="w-40 focus:font-semibold!">
             <UserRoundCog />

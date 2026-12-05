@@ -32,7 +32,7 @@ export const PasswordInputField = (props: PassInputType) => {
           placeholder={props.placeholder}
         />
       </InputGroup>
-      {props.errors[props.fieldname] && <p className="text-xs text-destructive">{props.errors[props.fieldname]?.message as string}</p>}
+      {props.errors[props.fieldname] && <p className="self-start text-xs text-destructive">{props.errors[props.fieldname]?.message as string}</p>}
     </>
   );
 };
