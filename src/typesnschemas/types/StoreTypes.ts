@@ -33,6 +33,13 @@ export type AccountStoreType = {
   resetAccountStoreState: () => void;
 };
 
+export type SettingsStoreType = {
+  showTwoFactorAuthSetupDialog: boolean;
+  setShowTwoFactorAuthSetupDialog: () => void;
+
+  resetSettingsStoreState: () => void;
+};
+
 export type QuizPageStoreType = {
   quizCreationDialogOpen: boolean;
   quizDetailDialogOpen: boolean;

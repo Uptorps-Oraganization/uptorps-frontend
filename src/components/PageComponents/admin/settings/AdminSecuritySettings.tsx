@@ -1,16 +1,26 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
+import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
 import { accountPasswordSettingsSchema, type AccountPasswordSettingsType } from "@/typesnschemas/schemas/AccountSchema";
 import { ShieldOff } from "@animateicons/react/huge";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CheckCheck, SaveCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { PasswordInputField } from "../../auth/PasswordInputField";
+import { TwoFactorAuthSetupDialog } from "./dialog/TwoFactorAuthSetupDialog";
 
 export const AdminSecuritySettings = () => {
   const [passwordChangeState, setPasswordChangeState] = useState(false);
+
+  const { showTwoFactorAuthSetupDialog, setShowTwoFactorAuthSetupDialog, resetSettingsStoreState } = useSettingsStore();
+
+  useEffect(() => {
+    return () => {
+      resetSettingsStoreState();
+    };
+  }, [resetSettingsStoreState]);
 
   const {
     register,
@@ -42,7 +52,9 @@ export const AdminSecuritySettings = () => {
 
           <span>Two Factor Authentication not Enabled</span>
 
-          <Button variant="outline" className="w-70 h-12 md:h-10 mt-2">
+          {/*  <span>Two Factor Authentication Enabled</span> */}
+
+          <Button onClick={setShowTwoFactorAuthSetupDialog} variant="outline" className="w-70 h-12 md:h-10 mt-2">
             <CheckCheck />
             Enable 2FA
           </Button>
@@ -84,6 +96,8 @@ export const AdminSecuritySettings = () => {
           </form>
         </section>
       </div>
+
+      {showTwoFactorAuthSetupDialog && <TwoFactorAuthSetupDialog />}
     </>
   );
 };

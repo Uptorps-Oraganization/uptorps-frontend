@@ -41,3 +41,10 @@ export const accountPasswordSettingsSchema = z
   });
 
 export type AccountPasswordSettingsType = z.infer<typeof accountPasswordSettingsSchema>;
+
+
+export const twoFactorAuthCodeSchema = z.object({
+  twoFactorAuthCode: z.string().length(6, "2FA code must be exactly 6 digits").regex(/^\d+$/, "2FA code must contain only digits"),
+});
+
+export type TwoFactorAuthCodeType = z.infer<typeof twoFactorAuthCodeSchema>;
