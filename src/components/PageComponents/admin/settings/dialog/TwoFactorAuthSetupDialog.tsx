@@ -43,10 +43,10 @@ export const TwoFactorAuthSetupDialog = () => {
             <DialogDescription>Setup two factor authentication for your account</DialogDescription>
           </DialogHeader>
 
-          <div className="flex flex-col justify-center items-center space-y-2">
+          <div className="flex flex-col justify-center items-center space-y-3">
             <span>Scan QRCode with your authenticator app (eg: Google Authenticator, Microsoft Authentication, etc.)</span>
 
-            <div className="size-40 rounded-md border bg-white py-2">QRCODE</div>
+            <div className="size-40 rounded-md border-2 outline-2 bg-white">QRCODE</div>
 
             <form id="2fa-form" onSubmit={handleSubmit(handle2FACodeSubmit)}>
               <TextInputField
