@@ -10,7 +10,7 @@ import { AdminPayouts } from "@/pages/admin/finance/Payouts";
 import { AdminRevenue } from "@/pages/admin/finance/Revenue";
 import { LearnerReports } from "@/pages/admin/reports/LearnerReports";
 import { TutorReports } from "@/pages/admin/reports/TutorReports";
-import { AdminUserAccounts } from "@/pages/admin/useraccounts/UserAccounts";
+import { AdminUserAccounts } from "@/pages/admin/Accounts";
 import { AccountPasswordReset } from "@/pages/auth/AccountPasswordReset";
 import { AccountReset } from "@/pages/auth/AccountReset";
 import { AccountResetLinkSent } from "@/pages/auth/AccountResetLinkSent";

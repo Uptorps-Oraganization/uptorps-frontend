@@ -4,19 +4,23 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrig
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { accountQueryChoiceOptions } from "@/lib/data";
 import { FilterIcon, SearchIcon } from "@animateicons/react/lucide";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { DisplayTableFooter } from "../../sharedcomponents/tableunits/DisplayTableFooter";
 import { AccountDetailTable } from "./AccountDetailTable";
 
 export const AccountDisplayCard = () => {
   const [tabValue, setTabValue] = useState("all");
 
+  useEffect(() => {
+    console.log(tabValue);
+  }, [tabValue]);
+
   return (
     <>
       <Card>
         <CardHeader>
-          <section className="flex flex-row justify-between items-center gap-4 h-8">
-            <InputGroup className="h-full">
+          <section className="flex flex-row justify-between items-center  gap-1 md:gap-6 h-8">
+            <InputGroup className="w-full md:max-w-120">
               <InputGroupAddon align="inline-start">
                 <SearchIcon className="size-4 cursor-auto" />
               </InputGroupAddon>
@@ -45,8 +49,8 @@ export const AccountDisplayCard = () => {
 
         <CardContent>
           <section>
-            <Tabs defaultValue="all" className="w-full" onValueChange={(value) => setTabValue(value)}>
-              <TabsList className="space-x-3">
+            <Tabs defaultValue="all" onValueChange={(value) => setTabValue(value)}>
+              <TabsList className="overflow-x-auto overflow-y-hidden scroll-smooth max-w-full justify-start space-x-3">
                 <TabsTrigger className="account_tab_trigger" value="all">
                   ALL
                 </TabsTrigger>

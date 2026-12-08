@@ -33,11 +33,8 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
 
   return (
     <>
-      <Sheet
-        open={isSheetOpen}
-        onOpenChange={setIsSheetOpen}
-      >
-        <SheetContent>
+      <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
+        <SheetContent className={"w-80! md:w-100!"}>
           <SheetHeader className="font-semibold text-green-500">Notifications</SheetHeader>
 
           <ScrollArea className="max-h-10/12">
@@ -63,10 +60,7 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
 
                   <AccordionContent>
                     <PayoutNotificationCard status={"unread"} />
-                    <ReportNotificationCard
-                      roletype={"Learner"}
-                      status={"unread"}
-                    />
+                    <ReportNotificationCard roletype={"Learner"} status={"unread"} />
                   </AccordionContent>
                 </section>
               </AccordionItem>
@@ -83,10 +77,7 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
 
                   <AccordionContent>
                     <PayoutNotificationCard status={"read"} />
-                    <ReportNotificationCard
-                      roletype={"Tutor"}
-                      status={"read"}
-                    />
+                    <ReportNotificationCard roletype={"Tutor"} status={"read"} />
                   </AccordionContent>
                 </section>
               </AccordionItem>

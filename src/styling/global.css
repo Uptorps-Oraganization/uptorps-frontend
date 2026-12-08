@@ -148,7 +148,7 @@
   }
 
   .account_tab_trigger {
-    @apply text-xs data-active:font-semibold! transition-all! duration-500!;
+    @apply text-xs data-active:font-semibold! transition-all! duration-300!;
   }
 
   .table_head_style {
