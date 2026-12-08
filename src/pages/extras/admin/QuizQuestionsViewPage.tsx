@@ -18,25 +18,22 @@ export const AdminQuizQuestionsViewPage = () => {
   return (
     <>
       <div className="p-4">
-        <h1 className="text-sm font-semibold">Quiz Title: Lucky Quiz</h1>
-        <h1 className="text-sm font-semibold">Quiz ID: {quizID}</h1>
+        <h1 className="text-xs md:text-sm font-semibold">Quiz Title: Lucky Quiz</h1>
+        <h1 className="text-xs md:text-sm text-nowrap font-semibold">Quiz ID: {quizID}</h1>
 
-        <section className="pt-4 space-x-4">
-          <Button
-            onClick={setQuestionCreationDialogOpen}
-            className="px-6 h-10 min-w-50"
-          >
+        <section className="pt-4 space-y-2 md:space-x-3 md:space-y-0">
+          <Button onClick={setQuestionCreationDialogOpen} className="w-full h-12 md:max-w-fit md:h-10 md:px-10">
             <CirclePlusIcon />
             Add New Question
           </Button>
 
-          <Button className="px-6 h-10 min-w-50">
+          <Button className="w-full h-12 md:max-w-fit md:h-10 md:px-10">
             <RefreshCw />
             Reload Questions
           </Button>
         </section>
 
-        <section className="grid grid-cols-2 gap-2 pt-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4">
           <QuizQuestionCard />
           <QuizQuestionCard />
         </section>
