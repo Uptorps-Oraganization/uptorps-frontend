@@ -13,7 +13,7 @@ export const ConfigContainerCard = () => {
         <Card>
           <CardHeader className="border-b">
             <CardTitle className="flex flex-row justify-between items-center">
-              <span className="flex flex-row items-center">
+              <span className="flex flex-row items-center text-xs md:text-sm">
                 Difficulty
                 <GitCommitHorizontalIcon />
                 Levels

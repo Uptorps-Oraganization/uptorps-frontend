@@ -28,50 +28,20 @@ export const AdminQuizzes = () => {
         <section className="px-4">
           <p className="font-semibold">Quizzes Statistics</p>
 
-          <div
-            id="adminOverviewSection"
-            className="grid grid-cols-3 gap-4 pt-2"
-          >
-            <QuizStatCard
-              title={"Total Quizzes"}
-              figure={10}
-              trendicon={CircleDotIcon}
-            />
+          <div id="adminOverviewSection" className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <QuizStatCard title={"Total Quizzes"} figure={10} trendicon={CircleDotIcon} />
 
-            <QuizStatCard
-              title={"Total Free Quizzes"}
-              figure={6}
-              trendicon={CircleDotIcon}
-            />
+            <QuizStatCard title={"Total Free Quizzes"} figure={6} trendicon={CircleDotIcon} />
 
-            <QuizStatCard
-              title={"Total Premium Quizzes"}
-              figure={4}
-              trendicon={CircleDotIcon}
-            />
+            <QuizStatCard title={"Total Premium Quizzes"} figure={4} trendicon={CircleDotIcon} />
           </div>
 
-          <div
-            id="adminOverviewSection"
-            className="grid grid-cols-3 gap-4 pt-2"
-          >
-            <QuizStatCard
-              title={"Levels Count"}
-              figure={18}
-              trendicon={LayersIcon}
-            />
+          <div id="adminOverviewSection" className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <QuizStatCard title={"Levels Count"} figure={18} trendicon={LayersIcon} />
 
-            <QuizStatCard
-              title={"Programmes Count"}
-              figure={16}
-              trendicon={DatabaseIcon}
-            />
+            <QuizStatCard title={"Programmes Count"} figure={16} trendicon={DatabaseIcon} />
 
-            <QuizStatCard
-              title={"Courses Count"}
-              figure={24}
-              trendicon={GraduationCapIcon}
-            />
+            <QuizStatCard title={"Courses Count"} figure={24} trendicon={GraduationCapIcon} />
           </div>
         </section>
 
@@ -87,11 +57,7 @@ export const AdminQuizzes = () => {
           <p className="font-semibold">Quizzes Uploads & Details</p>
 
           <div className="flex flex-row items-center">
-            <Button
-              className="px-6 h-10 max-w-fit"
-              onClick={setQuizCreationDialogOpen}
-              {...triggerProps}
-            >
+            <Button className="w-full h-12 md:max-w-fit md:h-10 md:px-10" onClick={setQuizCreationDialogOpen} {...triggerProps}>
               <BrainIcon ref={BrainIconRef} />
               Create A New Quiz
             </Button>

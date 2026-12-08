@@ -17,7 +17,7 @@ export const QuizDisplayCard = () => {
         <CardContent>
           <section>
             <Tabs defaultValue="all" className="w-full" onValueChange={(value) => setTabValue(value)}>
-              <TabsList className="space-x-3">
+              <TabsList className="overflow-x-auto overflow-y-hidden scroll-smooth max-w-full justify-start space-x-3">
                 <TabsTrigger className="account_tab_trigger" value="all">
                   ALL
                 </TabsTrigger>

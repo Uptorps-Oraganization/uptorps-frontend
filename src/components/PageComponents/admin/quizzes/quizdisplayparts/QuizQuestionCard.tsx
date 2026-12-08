@@ -1,5 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
 import { SquarePenIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { CirclePlusIcon } from "lucide-react";
@@ -17,32 +18,34 @@ export const QuizQuestionCard = () => {
           </CardAction>
 
           <CardTitle className="flex flex-row justify-between items-center pt-2">
-            <span className="font-semibold">Question</span>
+            <span className="font-semibold">ID: edadad-3224-32323</span>
           </CardTitle>
+        </CardHeader>
 
-          <CardDescription>
-            <span className="text-sm">Neither the teacher nor the students _______ able to solve the complex riddle during yesterday's class.</span>
-          </CardDescription>
+        <CardContent>
+          <span className="text-sm">Neither the teacher nor the students _______ able to solve the complex riddle during yesterday's class.</span>
 
-          <section className="flex flex-row pt-2 space-x-2">
-            <Button onClick={setAnswerCreationDialogOpen} className="text-green-500" variant="outline">
+          <Separator className="my-2" />
+
+          <section className="w-full flex flex-col md:flex-row pt-2 space-y-2 md:space-x-2 md:space-y-0">
+            <Button onClick={setAnswerCreationDialogOpen} className="w-full h-10 md:max-w-fit md:h-8 text-green-500" variant="outline">
               <CirclePlusIcon />
               Add Answer
             </Button>
 
-            <Button onClick={setQuestionEditOpen} className="text-green-500" variant="outline">
+            <Button onClick={setQuestionEditOpen} className="w-full h-10 md:max-w-fit md:h-8 text-green-500" variant="outline">
               <SquarePenIcon />
               Edit Question
             </Button>
 
-            <Button onClick={setQuestionDeleteOpen} className="text-destructive" variant="outline">
+            <Button onClick={setQuestionDeleteOpen} className="w-full h-10 md:max-w-fit md:h-8 text-destructive" variant="outline">
               <Trash2Icon /> Delete Question
             </Button>
           </section>
-        </CardHeader>
+        </CardContent>
 
         <CardFooter>
-          <div className="flex flex-col">
+          <div className="w-full flex flex-col">
             <section className="flex flex-row justify-between items-center pb-2">
               <span className="font-semibold">Answers</span>
             </section>

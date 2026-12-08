@@ -72,7 +72,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         <>
           <div className="flex flex-col justify-center items-center gap-2 py-4">
             <CircleOff size={35} className="text-destructive" />
-            <span className="text-sm font-semibold">{props.configType === "difficulty" && "No difficulty added"}</span>
+            <span className="text-xs md:text-sm font-semibold">{props.configType === "difficulty" && "No difficulty added"}</span>
           </div>
         </>
       );
@@ -86,9 +86,9 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.25, ease: "easeInOut" }}
-          className="px-10 space-y-4"
+          className="px-1 md:px-8 gap-4"
         >
-          <section className="grid grid-cols-3 gap-3">
+          <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {configItemData?.map((item, index) =>
               typeof item === "object" && "difficulty" in item ? <ConfigItem key={index} name={item.difficulty} description={item.description} type="difficulty" /> : null,
             )}
@@ -106,14 +106,13 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         animate={{ opacity: 1, y: 0 }}
         exit={{ opacity: 0, y: -6 }}
         transition={{ duration: 0.25, ease: "easeInOut" }}
-        className="px-10 space-y-4"
+        className="px-1 md:px-8 space-y-4"
       >
-        <section className="flex flex-row gap-2">
-          <Button onClick={() => setShowInput(true)} className="px-10 h-10" {...triggerProps}>
-            <CirclePlusIcon ref={addRef} />
-            Add {props.configType[0].toUpperCase() + props.configType.slice(1)}
-          </Button>
-        </section>
+        <Button onClick={() => setShowInput(true)} className="w-full h-12 md:w-auto md:h-10 md:px-10" {...triggerProps}>
+          <CirclePlusIcon ref={addRef} />
+          Add {props.configType[0].toUpperCase() + props.configType.slice(1)}
+        </Button>
+
         {showInput && (
           <motion.div
             initial={{ opacity: 0, scale: 0.7 }}
@@ -127,22 +126,23 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
             }}
             className="flex flex-col"
           >
-            <section className="w-fit flex flex-row items-center gap-2">
-              <form id="config-input-form" onSubmit={handleSubmit(handleConfigUpload)}>
+            <section className="w-full flex flex-col md:flex-row items-center md:items-start gap-2">
+              <form className="w-full md:max-w-60 " id="config-input-form" onSubmit={handleSubmit(handleConfigUpload)}>
                 <Input
-                  className="min-w-60"
                   {...register("name")}
                   type="text"
                   placeholder={
                     props.configType === "level" ? "Type the level here....." : props.configType === "programme" ? "Type the programme here....." : "Type the course here....."
                   }
                 />
+
+                {errors && <p className="text-[12px] font-medium text-destructive">{errors.name?.message}</p>}
               </form>
 
               <div className="w-fit flex flex-row items-center gap-2">
-                {acceptLoading && <Spinner className="mr-0! size-3!" />}
+                {acceptLoading && <Spinner className="mr-0! size-3! md:size-4!" />}
 
-                <Button type="submit" form="config-input-form" className="size-7 text-white bg-green-500 rounded-full hover:text-green-500" variant="ghost">
+                <Button type="submit" form="config-input-form" className="size-8 text-white bg-green-500 rounded-full hover:text-green-500" variant="ghost">
                   <CircleCheckIcon />
                 </Button>
 
@@ -151,7 +151,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
                     setShowInput(false);
                     formReset();
                   }}
-                  className="size-7 text-white bg-destructive rounded-full hover:text-destructive"
+                  className="size-8 text-white bg-destructive rounded-full hover:text-destructive"
                   variant="ghost"
                 >
                   <CircleXIcon />
@@ -159,21 +159,19 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               </div>
 
               {uploadStatus == "success" && (
-                <Badge className="badge_in_table text-green-500 bg-green-500/10">
+                <Badge className="md:self-center badge_in_table text-green-500 bg-green-500/10">
                   <LayersIcon className="size-3" />
                   {props.configType[0].toUpperCase() + props.configType.slice(1)} Added
                 </Badge>
               )}
 
               {uploadStatus == "failure" && (
-                <Badge className="badge_in_table text-destructive bg-destructive/10">
+                <Badge className="md:self-center badge_in_table text-destructive bg-destructive/10">
                   <XIcon className="size-3" />
                   {props.configType[0].toUpperCase() + props.configType.slice(1)} Not Added
                 </Badge>
               )}
             </section>
-
-            {errors && <p className="text-[12px] font-medium text-destructive">{errors.name?.message}</p>}
           </motion.div>
         )}
 
@@ -181,7 +179,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           <>
             <div className="flex flex-col justify-center items-center gap-2 py-4">
               <CircleOff size={35} className="text-destructive" />
-              <span className="text-sm font-semibold">
+              <span className="text-xs md:text-sm font-semibold">
                 {props.configType === "level" && `${configQueryData.difficulty} has no level added`}
                 {props.configType === "programme" && `${configQueryData.level} has no programme added`}
                 {props.configType === "course" && `${configQueryData.programme} has no course added`}
@@ -190,7 +188,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           </>
         )}
 
-        <section className="grid grid-cols-3 gap-3">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {configItemData?.map((item, index) => {
             if (props.configType === "level" && typeof item === "object" && "level" in item) {
               return <ConfigItem key={index} name={item.level} type="level" />;
