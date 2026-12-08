@@ -10,13 +10,13 @@ export const AdminAnalytics = () => {
     <>
       <div className="flex flex-1 justify-center items-center">
         <section className="flex flex-col justify-center items-center">
-          <p className="font-sans">
+          <p>
             Site Analytics Handled With <b className="text-green-500">Umami</b>
           </p>
 
-          <img className="size-50 my-2 animate-pulse" src={umamiIcon} alt="umami" />
+          <img className="size-30 md:size-50 my-2" src={umamiIcon} alt="umami" />
 
-          <Button className="p-5 px-8" {...triggerProps}>
+          <Button className="w-80 h-12 md:h-10 p-5 px-8" {...triggerProps}>
             <ArrowUpRight ref={ref} />
             Visit Analytics Dashbord
           </Button>
