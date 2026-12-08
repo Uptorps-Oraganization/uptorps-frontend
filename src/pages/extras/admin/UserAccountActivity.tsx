@@ -18,11 +18,11 @@ export const UserAccountActivity = () => {
   return (
     <>
       <div className="flex flex-col gap-4">
-        <section className="flex flex-row justify-start items-center px-10">
+        <section className="flex flex-col justify-center md:flex-row md:justify-start items-center md:px-10">
           <div className="p-4">
             <UserProfileImg
-              size="size-40"
-              borderStyle="border-8"
+              size={"size-20 md:size-40"}
+              borderStyle="border-4 md:border-8"
               headerImgUrl={
                 "https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=d6bd97&skinColor=e9d3b0&hairColor=4a3526&outlineColor=4a3526&eyebrowsColor=4a3526&eyesColor=4a3526&noseColor=4a3526&mouthColor=4a3526&frecklesColor=4a3526&glassesColor=4a3526&earringsColor=4a3526&hairAccessoriesColor=4a3526&seed=62tesywc"
               }
@@ -39,29 +39,18 @@ export const UserAccountActivity = () => {
               <span className="text-xs">Subscription Status: Free</span>
             </section>
 
-            <section className="flex flex-row gap-2 pt-3">
-              <Button
-                onClick={setSendEmailOpen}
-                variant="outline"
-              >
+            <section className="flex flex-col md:flex-row gap-2 pt-3">
+              <Button onClick={setSendEmailOpen} variant="outline">
                 <SendIcon />
                 Send Email
               </Button>
 
-              <Button
-                onClick={setSuspendAccountOpen}
-                className="text-amber-500"
-                variant="outline"
-              >
+              <Button onClick={setSuspendAccountOpen} className="text-amber-500" variant="outline">
                 <BanIcon />
                 Suspend Account
               </Button>
 
-              <Button
-                onClick={setDeleteAccoutOpen}
-                className="text-destructive"
-                variant="outline"
-              >
+              <Button onClick={setDeleteAccoutOpen} className="text-destructive" variant="outline">
                 <Trash2Icon />
                 Delete Account
               </Button>
@@ -69,51 +58,27 @@ export const UserAccountActivity = () => {
           </div>
         </section>
 
-        <section className="px-8">
+        <section className="px-4 md:px-8">
           <p className="font-semibold">Activity Summary</p>
 
-          <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard
-              title={"Quizzes Completed"}
-              figure={23}
-              trendicon={BrainIcon}
-            />
-            <UserStatCard
-              title={"Courses Completed"}
-              figure={10}
-              trendicon={GraduationCapIcon}
-            />
-            <UserStatCard
-              title={"Referrals Achieved"}
-              figure={22}
-              trendicon={UserGroupIcon}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <UserStatCard title={"Quizzes Completed"} figure={23} trendicon={BrainIcon} />
+            <UserStatCard title={"Courses Completed"} figure={10} trendicon={GraduationCapIcon} />
+            <UserStatCard title={"Referrals Achieved"} figure={22} trendicon={UserGroupIcon} />
           </div>
         </section>
 
-        <section className="px-8">
+        <section className="px-4 md:px-8">
           <p className="font-semibold">Wallet Summary</p>
 
-          <div className="grid grid-cols-3 gap-4 pt-2">
-            <RevenueStatCard
-              title={"Wallet Balance"}
-              amount={120}
-              trendicon={CircleDotIcon}
-            />
-            <RevenueStatCard
-              title={"Total Earnings"}
-              amount={200}
-              trendicon={CircleDotIcon}
-            />
-            <RevenueStatCard
-              title={"Total Withdrawal"}
-              amount={80}
-              trendicon={CircleDotIcon}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <RevenueStatCard title={"Wallet Balance"} amount={120} trendicon={CircleDotIcon} />
+            <RevenueStatCard title={"Total Earnings"} amount={200} trendicon={CircleDotIcon} />
+            <RevenueStatCard title={"Total Withdrawal"} amount={80} trendicon={CircleDotIcon} />
           </div>
         </section>
 
-        <section className="px-8">
+        <section className="px-4 md:px-8">
           <p className="font-semibold">Transactions & Cash Flow</p>
 
           <div className="pt-2 pb-4">

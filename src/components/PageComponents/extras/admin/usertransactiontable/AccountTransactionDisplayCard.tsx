@@ -13,8 +13,8 @@ export const AccountTransactionDisplayCard = () => {
     <>
       <Card>
         <CardHeader>
-          <section className="w-6/12 flex flex-row justify-between items-center gap-4 h-8">
-            <InputGroup className="h-full">
+          <section className="flex flex-row justify-between items-center gap-4 h-8">
+            <InputGroup className="w-full md:max-w-120">
               <InputGroupAddon align="inline-start">
                 <SearchIcon className="size-4 cursor-auto" />
               </InputGroupAddon>
@@ -27,7 +27,7 @@ export const AccountTransactionDisplayCard = () => {
         <CardContent>
           <section>
             <Tabs defaultValue="all" className="w-full" onValueChange={(value) => setTabValue(value)}>
-              <TabsList className="space-x-3">
+              <TabsList className="overflow-x-auto overflow-y-hidden scroll-smooth max-w-full justify-start space-x-3">
                 <TabsTrigger className="account_tab_trigger" value="all">
                   ALL
                 </TabsTrigger>
