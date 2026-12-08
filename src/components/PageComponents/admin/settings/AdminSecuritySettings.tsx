@@ -9,7 +9,7 @@ import { CheckCheck, SaveCheck } from "lucide-react";
 import { useEffect, useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { PasswordInputField } from "../../auth/PasswordInputField";
-import { TwoFactorAuthSetupDialog } from "./dialog/TwoFactorAuthSetupDialog";
+import { TwoFactorAuthSetupDialog } from "../../sharedcomponents/dialogs/TwoFactorAuthSetupDialog";
 
 export const AdminSecuritySettings = () => {
   const [passwordChangeState, setPasswordChangeState] = useState(false);

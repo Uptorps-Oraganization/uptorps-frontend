@@ -1,7 +1,6 @@
 import { AdminProfileSettings } from "@/components/PageComponents/admin/settings/AdminProfileSettings";
 import { AdminSecuritySettings } from "@/components/PageComponents/admin/settings/AdminSecuritySettings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-
 import { ShieldCogCorner, UserRoundCog } from "lucide-react";
 
 export const AdminSettings = () => {

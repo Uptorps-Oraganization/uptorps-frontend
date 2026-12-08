@@ -116,12 +116,12 @@ export const SignIn = () => {
             Go to Admin Page
           </Button>
 
-          <Button
+        {/*   <Button
             onClick={() => navigate("/userpage/tutoractionpage/dashboard", { replace: true })}
             className="w-80 h-9 flex flex-row  items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
           >
             Go to Tutor Page
-          </Button>
+          </Button> */}
         </div>
       </div>
     </>

@@ -1,0 +1,129 @@
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Spinner } from "@/components/ui/spinner";
+import { useIconHover } from "@animateicons/react";
+import { ImagePlusIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { CircleCheckBig, CircleXIcon, SaveCheck } from "lucide-react";
+import { useState } from "react";
+import { useForm, type SubmitHandler } from "react-hook-form";
+import { accountProfileSettingsSchema, type AccountProfileSettingsType } from "../../../../typesnschemas/schemas/AccountSchema";
+import { TextInputField } from "../../auth/TextInputField";
+import BeepingDot from "../../sharedcomponents/BeepingDot";
+import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
+
+export const LearnerProfileSettings = () => {
+  const { ref: ImagePlusIconRef, triggerProps } = useIconHover({ trigger: "hover" });
+
+  const [picChangeState, setpicChangeState] = useState(false);
+  const [profdetailchangeState, setprofdetailchangeState] = useState(false);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AccountProfileSettingsType>({
+    resolver: zodResolver(accountProfileSettingsSchema),
+  });
+
+  const handleProfilePicChange = () => {
+    setpicChangeState(true);
+    setTimeout(() => {
+      setpicChangeState(false);
+    }, 2000);
+  };
+
+  const handleProfileDetailChange: SubmitHandler<AccountProfileSettingsType> = (data) => {
+    setprofdetailchangeState(true);
+    setTimeout(() => {
+      console.log(data);
+      setprofdetailchangeState(false);
+    }, 2000);
+  };
+
+  return (
+    <>
+      <div className="h-full flex flex-row items-start py-5 space-x-5">
+        <section className="w-5/12 h-full flex flex-col justify-between items-center space-y-6">
+          <div className="flex flex-col justify-center items-center space-y-6">
+            <UserProfileImg
+              size="size-35"
+              borderStyle="border-8"
+              headerImgUrl={
+                "https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=d6bd97&skinColor=e9d3b0&hairColor=4a3526&outlineColor=4a3526&eyebrowsColor=4a3526&eyesColor=4a3526&noseColor=4a3526&mouthColor=4a3526&frecklesColor=4a3526&glassesColor=4a3526&earringsColor=4a3526&hairAccessoriesColor=4a3526&seed=62tesywc"
+              }
+              altText={"UserImg"}
+            />
+
+            <Button variant={"outline"} onClick={() => handleProfilePicChange()} className="px-8 h-9 max-w-fit" {...triggerProps}>
+              {picChangeState ? <Spinner /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
+              Change Profile Picture
+            </Button>
+          </div>
+
+          <div className="flex flex-col justify-center items-center space-y-2 border p-2">
+            <BeepingDot color="red" size="sm" />
+
+            <span>Your new email is awaiting verification.</span>
+
+            <span>
+              <i className="text-green-500">Verify or </i>
+              <i className="text-destructive">Forfeit</i>
+            </span>
+
+            <span className="border border-destructive p-1 px-3 rounded-full">newemail@whoseewho.com</span>
+
+            <Button className="w-70 h-12 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary">
+              <CircleCheckBig />
+              Verify Pending Email
+            </Button>
+
+            <Button variant={"destructive"} className="w-70 h-12 md:h-8 font-semibold" disabled={picChangeState && true}>
+              <CircleXIcon />
+              Forfeit Change
+            </Button>
+          </div>
+        </section>
+
+        <Separator orientation="vertical" />
+
+        <section className="size-full flex flex-col px-8 items-center">
+          <form onSubmit={handleSubmit(handleProfileDetailChange)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-2">
+            <TextInputField
+              type={"text"}
+              label="Username"
+              fieldname={"username"}
+              fieldicon={UserIcon}
+              register={register}
+              placeholder={"Enter your username"}
+              required={true}
+              errors={errors}
+            />
+
+            <TextInputField
+              type={"email"}
+              label="Email"
+              fieldname={"email"}
+              fieldicon={MailIcon}
+              register={register}
+              placeholder={"Enter your email"}
+              required={true}
+              errors={errors}
+            />
+
+            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-500 text-primary-foreground hover:text-secondary" disabled={picChangeState && true}>
+              {profdetailchangeState ? <Spinner /> : <SaveCheck />}
+              Save Changes
+            </Button>
+          </form>
+
+          <span className="w-full pt-6">
+            <i className="text-green-500">NB: </i>
+            Changing email would require a verification, so your new email will be pending until verification. Please check this page for a "Verify Pending Email" button to verify
+            your new email.
+          </span>
+        </section>
+      </div>
+    </>
+  );
+};

@@ -4,8 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Spinner } from "@/components/ui/spinner";
 import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
 import { twoFactorAuthCodeSchema, type TwoFactorAuthCodeType } from "@/typesnschemas/schemas/AccountSchema";
-import { LockPassword } from "@animateicons/react/huge";
-import { XIcon } from "@animateicons/react/lucide";
+import { ShieldLock, XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
@@ -53,7 +52,7 @@ export const TwoFactorAuthSetupDialog = () => {
                 type={"text"}
                 label="Generated Code"
                 fieldname={"twoFactorAuthCode"}
-                fieldicon={LockPassword}
+                fieldicon={ShieldLock}
                 register={register}
                 placeholder={"Enter your 2FA auth code"}
                 required={true}
