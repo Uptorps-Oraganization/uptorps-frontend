@@ -18,7 +18,7 @@ export const RevenueStatCard = (props: StatType) => {
       <Card>
         <CardHeader>
           <CardDescription>{props.title}</CardDescription>
-          <CardTitle className="text-3xl font-semibold tabular-nums">{formatAmountWithCurrencySymbol(props.amount)}</CardTitle>
+          <CardTitle className="text-2xl font-semibold tabular-nums">{formatAmountWithCurrencySymbol(props.amount)}</CardTitle>
           <CardAction>
             <Badge variant="secondary" className="font-semibold py-3">
               <FieldIcon className="size-4" />

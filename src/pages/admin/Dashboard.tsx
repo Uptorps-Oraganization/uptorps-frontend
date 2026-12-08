@@ -11,62 +11,28 @@ export const AdminDashboard = () => {
         <section className="px-4">
           <p className="font-semibold">Account Statistics</p>
 
-          <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard
-              title={"Total Users"}
-              figure={10345}
-              trend={"+12.5%"}
-              trendicon={TrendingUp}
-              overallcomment={"Total for the last 6 months: 3,345 (3k)"}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <UserStatCard title={"Total Users"} figure={10345} trend={"+12.5%"} trendicon={TrendingUp} overallcomment={"Total for the last 6 months: 3,345 (3k)"} />
 
-            <UserStatCard
-              title={"Total Learners"}
-              figure={10000}
-              trend={"+2.5%"}
-              trendicon={TrendingUp}
-              overallcomment={"Learners for the last 6 months: 1,453"}
-            />
+            <UserStatCard title={"Total Learners"} figure={10000} trend={"+2.5%"} trendicon={TrendingUp} overallcomment={"Learners for the last 6 months: 1,453"} />
 
-            <UserStatCard
-              title={"Total Tutors"}
-              figure={345}
-              trend={"+10.5%"}
-              trendicon={TrendingUp}
-              overallcomment={"Tutors for the last 6 months: 45"}
-            />
+            <UserStatCard title={"Total Tutors"} figure={345} trend={"+10.5%"} trendicon={TrendingUp} overallcomment={"Tutors for the last 6 months: 45"} />
           </div>
         </section>
 
         <section className="px-4">
           <p className="font-semibold">Revenue Statistics</p>
 
-          <div className="grid grid-cols-3 gap-4 pt-2">
-            <RevenueStatCard
-              title={"Overall Revenue"}
-              amount={100200}
-              trendicon={CircleDotIcon}
-              overallcomment={"All time revenue generated"}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={CircleDotIcon} overallcomment={"All time revenue generated"} />
 
-            <RevenueStatCard
-              title={"Recent Revenue"}
-              amount={20265}
-              trend={"+1.5%"}
-              trendicon={TrendingUp}
-              overallcomment={"Revenue for the last 6 months"}
-            />
+            <RevenueStatCard title={"Recent Revenue"} amount={20265} trend={"+1.5%"} trendicon={TrendingUp} overallcomment={"Revenue for the last 6 months"} />
 
-            <RevenueStatCard
-              title={"Total Payouts"}
-              amount={40200}
-              trendicon={CircleDotIcon}
-              overallcomment={"All time successful payouts"}
-            />
+            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={CircleDotIcon} overallcomment={"All time successful payouts"} />
           </div>
         </section>
 
-        <section className="grid grid-cols-2 gap-4 px-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 px-4">
           <div>
             <p className="font-semibold">Revenue Metrics</p>
 

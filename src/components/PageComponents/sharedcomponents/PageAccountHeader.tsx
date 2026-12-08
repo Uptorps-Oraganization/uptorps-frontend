@@ -15,7 +15,7 @@ export const PageAccountHeader = (props: PageAccountHeaderType) => {
           {theme == "dark" ? <SunIcon /> : <Moon />}
         </Button>
 
-        <div className="flex flex-row items-center rounded-full border-4 p-0.5 space-x-2">
+        <div className="hidden md:flex flex-row items-center rounded-full border-4 p-0.5 space-x-2">
           <p className="text-xs font-semibold px-2">{props.accountName}</p>
 
           <span className="bg-green-500/10 text-[11px] text-green-500 rounded-full px-2">{props.accountRole}</span>

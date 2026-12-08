@@ -18,7 +18,7 @@ export const UserStatCard = (props: StatType) => {
       <Card>
         <CardHeader>
           <CardDescription>{props.title}</CardDescription>
-          <CardTitle className="text-3xl font-semibold tabular-nums">{formatFigureAsRaw(props.figure)}</CardTitle>
+          <CardTitle className="text-2xl font-semibold tabular-nums">{formatFigureAsRaw(props.figure)}</CardTitle>
           <CardAction>
             <Badge variant="secondary" className="font-semibold py-3">
               <FieldIcon className="size-4" />

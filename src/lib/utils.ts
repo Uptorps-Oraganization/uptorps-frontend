@@ -28,7 +28,7 @@ export const formatAmountWithCurrencySymbol = (amount: number) => {
   });
 
   const formatted = formatter.format(amount);
-  return formatted.replace(/[A-Z₵GHC¢$€£]+/gi, "₵ ");
+  return formatted.replace(/[A-Z₵GHC¢$€£]+/gi, "₵");
 };
 
 export const displayShortDate = (date: Date) => {
