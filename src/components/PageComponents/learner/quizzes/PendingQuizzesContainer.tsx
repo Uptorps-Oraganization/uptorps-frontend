@@ -23,7 +23,7 @@ export const PendingQuizzesContainer = () => {
 
   return (
     <>
-      <div className="grid grid-cols-3 gap-2 pt-2">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2">
         {pendingQuizzes.map(
           ({ title, description, timing, remainingTime, numbOfAnsweredQuestions, numbOfQuestions }, index) =>
             Math.floor(index / 3) === currentPendingQuizGroupIndex && (
