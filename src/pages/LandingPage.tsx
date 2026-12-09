@@ -45,7 +45,7 @@ const LandingPage = () => {
   const { theme, setTheme } = useTheme();
   const { testimonialIndex, subscribeLoadingState, setTestimonialIndex, prevTestimonial, nextTestimonial, setSubscribeLoadingState } = useHomeStore();
 
-  const { isMediumScreen, isLargeScreen } = useReponsiveScreen();
+  const { isSmallScreen, isLargeScreen } = useReponsiveScreen();
 
   const {
     register,
@@ -96,13 +96,15 @@ const LandingPage = () => {
 
             <Link to={"/auth/signin"}>
               <Button className="w-fit md:w-20 lg:w-25 text-[13px]" variant="secondary">
-                {isMediumScreen ? "Sign In" : <LogIn />}
+                <LogIn />
+                {!isSmallScreen && "Sign In"}
               </Button>
             </Link>
 
             <Link to={"/auth/signup"}>
               <Button className="w-fit md:w-20 lg:w-25 text-[13px]" variant="secondary">
-                {isMediumScreen ? "Sign Up" : <UserPlus />}
+                <UserPlus />
+                {!isSmallScreen && "Sign Up"}
               </Button>
             </Link>
           </section>
@@ -114,7 +116,7 @@ const LandingPage = () => {
               <Particles
                 className="absolute top-0 left-0 right-0 bottom-0"
                 particleColors={["#ffffff"]}
-                particleCount={1000}
+                particleCount={1200}
                 particleSpread={10}
                 speed={0.2}
                 particleBaseSize={80}
@@ -152,8 +154,7 @@ const LandingPage = () => {
                 </article>
 
                 <h2 className="text-sm">
-                  Uptorps integrates teaching, learning and earning into a unified platform. Start your journey to educational and financial inclusion
-                  today.
+                  Uptorps integrates teaching, learning and earning into a unified platform. Start your journey to educational and financial inclusion today.
                 </h2>
 
                 <div className="flex flex-col justify-center md:justify-start items-center md:flex-row mt-5 space-x-0 md:space-x-2 space-y-2 md:space-y-0  pointer-events-auto">
@@ -246,14 +247,9 @@ const LandingPage = () => {
             <p className="w-11/12 lg:w-8/12 py-6 text-xl md:text-3xl text-secondary text-center text-pretty">
               Subscribe to our newsletter to get updates on our features, policies and processes.
             </p>
-            <span className="w-8/12 py-2 text-[14px] text-green-500/90 text-center">
-              Get the latest updates, tips, and exclusive offers delivered to your inbox.
-            </span>
+            <span className="w-8/12 py-2 text-[14px] text-green-500/90 text-center">Get the latest updates, tips, and exclusive offers delivered to your inbox.</span>
 
-            <form
-              onSubmit={handleSubmit(handleNewsletterSub)}
-              className="flex flex-col md:flex-row items-center md:items-start py-3 space-x-0 space-y-2 md:space-x-4 md:space-y-0"
-            >
+            <form onSubmit={handleSubmit(handleNewsletterSub)} className="flex flex-col md:flex-row items-center md:items-start py-3 space-x-0 space-y-2 md:space-x-4 md:space-y-0">
               <div>
                 <InputGroup className="w-85 h-10 border border-green-500">
                   <InputGroupAddon align="inline-end">

@@ -1,12 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { useReponsiveScreen } from "@/hooks/useReponsiveScreen";
 import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
 import { SquarePenIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { CirclePlusIcon } from "lucide-react";
 import { QuizQuestionAnswerCard } from "./QuizQuestionAnswerCard";
 
 export const QuizQuestionCard = () => {
+  const { isSmallScreen } = useReponsiveScreen();
   const { setQuestionEditOpen, setQuestionDeleteOpen, setAnswerCreationDialogOpen } = useQuestionPageStore();
 
   return (
@@ -27,19 +29,20 @@ export const QuizQuestionCard = () => {
 
           <Separator className="my-2" />
 
-          <section className="w-full flex flex-col md:flex-row pt-2 space-y-2 md:space-x-2 md:space-y-0">
-            <Button onClick={setAnswerCreationDialogOpen} className="w-full h-10 md:max-w-fit md:h-8 text-green-500" variant="outline">
+          <section className="flex flex-row pt-2 gap-2">
+            <Button onClick={setAnswerCreationDialogOpen} className="w-fit h-10 md:h-8 text-green-500" variant="outline">
               <CirclePlusIcon />
-              Add Answer
+              {!isSmallScreen && "Add Answer"}
             </Button>
 
-            <Button onClick={setQuestionEditOpen} className="w-full h-10 md:max-w-fit md:h-8 text-green-500" variant="outline">
+            <Button onClick={setQuestionEditOpen} className="w-fit h-10 md:h-8 text-green-500" variant="outline">
               <SquarePenIcon />
-              Edit Question
+              {!isSmallScreen && "Edit Question"}
             </Button>
 
-            <Button onClick={setQuestionDeleteOpen} className="w-full h-10 md:max-w-fit md:h-8 text-destructive" variant="outline">
-              <Trash2Icon /> Delete Question
+            <Button onClick={setQuestionDeleteOpen} className="w-fit h-10 md:h-8 text-destructive" variant="outline">
+              <Trash2Icon />
+              {!isSmallScreen && "Delete Question"}
             </Button>
           </section>
         </CardContent>

@@ -50,7 +50,7 @@ export const QuizCreationDialog = () => {
             </Button>
 
             <DialogHeader className="text-green-500!">
-              <DialogTitle>Create A Quiz</DialogTitle>
+              <DialogTitle>Create Quiz</DialogTitle>
               <DialogDescription>Setup a quiz that can be accessed by learners</DialogDescription>
             </DialogHeader>
 
