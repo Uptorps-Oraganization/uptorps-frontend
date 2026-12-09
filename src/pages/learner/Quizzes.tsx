@@ -36,7 +36,7 @@ export const LearnerQuizzes = () => {
           <p className="font-semibold">Quiz Actions</p>
 
           <div className="flex flex-row items-center pt-2">
-            <Button onClick={setRandomQuizDialogShow} className="w-full h-12 md:max-w-fit md:h-10 md:px-10" {...triggerProps}>
+            <Button onClick={setRandomQuizDialogShow} className="w-full h-12 md:max-w-fit md:h-10 md:px-10 text-sm" {...triggerProps}>
               <BrainIcon ref={BrainIconRef} />
               Attempt Randomized Quiz
             </Button>

@@ -13,8 +13,8 @@ export const PayoutDisplayCard = () => {
         </CardHeader>
 
         <CardDescription className="px-4">
-          <section className="w-6/12 flex flex-row justify-between items-center gap-4 h-8">
-            <InputGroup className="h-full">
+          <section className="flex flex-row justify-between items-center gap-4 h-8">
+            <InputGroup className="w-full md:max-w-120">
               <InputGroupAddon align="inline-start">
                 <SearchIcon className="size-4 cursor-auto" />
               </InputGroupAddon>
