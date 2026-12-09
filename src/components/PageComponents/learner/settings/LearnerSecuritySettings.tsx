@@ -58,7 +58,7 @@ export const LearnerSecuritySettings = () => {
 
           {/*  <span>Two Factor Authentication Enabled</span> */}
 
-          <Button onClick={setShowTwoFactorAuthSetupDialog} variant="outline" className="w-70 h-12 md:h-10 mt-2">
+          <Button onClick={setShowTwoFactorAuthSetupDialog} variant="outline" className="w-70 h-10 md:h-12 mt-1">
             <CheckCheck />
             Enable 2FA
           </Button>

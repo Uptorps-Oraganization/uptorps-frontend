@@ -90,8 +90,8 @@ export const AdminProfileSettings = () => {
         {isSmallScreen && <Separator orientation="horizontal" className="my-4" />}
         {!isSmallScreen && <Separator orientation="vertical" />}
 
-        <section className="size-full flex flex-col px-8 items-center">
-          <p className="self-start text-lg font-semibold pb-4">Account Details Settings</p>
+        <section className="size-full flex flex-col px-2 md:px-8 items-center">
+          <p className="self-start text-sm font-semibold pb-4">Account Details Settings</p>
 
           <form onSubmit={handleSubmit(handleProfileDetailChange)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-2">
             <TextInputField
