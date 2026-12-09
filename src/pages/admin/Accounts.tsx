@@ -18,7 +18,7 @@ export const AdminUserAccounts = () => {
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
-        <section className="flex flex-col space-y-2 px-4">
+        <section className="flex flex-col space-y-2 px-2 md:px-4">
           <p className="font-semibold">User Account Statistics</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
@@ -40,7 +40,7 @@ export const AdminUserAccounts = () => {
           </div>
         </section>
 
-        <section className="px-4">
+        <section className="px-2 md:px-4">
           <p className="font-semibold">Account Details & Status</p>
 
           <div className="w-full md:px-2 pt-2">

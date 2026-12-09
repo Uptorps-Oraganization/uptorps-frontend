@@ -8,7 +8,7 @@ export const AdminDashboard = () => {
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
-        <section className="px-4">
+        <section className="px-2 md:px-4">
           <p className="font-semibold">Account Statistics</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
@@ -20,7 +20,7 @@ export const AdminDashboard = () => {
           </div>
         </section>
 
-        <section className="px-4">
+        <section className="px-2 md:px-4">
           <p className="font-semibold">Revenue Statistics</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
@@ -32,7 +32,7 @@ export const AdminDashboard = () => {
           </div>
         </section>
 
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 px-4">
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-4 px-2 md:px-4">
           <div>
             <p className="font-semibold">Revenue Metrics</p>
 

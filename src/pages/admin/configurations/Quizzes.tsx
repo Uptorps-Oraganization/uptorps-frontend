@@ -25,7 +25,7 @@ export const AdminQuizzes = () => {
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
-        <section className="px-4">
+        <section className="px-2 md:px-4">
           <p className="font-semibold">Quizzes Statistics</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
@@ -37,7 +37,7 @@ export const AdminQuizzes = () => {
           </div>
         </section>
 
-        <section className="px-4">
+        <section className="px-2 md:px-4">
           <p className="font-semibold">Quizzes Configurations</p>
 
           <QuizConfigDisplayProvider>
@@ -45,11 +45,11 @@ export const AdminQuizzes = () => {
           </QuizConfigDisplayProvider>
         </section>
 
-        <section className="flex flex-col px-4 space-y-3">
+        <section className="flex flex-col px-2 md:px-4 space-y-3">
           <p className="font-semibold">Quizzes Uploads & Details</p>
 
           <div className="flex flex-row items-center">
-            <Button className="w-full h-12 md:max-w-fit md:h-10 md:px-10" onClick={setQuizCreationDialogOpen} {...triggerProps}>
+            <Button className="w-full h-12 md:max-w-fit md:h-10 md:px-10 text-sm" onClick={setQuizCreationDialogOpen} {...triggerProps}>
               <BrainIcon ref={BrainIconRef} />
               Create New Quiz
             </Button>
