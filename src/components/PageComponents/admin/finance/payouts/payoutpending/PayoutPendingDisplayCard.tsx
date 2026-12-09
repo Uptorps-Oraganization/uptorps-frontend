@@ -1,5 +1,5 @@
 import { DisplayTableFooter } from "@/components/PageComponents/sharedcomponents/tableunits/DisplayTableFooter";
-import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { SearchIcon } from "@animateicons/react/lucide";
@@ -16,8 +16,8 @@ export const PayoutPendingDisplayCard = () => {
           <p className="text-sm font-semibold">PENDING PAYOUT REQUESTS</p>
         </CardHeader>
 
-        <CardDescription className="px-4">
-          <section className="w-6/12 flex flex-row justify-between items-center gap-4 h-8">
+        <CardContent className="space-y-4">
+          <section className="flex flex-row justify-between items-center gap-1 md:gap-6 h-8">
             <InputGroup className="h-full">
               <InputGroupAddon align="inline-start">
                 <SearchIcon className="size-4 cursor-auto" />
@@ -26,12 +26,10 @@ export const PayoutPendingDisplayCard = () => {
               <InputGroupInput type="text" className="text-[14px]!" placeholder="Search payout requests by username, date or amount......." />
             </InputGroup>
           </section>
-        </CardDescription>
 
-        <CardContent>
           <section>
             <Tabs defaultValue="all" className="w-full" onValueChange={(value) => setTabValue(value)}>
-              <TabsList className="space-x-3">
+              <TabsList className="overflow-x-auto overflow-y-hidden scroll-smooth max-w-full justify-start space-x-3">
                 <TabsTrigger className="account_tab_trigger" value="all">
                   ALL
                 </TabsTrigger>

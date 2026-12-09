@@ -17,24 +17,12 @@ export const AdminPayouts = () => {
         <section className="px-4">
           <p className="font-semibold">Payouts Statistics</p>
 
-          <div className="grid grid-cols-3 gap-4 pt-2">
-            <UserStatCard
-              title={"Pending Payout Requests"}
-              figure={100}
-              trendicon={CircleDotIcon}
-            />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+            <UserStatCard title={"Pending Payout Requests"} figure={100} trendicon={CircleDotIcon} />
 
-            <UserStatCard
-              title={"Successful Payouts"}
-              figure={9234}
-              trendicon={CircleDotIcon}
-            />
+            <UserStatCard title={"Successful Payouts"} figure={9234} trendicon={CircleDotIcon} />
 
-            <UserStatCard
-              title={"Failed Payouts"}
-              figure={34}
-              trendicon={CircleDotIcon}
-            />
+            <UserStatCard title={"Failed Payouts"} figure={34} trendicon={CircleDotIcon} />
           </div>
         </section>
 
