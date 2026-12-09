@@ -24,19 +24,14 @@ export const ReferralNetworkCard = () => {
           </CardAction>
         </CardHeader>
 
-        <CardContent className="flex flex-col gap-4">
-          <ReferralNetworkLevelItem percentage={20} level={1} refsCount={5} refsAmount={250} />
-          <ReferralNetworkLevelItem percentage={10} level={2} refsCount={12} refsAmount={180} />
-          <ReferralNetworkLevelItem percentage={5} level={3} refsCount={7} refsAmount={45} />
+        <CardContent className="flex flex-col gap-2 px-2 md:px-4">
+          <ReferralNetworkLevelItem level={1} refsCount={5} refsAmount={250} />
+          <ReferralNetworkLevelItem level={2} refsCount={12} refsAmount={180} />
+          <ReferralNetworkLevelItem level={3} refsCount={7} refsAmount={45} />
         </CardContent>
 
         <CardFooter className="justify-center">
-          <Button
-            onClick={() => navigate("/userpage/learneractionpage/referrals")}
-            className="text-green-500 bg-green-500/10"
-            variant="ghost"
-            {...triggerProps}
-          >
+          <Button onClick={() => navigate("/userpage/learneractionpage/referrals")} className="text-green-500 bg-green-500/10" variant="ghost" {...triggerProps}>
             <EyeIcon ref={eyeRef} />
             View Full Referral Tree
           </Button>

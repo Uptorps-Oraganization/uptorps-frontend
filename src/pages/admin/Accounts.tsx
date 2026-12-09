@@ -29,7 +29,7 @@ export const AdminUserAccounts = () => {
             <UserStatCard title={"Total Tutors"} figure={345} trend={"+10.5%"} trendicon={TrendingUp} />
           </div>
 
-          <Separator className={"h-10"} orientation="horizontal" />
+          <Separator className="h-10" orientation="horizontal" />
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             <UserStatCard title={"Premium Accounts"} figure={9234} trendicon={CircleDotIcon} />

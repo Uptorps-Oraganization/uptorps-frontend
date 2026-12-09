@@ -159,7 +159,6 @@ export type QuizNCourseDialogType = {
 };
 
 export type ReferralLevelCardType = {
-  percentage: number;
   level: number;
   refsCount: number;
   refsAmount: number;
