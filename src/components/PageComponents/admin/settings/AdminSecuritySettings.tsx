@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
+import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
 import { accountPasswordSettingsSchema, type AccountPasswordSettingsType } from "@/typesnschemas/schemas/AccountSchema";
 import { ShieldOff } from "@animateicons/react/huge";
@@ -12,6 +13,7 @@ import { PasswordInputField } from "../../auth/PasswordInputField";
 import { TwoFactorAuthSetupDialog } from "../../sharedcomponents/dialogs/TwoFactorAuthSetupDialog";
 
 export const AdminSecuritySettings = () => {
+  const { isSmallScreen } = useResponsiveScreen();
   const [passwordChangeState, setPasswordChangeState] = useState(false);
 
   const { showTwoFactorAuthSetupDialog, setShowTwoFactorAuthSetupDialog, resetSettingsStoreState } = useSettingsStore();
@@ -40,8 +42,10 @@ export const AdminSecuritySettings = () => {
 
   return (
     <>
-      <div className="h-full flex flex-row items-start py-5 space-x-5">
-        <section className="w-5/12 h-full flex flex-col justify-center items-center space-y-6">
+      <div className="h-full flex flex-col md:flex-row items-center py-5 md:space-x-5">
+        <section className="w-full md:w-5/12 h-full flex flex-col justify-center items-center space-y-6">
+          <p className="text-lg font-semibold pb-4">Two Factor Authentication</p>
+
           <article className="bg-red-500/10 size-40 flex justify-center items-center rounded-full">
             <ShieldOff size={70} />
           </article>
@@ -65,9 +69,12 @@ export const AdminSecuritySettings = () => {
           </Button> */}
         </section>
 
-        <Separator orientation="vertical" />
+        {isSmallScreen && <Separator orientation="horizontal" className="my-4" />}
+        {!isSmallScreen && <Separator orientation="vertical" />}
 
-        <section className="size-full flex flex-col px-8 items-center">
+        <section className="size-full flex flex-col px-8 items-center!">
+          <p className="self-start text-lg font-semibold pb-4">Account Password Settings</p>
+
           <form onSubmit={handleSubmit(handlePasswordChange)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-2">
             <PasswordInputField
               label="Current Password"

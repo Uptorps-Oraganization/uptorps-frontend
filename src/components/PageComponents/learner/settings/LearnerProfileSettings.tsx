@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
+import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { useIconHover } from "@animateicons/react";
 import { ImagePlusIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -13,6 +14,7 @@ import BeepingDot from "../../sharedcomponents/BeepingDot";
 import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
 
 export const LearnerProfileSettings = () => {
+  const { isSmallScreen } = useResponsiveScreen();
   const { ref: ImagePlusIconRef, triggerProps } = useIconHover({ trigger: "hover" });
 
   const [picChangeState, setpicChangeState] = useState(false);
@@ -43,11 +45,11 @@ export const LearnerProfileSettings = () => {
 
   return (
     <>
-      <div className="h-full flex flex-row items-start py-5 space-x-5">
-        <section className="w-5/12 h-full flex flex-col justify-between items-center space-y-6">
+      <div className="h-full flex flex-col md:flex-row items-center py-5 md:space-x-5">
+        <section className="w-full md:w-6/12 h-full flex flex-col justify-between items-center gap-6">
           <div className="flex flex-col justify-center items-center space-y-6">
             <UserProfileImg
-              size="size-35"
+              size="size-35 md:size-45"
               borderStyle="border-8"
               headerImgUrl={
                 "https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=d6bd97&skinColor=e9d3b0&hairColor=4a3526&outlineColor=4a3526&eyebrowsColor=4a3526&eyesColor=4a3526&noseColor=4a3526&mouthColor=4a3526&frecklesColor=4a3526&glassesColor=4a3526&earringsColor=4a3526&hairAccessoriesColor=4a3526&seed=62tesywc"
@@ -55,13 +57,13 @@ export const LearnerProfileSettings = () => {
               altText={"UserImg"}
             />
 
-            <Button variant={"outline"} onClick={() => handleProfilePicChange()} className="px-8 h-9 max-w-fit" {...triggerProps}>
+            <Button variant="outline" onClick={() => handleProfilePicChange()} className="px-8 h-9 max-w-fit" {...triggerProps}>
               {picChangeState ? <Spinner /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
               Change Profile Picture
             </Button>
           </div>
 
-          <div className="flex flex-col justify-center items-center space-y-2 border p-2">
+          <div className="w-11/12 flex flex-col justify-center items-center space-y-2 border p-2">
             <BeepingDot color="red" size="sm" />
 
             <span>Your new email is awaiting verification.</span>
@@ -71,23 +73,26 @@ export const LearnerProfileSettings = () => {
               <i className="text-destructive">Forfeit</i>
             </span>
 
-            <span className="border border-destructive p-1 px-3 rounded-full">newemail@whoseewho.com</span>
+            <span className="break-all text-center p-1 px-2 border border-destructive rounded-full">newemail@whoseewho.com</span>
 
-            <Button className="w-70 h-12 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary">
+            <Button className="w-11/12 h-10 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary">
               <CircleCheckBig />
               Verify Pending Email
             </Button>
 
-            <Button variant={"destructive"} className="w-70 h-12 md:h-8 font-semibold" disabled={picChangeState && true}>
+            <Button variant={"destructive"} className="w-11/12 h-10 md:h-8 font-semibold" disabled={picChangeState && true}>
               <CircleXIcon />
               Forfeit Change
             </Button>
           </div>
         </section>
 
-        <Separator orientation="vertical" />
+        {isSmallScreen && <Separator orientation="horizontal" className="my-4" />}
+        {!isSmallScreen && <Separator orientation="vertical" />}
 
-        <section className="size-full flex flex-col px-8 items-center">
+        <section className="size-full flex flex-col px-2 md:px-8 items-center">
+          <p className="self-start text-lg font-semibold pb-4">Account Details Settings</p>
+
           <form onSubmit={handleSubmit(handleProfileDetailChange)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-2">
             <TextInputField
               type={"text"}

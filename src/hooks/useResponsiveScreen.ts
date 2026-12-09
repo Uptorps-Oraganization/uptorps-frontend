@@ -1,6 +1,6 @@
 import { useMediaQuery } from "react-responsive";
 
-export const useReponsiveScreen = () => {
+export const useResponsiveScreen = () => {
   const isSmallScreen = useMediaQuery({ query: "(max-width: 639px)" });
   const isMediumScreen = useMediaQuery({
     query: "(min-width: 640px) and (max-width: 1023px)",

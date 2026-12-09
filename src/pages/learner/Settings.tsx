@@ -6,8 +6,8 @@ import { ShieldCogCorner, UserRoundCog } from "lucide-react";
 export const LearnerSettings = () => {
   return (
     <>
-      <Tabs defaultValue="security" className="flex-1 pt-2 pb-1 px-10">
-        <TabsList>
+      <Tabs defaultValue="details" className="flex-1 pt-2 pb-1 px-1 md:px-10">
+        <TabsList className="self-center md:self-start">
           <TabsTrigger value="details" className="w-40 focus:font-semibold!">
             <UserRoundCog />
             Profile

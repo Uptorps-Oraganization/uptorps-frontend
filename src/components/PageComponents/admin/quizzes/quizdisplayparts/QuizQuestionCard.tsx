@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { useReponsiveScreen } from "@/hooks/useReponsiveScreen";
+import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
 import { SquarePenIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { CirclePlusIcon } from "lucide-react";
 import { QuizQuestionAnswerCard } from "./QuizQuestionAnswerCard";
 
 export const QuizQuestionCard = () => {
-  const { isSmallScreen } = useReponsiveScreen();
+  const { isSmallScreen } = useResponsiveScreen();
   const { setQuestionEditOpen, setQuestionDeleteOpen, setAnswerCreationDialogOpen } = useQuestionPageStore();
 
   return (

@@ -7,7 +7,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/in
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
 import { useTheme } from "@/contexthandlers/ThemeProvider";
-import { useReponsiveScreen } from "@/hooks/useReponsiveScreen";
+import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { uptorpillustration } from "@/lib/assets";
 import { featuresData, testimonialsData } from "@/lib/data";
 import { useHomeStore } from "@/statemanagers/HomeStore";
@@ -45,7 +45,7 @@ const LandingPage = () => {
   const { theme, setTheme } = useTheme();
   const { testimonialIndex, subscribeLoadingState, setTestimonialIndex, prevTestimonial, nextTestimonial, setSubscribeLoadingState } = useHomeStore();
 
-  const { isSmallScreen, isLargeScreen } = useReponsiveScreen();
+  const { isSmallScreen, isLargeScreen } = useResponsiveScreen();
 
   const {
     register,
