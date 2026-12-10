@@ -119,7 +119,7 @@ const LandingPage = () => {
                 particleCount={1200}
                 particleSpread={10}
                 speed={0.2}
-                particleBaseSize={80}
+                particleBaseSize={60}
                 moveParticlesOnHover
                 alphaParticles
                 disableRotation={false}
@@ -132,7 +132,7 @@ const LandingPage = () => {
                 particleCount={800}
                 particleSpread={10}
                 speed={0.2}
-                particleBaseSize={60}
+                particleBaseSize={20}
                 moveParticlesOnHover
                 alphaParticles
                 disableRotation={false}
@@ -142,9 +142,9 @@ const LandingPage = () => {
 
             <div className="absolute top-0 left-0 right-0 grid md:grid-cols-2 pt-10 md:pt-15 lg:pt-18 justify-items-center items-center pointer-events-none">
               <section className="w-full md:w-85 lg:w-125 p-4 md:p-4 lg:p-0">
-                <article className="w-fit bg-secondary flex flex-row items-center p-1 px-4 space-x-1 border-2 border-green-500 rounded-4xl">
+                <article className="w-fit bg-primary-foreground flex flex-row items-center p-1 px-4 space-x-1 border-2 border-green-500 rounded-4xl">
                   <Star className="fill-primary" size={12} />
-                  <span className="text-[12px] lg:text-sm">A next generation learning platform</span>
+                  <span className="text-xs lg:text-sm">A next generation learning platform</span>
                 </article>
 
                 <article className="text-[35px] md:text-4xl lg:text-6xl font-bold mt-2">
@@ -157,7 +157,7 @@ const LandingPage = () => {
                   Uptorps integrates teaching, learning and earning into a unified platform. Start your journey to educational and financial inclusion today.
                 </h2>
 
-                <div className="flex flex-col justify-center md:justify-start items-center md:flex-row mt-5 space-x-0 md:space-x-2 space-y-2 md:space-y-0  pointer-events-auto">
+                <div className="flex flex-col md:flex-row justify-center md:justify-start items-center  mt-5 space-x-0 md:space-x-2 space-y-2 md:space-y-0  pointer-events-auto">
                   <Link to={"/auth/signup"}>
                     <Button className="min-w-80 md:min-w-25 h-12 md:h-8  text-[13px]" variant="secondary">
                       Get Started For Free <ArrowRightIcon size={32} />
@@ -178,10 +178,10 @@ const LandingPage = () => {
             </div>
           </div>
 
-          <div className="bg-primary flex flex-col justify-center items-center py-6">
-            <article className="w-[80%] md:w-90 lg:w-fit bg-green-500 flex flex-row justify-center items-center text-primary-foreground py-1 px-4 space-x-1 border-2 border-green-500">
-              <Zap size={12} />
-              <span className="text-[14px]">Platform Features</span>
+          <div className="flex flex-col justify-center items-center py-6">
+            <article className="w-10/12 h-12 md:w-100 lg:w-fit md:h-10 py-1 md:px-10 mb-4 bg-green-500 flex flex-row justify-center items-center text-primary-foreground space-x-1 border-2 border-green-500">
+              <Zap size={16} />
+              <span className="text-sm">Platform Features</span>
             </article>
 
             <section className="flex flex-wrap justify-center gap-4 py-4">
@@ -192,8 +192,8 @@ const LandingPage = () => {
           </div>
 
           <div className="flex flex-col justify-center items-center py-10">
-            <UserRoundGroup className="size-15 md:size-20" />
-            <p className="py-6 text-xl md:text-4xl font-bold">What our users say about us</p>
+            <UserRoundGroup className="size-15 md:size-18" />
+            <p className="py-6 text-xl md:text-3xl font-bold">What our users say about us</p>
 
             <section className="w-full flex flex-col justify-center">
               <div className="w-full flex justify-center items-center">
@@ -238,16 +238,16 @@ const LandingPage = () => {
             </section>
           </div>
 
-          <div className="bg-primary flex flex-col justify-center items-center py-20">
-            <article className="w-[80%] md:w-90 lg:w-fit bg-green-500 flex flex-row justify-center items-center text-primary-foreground py-1 px-4 space-x-1 border-2 border-green-500">
-              <Rss size={12} />
+          <div className="bg-primary-foreground flex flex-col justify-center items-center py-25">
+            <article className="w-10/12 h-12 md:w-100 lg:w-fit md:h-10 py-1 md:px-10 mb-4 bg-green-500 flex flex-row justify-center items-center text-primary-foreground space-x-1 border-2 border-green-500">
+              <Rss size={16} />
               <span className="text-[14px]">Newsletter</span>
             </article>
 
-            <p className="w-11/12 lg:w-8/12 py-6 text-xl md:text-3xl text-secondary text-center text-pretty">
+            <p className="w-11/12 lg:w-8/12 py-6 text-xl md:text-3xl text-center text-pretty">
               Subscribe to our newsletter to get updates on our features, policies and processes.
             </p>
-            <span className="w-8/12 py-2 text-[14px] text-green-500/90 text-center">Get the latest updates, tips, and exclusive offers delivered to your inbox.</span>
+            <span className="w-8/12 py-2 text-[14px] text-green-500 text-center">Get the latest updates, tips, and exclusive offers delivered to your inbox.</span>
 
             <form onSubmit={handleSubmit(handleNewsletterSub)} className="flex flex-col md:flex-row items-center md:items-start py-3 space-x-0 space-y-2 md:space-x-4 md:space-y-0">
               <div>
@@ -255,7 +255,7 @@ const LandingPage = () => {
                   <InputGroupAddon align="inline-end">
                     <Mail />
                   </InputGroupAddon>
-                  <InputGroupInput {...register("email")} type="email" className="text-[14px]! text-secondary" placeholder="Enter your email" />
+                  <InputGroupInput {...register("email")} type="email" className="text-sm!" placeholder="Enter your email" />
                 </InputGroup>
 
                 {errors.email && <p className="py-1 text-xs text-destructive">{errors.email?.message}</p>}
@@ -263,7 +263,7 @@ const LandingPage = () => {
 
               <Button
                 type="submit"
-                className="w-80 h-12 md:w-50 md:h-10 flex items-center gap-2 text-[15px] bg-primary-foreground text-primary hover:text-secondary"
+                className="w-80 h-12 md:w-50 md:h-10 flex items-center gap-2 text-sm"
                 disabled={subscribeLoadingState && true}
               >
                 {subscribeLoadingState === true ? <Spinner /> : <MailCheck />}
