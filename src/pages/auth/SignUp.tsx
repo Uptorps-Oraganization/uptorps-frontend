@@ -1,3 +1,4 @@
+import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
 import { registerUser } from "@/api/requests/authqueries";
 import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
@@ -25,6 +26,7 @@ export const SignUp = () => {
     control,
     handleSubmit,
     formState: { errors },
+    setError,
   } = useForm<SignUpDataType>({
     resolver: zodResolver(signUpDataSchema),
     defaultValues: {
@@ -39,24 +41,29 @@ export const SignUp = () => {
 
     if (resData.success) {
       setAuthLoadingState();
-      showToastForVerificationRequired();
+      showToast(true);
     } else {
       setAuthLoadingState();
-      showToastForRegisterUnsuccessful();
+
+      if (resData.message) {
+        setError("email", { type: "server", message: resData.message }, { shouldFocus: true });
+      }
+
+      showToast(false);
     }
   };
 
-  const showToastForVerificationRequired = () => {
-    return toast.message("Verification Required.", {
-      icon: <MailWarning className="size-4 mr-1" />,
-      onAutoClose: () => {
-        navigate("/auth/verificationemailsent", { replace: true });
-      },
-      duration: 1000,
-    });
-  };
+  const showToast = (state: boolean) => {
+    if (state) {
+      return toast.message("Verification Required.", {
+        icon: <MailWarning className="size-4 mr-1" />,
+        onAutoClose: () => {
+          navigate("/auth/verificationemailsent", { replace: true });
+        },
+        duration: 1000,
+      });
+    }
 
-  const showToastForRegisterUnsuccessful = () => {
     return toast.error("Account Creation Unsuccessful", {
       className: "text-destructive!",
       duration: 1000,
@@ -73,60 +80,62 @@ export const SignUp = () => {
 
   return (
     <>
-      <Helmet>
-        <title>Sign Up | Uptorps</title>
-      </Helmet>
+      <AuthInterceptorManager redirectUrl="/auth/signup">
+        <Helmet>
+          <title>Sign Up | Uptorps</title>
+        </Helmet>
 
-      <div className="flex flex-col justify-center items-center text-primary space-y-2">
-        <AuthMobileHeader />
+        <div className="flex flex-col justify-center items-center text-primary space-y-2">
+          <AuthMobileHeader />
 
-        <p className="font-bold text-sm md:text-2xl lg:text-4xl">Create a new account</p>
+          <p className="font-bold text-sm md:text-2xl lg:text-4xl">Create a new account</p>
 
-        <form onSubmit={handleSubmit(handleSignUpSubmit)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-1">
-          <AccountSelect control={control} errors={errors} />
+          <form onSubmit={handleSubmit(handleSignUpSubmit)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-1">
+            <AccountSelect control={control} errors={errors} />
 
-          <TextInputField
-            type={"text"}
-            label="Username"
-            fieldname={"username"}
-            fieldicon={UserIcon}
-            register={register}
-            placeholder={"Enter your username"}
-            required={true}
-            errors={errors}
-          />
+            <TextInputField
+              type={"text"}
+              label="Username"
+              fieldname={"username"}
+              fieldicon={UserIcon}
+              register={register}
+              placeholder={"Enter your username"}
+              required={true}
+              errors={errors}
+            />
 
-          <TextInputField
-            type={"email"}
-            label="Email"
-            fieldname={"email"}
-            fieldicon={MailIcon}
-            register={register}
-            placeholder={"Enter your email"}
-            required={true}
-            errors={errors}
-          />
+            <TextInputField
+              type={"email"}
+              label="Email"
+              fieldname={"email"}
+              fieldicon={MailIcon}
+              register={register}
+              placeholder={"Enter your email"}
+              required={true}
+              errors={errors}
+            />
 
-          <PasswordInputField label="Password" fieldname="password" register={register} placeholder={"Set a password"} required={true} errors={errors} />
+            <PasswordInputField label="Password" fieldname="password" register={register} placeholder={"Set a password"} required={true} errors={errors} />
 
-          <PasswordInputField label="Confirm Password" fieldname="confirmpassword" register={register} placeholder={"Confirm your password"} required={true} errors={errors} />
+            <PasswordInputField label="Confirm Password" fieldname="confirmpassword" register={register} placeholder={"Confirm your password"} required={true} errors={errors} />
 
-          <TextInputField
-            type={"text"}
-            label="Referral Code"
-            fieldname={"referralcode"}
-            fieldicon={ChevronsLeftRightEllipsisIcon}
-            register={register}
-            placeholder={"Enter Referral Code"}
-            errors={errors}
-          />
+            <TextInputField
+              type={"text"}
+              label="Referral Code"
+              fieldname={"referralcode"}
+              fieldicon={ChevronsLeftRightEllipsisIcon}
+              register={register}
+              placeholder={"Enter Referral Code"}
+              errors={errors}
+            />
 
-          <Button type="submit" className="w-80 h-12 md:h-10 mt-4 text-sm bg-green-500 text-primary-foreground hover:text-secondary" disabled={authLoadingState && true}>
-            {authLoadingState ? <Spinner /> : <UserPlus />}
-            Create Account
-          </Button>
-        </form>
-      </div>
+            <Button type="submit" className="w-80 h-12 md:h-10 mt-4 text-sm bg-green-500 text-primary-foreground hover:text-secondary" disabled={authLoadingState && true}>
+              {authLoadingState ? <Spinner /> : <UserPlus />}
+              Create Account
+            </Button>
+          </form>
+        </div>
+      </AuthInterceptorManager>
     </>
   );
 };

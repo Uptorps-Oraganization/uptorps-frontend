@@ -1,6 +1,6 @@
 import { useAuthState } from "@/contexthandlers/AuthContextProvider";
 import { AxiosError } from "axios";
-import { Outlet } from "react-router";
+import { Navigate, Outlet } from "react-router";
 import { AuthStateCheckLoader } from "../sharedcomponents/AuthStateCheckLoader";
 
 export const RememberAuthState = () => {
@@ -10,10 +10,9 @@ export const RememberAuthState = () => {
     return <AuthStateCheckLoader />;
   }
 
-  if (user instanceof AxiosError || null) {
+  if (!user || user instanceof AxiosError) {
     return <Outlet />;
   }
 
-  /* return <Navigate to="/userpage/learneractionpage/dashboard" replace />; */
-  return <Outlet />;
+  return <Navigate to="/userpage/learneractionpage/dashboard" replace />;
 };

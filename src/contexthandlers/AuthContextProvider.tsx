@@ -1,5 +1,6 @@
 /* eslint-disable react-refresh/only-export-components */
-import { useAuthQuery } from "@/hooks/useAuthQuery";
+
+import { useAuthQuery } from "@/api/requests/authqueries";
 import type { AuthContextType } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, useState, type ReactNode } from "react";
 

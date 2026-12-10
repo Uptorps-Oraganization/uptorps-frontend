@@ -22,7 +22,7 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = [];
 };
 
-export const AuthInterceptorManager = ({ children }: { children: React.ReactNode }) => {
+export const AuthInterceptorManager = ({ children, redirectUrl }: { children: React.ReactNode; redirectUrl: string }) => {
   const navigate = useNavigate();
   const { accessToken, setAccessToken } = useAuthState();
 
@@ -74,7 +74,8 @@ export const AuthInterceptorManager = ({ children }: { children: React.ReactNode
                 processQueue(err, null);
 
                 setAccessToken(null);
-                navigate("/auth/signin", { replace: true });
+
+                navigate(redirectUrl, { replace: true });
 
                 reject(err);
               })

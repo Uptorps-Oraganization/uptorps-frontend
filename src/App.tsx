@@ -1,5 +1,6 @@
 import { Toaster } from "@/components/ui/sonner";
 import LandingPage from "@/pages/LandingPage";
+import { AdminUserAccounts } from "@/pages/admin/Accounts";
 import { AdminActionLayout } from "@/pages/admin/AdminActionLayout";
 import { AdminAnalytics } from "@/pages/admin/Analytics";
 import { AdminDashboard } from "@/pages/admin/Dashboard";
@@ -10,7 +11,6 @@ import { AdminPayouts } from "@/pages/admin/finance/Payouts";
 import { AdminRevenue } from "@/pages/admin/finance/Revenue";
 import { LearnerReports } from "@/pages/admin/reports/LearnerReports";
 import { TutorReports } from "@/pages/admin/reports/TutorReports";
-import { AdminUserAccounts } from "@/pages/admin/Accounts";
 import { AccountPasswordReset } from "@/pages/auth/AccountPasswordReset";
 import { AccountReset } from "@/pages/auth/AccountReset";
 import { AccountResetLinkSent } from "@/pages/auth/AccountResetLinkSent";
@@ -36,20 +36,20 @@ import { TutorSettings } from "@/pages/tutor/Settings";
 import { TutorActionLayout } from "@/pages/tutor/TutorActionLayout";
 import { TutorWallet } from "@/pages/tutor/Wallet";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
+import { RememberAuthState } from "./components/PageComponents/auth/RememberAuthState";
 
 function App() {
   return (
     <>
       <HashRouter>
-        {/* <AuthInterceptorManager> */}
         <Routes>
           <Route index element={<LandingPage />} />
 
           <Route path="auth" element={<AuthLayout />}>
-            {/* <Route element={<RememberAuthState />}> */}
-            <Route path="signup" element={<SignUp />} />
-            <Route path="signin" element={<SignIn />} />
-            {/* </Route> */}
+            <Route element={<RememberAuthState />}>
+              <Route path="signin" element={<SignIn />} />
+              <Route path="signup" element={<SignUp />} />
+            </Route>
 
             <Route path="verificationemailsent" element={<VerificationLinkSent />} />
             <Route path="verifyemaillink/:token" element={<VerificationConfirm />} />
@@ -126,7 +126,6 @@ function App() {
             </Route>
           </Route>
         </Routes>
-        {/* </AuthInterceptorManager> */}
       </HashRouter>
 
       <Toaster position="bottom-right" />
