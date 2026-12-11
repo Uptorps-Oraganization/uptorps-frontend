@@ -30,7 +30,7 @@ export const LearnerDashboard = () => {
         <section className="flex flex-col space-y-2 px-2 md:px-4">
           <p className="font-semibold">User Activity Overview</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
             <RevenueStatCard title={"Total Earnings"} amount={1200} trend={"+1.5%"} trendicon={TrendingUpIcon} />
 
             <RevenueStatCard title={"Wallet Balance"} amount={1000} trendicon={WalletIcon} />
@@ -40,7 +40,7 @@ export const LearnerDashboard = () => {
 
           <Separator className="h-10" orientation="horizontal" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
             <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
 
             <UserStatCard title={"Enrolled Courses"} figure={10} trendicon={GraduationCapIcon} />
@@ -53,7 +53,7 @@ export const LearnerDashboard = () => {
           <p className="font-semibold">Pending Quiz Attempt</p>
           <span className="text-xs">Showing recent 3</span>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2 pt-2">
             {[...pendingQuizzes]
               .reverse()
               .map(
@@ -84,7 +84,7 @@ export const LearnerDashboard = () => {
           <p className="font-semibold">Pending Enrolled Courses</p>
           <span className="text-xs">Showing recent 3</span>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-2 pt-2">
             <PendingCourseCard title="Course 1" />
             <PendingCourseCard title="Course 2" />
             <PendingCourseCard title="Course 3" />
@@ -101,7 +101,7 @@ export const LearnerDashboard = () => {
         <section className="px-2 md:px-4">
           <p className="font-semibold">Account Activity</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
             <RecentActivityCard />
 
             <ReferralNetworkCard />
