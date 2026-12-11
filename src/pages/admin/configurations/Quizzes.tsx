@@ -28,7 +28,7 @@ export const AdminQuizzes = () => {
         <section className="px-2 md:px-4">
           <p className="font-semibold">Quizzes Statistics</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
             <QuizStatCard title={"Total Quizzes"} figure={10} trendicon={CircleDotIcon} />
 
             <QuizStatCard title={"Total Free Quizzes"} figure={6} trendicon={CircleDotIcon} />

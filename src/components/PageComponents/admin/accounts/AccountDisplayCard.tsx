@@ -25,7 +25,7 @@ export const AccountDisplayCard = () => {
                 <SearchIcon className="size-4 cursor-auto" />
               </InputGroupAddon>
 
-              <InputGroupInput type="text" className="text-[14px]!" placeholder="Search Account By Name or Email........." />
+              <InputGroupInput type="text" className="text-sm!" placeholder="Search Account By Name or Email........." />
             </InputGroup>
 
             <Select items={accountQueryChoiceOptions} defaultValue={accountQueryChoiceOptions[0]} onValueChange={(value) => console.log(value)}>

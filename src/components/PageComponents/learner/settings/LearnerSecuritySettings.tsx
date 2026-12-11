@@ -13,7 +13,7 @@ import { PasswordInputField } from "../../auth/PasswordInputField";
 import { TwoFactorAuthSetupDialog } from "../../sharedcomponents/dialogs/TwoFactorAuthSetupDialog";
 
 export const LearnerSecuritySettings = () => {
-  const { isSmallScreen } = useResponsiveScreen();
+  const { isSmallScreen, isMediumScreen } = useResponsiveScreen();
   const [passwordChangeState, setPasswordChangeState] = useState(false);
 
   const { showTwoFactorAuthSetupDialog, setShowTwoFactorAuthSetupDialog, resetSettingsStoreState } = useSettingsStore();
@@ -69,7 +69,7 @@ export const LearnerSecuritySettings = () => {
           </Button> */}
         </section>
 
-        {isSmallScreen && <Separator orientation="horizontal" className="my-4" />}
+        {(isSmallScreen || isMediumScreen) && <Separator orientation="horizontal" className="my-4" />}
         {!isSmallScreen && <Separator orientation="vertical" />}
 
         <section className="size-full flex flex-col px-2 md:px-8 items-center!">

@@ -23,7 +23,7 @@ export const AvailableQuizzesContainer = () => {
 
   return (
     <>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-2 pt-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-2 pt-2">
         {availableQuizzes.map(
           ({ title, description, timing, numbOfQuestions }, index) =>
             Math.floor(index / 6) === currentAvailableQuizGroupIndex && (

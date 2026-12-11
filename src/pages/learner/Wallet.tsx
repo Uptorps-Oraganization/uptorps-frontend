@@ -15,10 +15,10 @@ export const LearnerWallet = () => {
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
-        <section className="px-2 md:px-4">
+        <section className="flex flex-col space-y-2 px-2 md:px-4">
           <p className="font-semibold">Wallet Statistcs</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
             <RevenueStatCard title={"Wallet Balance"} amount={120} trendicon={CircleDotIcon} />
             <RevenueStatCard title={"Total Earnings"} amount={200} trendicon={CircleDotIcon} />
             <RevenueStatCard title={"Total Withdrawal"} amount={80} trendicon={CircleDotIcon} />
@@ -29,7 +29,7 @@ export const LearnerWallet = () => {
           <p className="font-semibold">Wallet Action</p>
 
           <div className="flex flex-row items-center pt-2">
-            <Button onClick={() => setPayoutRequestDialogShow()} className="w-full h-12 md:max-w-fit md:h-10 md:px-10 text-sm" {...triggerProps}>
+            <Button onClick={() => setPayoutRequestDialogShow()} className="w-full h-12 md:max-w-6/12 lg:max-w-fit md:h-10 md:px-10 text-sm" {...triggerProps}>
               <BanknoteArrowDownIcon ref={WithdrawalIconRef} />
               Request Payout
             </Button>

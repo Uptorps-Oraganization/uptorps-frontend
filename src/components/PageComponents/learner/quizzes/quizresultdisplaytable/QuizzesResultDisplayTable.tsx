@@ -17,22 +17,8 @@ export const QuizzesResultDisplayTable = () => {
         </TableHeader>
 
         <TableBody>
-          <QuizzesResultDisplayTableRow
-            title={"Lucky Quiz 1"}
-            score={85}
-            total_questions={20}
-            time_taken={"25 minutes"}
-            date_completed={"2025-11-03"}
-            remarks={"Excellent"}
-          />
-          <QuizzesResultDisplayTableRow
-            title={"Lucky Quiz 2"}
-            score={85}
-            total_questions={18}
-            time_taken={"25 minutes"}
-            date_completed={"2025-11-03"}
-            remarks={"Excellent"}
-          />
+          <QuizzesResultDisplayTableRow title={"Lucky Quiz 1"} score={85} total_questions={20} time_taken={"25 minutes"} date_completed={"2025-11-03"} remarks={"Excellent"} />
+          <QuizzesResultDisplayTableRow title={"Lucky Quiz 2"} score={85} total_questions={18} time_taken={"25 minutes"} date_completed={"2025-11-03"} remarks={"Excellent"} />
         </TableBody>
       </Table>
     </>

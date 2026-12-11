@@ -88,7 +88,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           transition={{ duration: 0.25, ease: "easeInOut" }}
           className="px-1 md:px-8 gap-4"
         >
-          <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
             {configItemData?.map((item, index) =>
               typeof item === "object" && "difficulty" in item ? <ConfigItem key={index} name={item.difficulty} description={item.description} type="difficulty" /> : null,
             )}
@@ -188,7 +188,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           </>
         )}
 
-        <section className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
           {configItemData?.map((item, index) => {
             if (props.configType === "level" && typeof item === "object" && "level" in item) {
               return <ConfigItem key={index} name={item.level} type="level" />;

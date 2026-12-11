@@ -14,7 +14,7 @@ import BeepingDot from "../../sharedcomponents/BeepingDot";
 import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
 
 export const LearnerProfileSettings = () => {
-  const { isSmallScreen } = useResponsiveScreen();
+  const { isSmallScreen, isMediumScreen } = useResponsiveScreen();
   const { ref: ImagePlusIconRef, triggerProps } = useIconHover({ trigger: "hover" });
 
   const [picChangeState, setpicChangeState] = useState(false);
@@ -87,7 +87,7 @@ export const LearnerProfileSettings = () => {
           </div>
         </section>
 
-        {isSmallScreen && <Separator orientation="horizontal" className="my-4" />}
+        {(isSmallScreen || isMediumScreen) && <Separator orientation="horizontal" className="my-4" />}
         {!isSmallScreen && <Separator orientation="vertical" />}
 
         <section className="size-full flex flex-col px-2 md:px-8 items-center">

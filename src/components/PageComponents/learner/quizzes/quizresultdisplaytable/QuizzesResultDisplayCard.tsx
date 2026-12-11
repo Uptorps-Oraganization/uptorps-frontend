@@ -19,7 +19,7 @@ export const QuizzesResultDisplayCard = () => {
                 <SearchIcon className="size-4 cursor-auto" />
               </InputGroupAddon>
 
-              <InputGroupInput type="text" className="text-[14px]!" placeholder="Search completed quizzes by date......." />
+              <InputGroupInput type="text" className="text-sm!" placeholder="Search completed quizzes by date......." />
             </InputGroup>
           </section>
         </CardDescription>

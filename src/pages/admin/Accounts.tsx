@@ -21,7 +21,7 @@ export const AdminUserAccounts = () => {
         <section className="flex flex-col space-y-2 px-2 md:px-4">
           <p className="font-semibold">User Account Statistics</p>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
             <UserStatCard title={"Total Users"} figure={10345} trend={"+12.5%"} trendicon={TrendingUp} />
 
             <UserStatCard title={"Total Learners"} figure={10000} trend={"+2.5%"} trendicon={TrendingUp} />
@@ -31,7 +31,7 @@ export const AdminUserAccounts = () => {
 
           <Separator className="h-10" orientation="horizontal" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
             <UserStatCard title={"Premium Accounts"} figure={9234} trendicon={CircleDotIcon} />
 
             <UserStatCard title={"Free Accounts"} figure={1000} trendicon={CircleDotIcon} />
