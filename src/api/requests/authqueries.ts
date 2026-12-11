@@ -1,4 +1,4 @@
-import { getNewAccessToken } from "@/api/requests/getNewAccessToken";
+import { getNewAccessFromRefresh } from "@/api/requests/getNewAccessToken";
 import type { SignInDataType, SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "../mainapisetup";
@@ -6,7 +6,7 @@ import { api } from "../mainapisetup";
 export const useAuthQuery = () =>
   useQuery({
     queryKey: ["currentUser"],
-    queryFn: getNewAccessToken,
+    queryFn: getNewAccessFromRefresh,
     retry: false,
     refetchOnWindowFocus: false,
     staleTime: 60 * 60 * 1000,

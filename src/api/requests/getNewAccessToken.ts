@@ -1,6 +1,6 @@
 import { api } from "../mainapisetup";
 
-export const getNewAccessToken = async () => {
+export const getNewAccessFromRefresh = async () => {
   const response = await api.post("/accounts/refresh/");
   return response.data;
 };
