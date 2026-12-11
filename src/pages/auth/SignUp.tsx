@@ -1,5 +1,5 @@
 import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
-import { registerUser } from "@/api/requests/authqueries";
+import { signUpUser } from "@/api/requests/authqueries";
 import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
@@ -37,16 +37,16 @@ export const SignUp = () => {
   const handleSignUpSubmit: SubmitHandler<SignUpDataType> = async (data) => {
     setAuthLoadingState();
 
-    const resData = await registerUser(data);
+    const signUpUserResponse = await signUpUser(data);
 
-    if (resData.success) {
+    if (signUpUserResponse.success) {
       setAuthLoadingState();
       showToast(true);
     } else {
       setAuthLoadingState();
 
-      if (resData.message) {
-        setError("email", { type: "server", message: resData.message }, { shouldFocus: true });
+      if (signUpUserResponse.message) {
+        setError("email", { type: "server", message: signUpUserResponse.message }, { shouldFocus: true });
       }
 
       showToast(false);
@@ -80,7 +80,7 @@ export const SignUp = () => {
 
   return (
     <>
-      <AuthInterceptorManager redirectUrl="/auth/signup">
+      <AuthInterceptorManager redirectUrl="">
         <Helmet>
           <title>Sign Up | Uptorps</title>
         </Helmet>

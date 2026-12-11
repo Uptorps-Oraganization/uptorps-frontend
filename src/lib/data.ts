@@ -78,14 +78,14 @@ export const rowsPerPageOption = [
 // Placeholder Data
 export const featuresData: FeatureDataType[] = [
   {
-    icon: GraduationCap,
-    title: "Courses and Lessons",
-    description: "Develop and Access courses and lessons with detailed progress tracking.",
-  },
-  {
     icon: BrainCircuit,
     title: "Quizzes",
     description: "Access and try your hands on quizzes to help practice what you learn and compete with others.",
+  },
+  {
+    icon: GraduationCap,
+    title: "Courses and Lessons",
+    description: "Develop and Access courses and lessons with detailed progress tracking.",
   },
   {
     icon: UserGroup,

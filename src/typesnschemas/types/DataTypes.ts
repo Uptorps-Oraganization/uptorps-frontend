@@ -15,13 +15,11 @@ export type ThemeProviderStateType = {
 };
 
 export type AuthContextType = {
-  user: {
-    uuid: string;
-    email: string;
-  };
+  currentUser: { uuid: string; email: string } | null;
+  setUser: (user: { uuid: string; email: string } | null) => void;
   isLoading: boolean;
   accessToken: string | null;
-  setAccessToken: React.Dispatch<React.SetStateAction<string | null>>;
+  setAccessToken: (accessToken: string | null) => void;
 };
 
 export type IconProps = {

@@ -22,7 +22,7 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = [];
 };
 
-export const AuthInterceptorManager = ({ children, redirectUrl }: { children: React.ReactNode; redirectUrl: string }) => {
+export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { children: React.ReactNode; redirectUrl: string }) => {
   const navigate = useNavigate();
   const { accessToken, setAccessToken } = useAuthState();
 
@@ -93,7 +93,7 @@ export const AuthInterceptorManager = ({ children, redirectUrl }: { children: Re
       api.interceptors.request.eject(requestInterceptor);
       api.interceptors.response.eject(responseInterceptor);
     };
-  }, [accessToken, setAccessToken, navigate]);
+  }, [accessToken, setAccessToken, navigate, redirectUrl]);
 
   return <>{children}</>;
 };

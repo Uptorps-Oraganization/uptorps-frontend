@@ -1,4 +1,5 @@
 import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
+import { signInUser } from "@/api/requests/authqueries";
 import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
@@ -7,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
+import { useAuthState } from "@/contexthandlers/AuthContextProvider";
 import { useAuthStore } from "@/statemanagers/AuthStore";
 import { signInDataSchema, type SignInDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { MailIcon } from "@animateicons/react/lucide";
@@ -21,6 +23,7 @@ import { toast } from "sonner";
 export const SignIn = () => {
   const navigate = useNavigate();
   const { authLoadingState, setAuthLoadingState, clearAuthState } = useAuthStore();
+  const { setUser } = useAuthState();
 
   const {
     register,
@@ -35,22 +38,36 @@ export const SignIn = () => {
     },
   });
 
-  const handleSignInSubmit: SubmitHandler<SignInDataType> = (data) => {
+  const handleSignInSubmit: SubmitHandler<SignInDataType> = async (data) => {
     setAuthLoadingState();
-    setTimeout(() => {
-      console.log(data);
+
+    const signInUserResponse = await signInUser(data);
+
+    if (signInUserResponse.success) {
       setAuthLoadingState();
-      showToast();
-    }, 1000);
+      setUser(signInUserResponse.userData);
+      showToast(true, data.accounttype);
+    } else {
+      setAuthLoadingState();
+      showToast(false, data.accounttype);
+    }
   };
 
-  const showToast = () => {
-    return toast.success("Sign in Successful.", {
-      className: "text-green-600!",
-      onAutoClose: () => {
-        navigate("/userpage/learneractionpage/dashboard", { replace: true });
-      },
-      duration: 1000,
+  const showToast = (state: boolean, accountType: SignInDataType["accounttype"]) => {
+    if (state) {
+      return toast.success("Sign in Successful.", {
+        className: "text-green-500!",
+        onAutoClose: () => {
+          const actionpage = accountType === "learner" ? "learneractionpage" : "tutoractionpage";
+          navigate(`/userpage/${actionpage}/dashboard`, { replace: true });
+        },
+        duration: 1000,
+      });
+    }
+
+    return toast.error(`${accountType === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`, {
+      className: "text-destructive!",
+      duration: 2000,
     });
   };
 
@@ -64,7 +81,7 @@ export const SignIn = () => {
 
   return (
     <>
-      <AuthInterceptorManager redirectUrl="/auth/signin">
+      <AuthInterceptorManager redirectUrl="">
         <Helmet>
           <title>Sign In | Uptorps</title>
         </Helmet>

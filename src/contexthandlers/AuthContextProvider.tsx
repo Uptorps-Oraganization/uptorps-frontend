@@ -7,14 +7,17 @@ import { createContext, useContext, useState, type ReactNode } from "react";
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
-  const { data, isLoading, error } = useAuthQuery();
+  const { data, isLoading } = useAuthQuery();
+
+  const [user, setUser] = useState<AuthContextType["currentUser"] | null>(null);
   const [token, setAccessToken] = useState<string | null>(null);
 
-  const user = error ?? data?.user ?? null;
+  const currentUser = user ?? data?.user ?? null;
   const accessToken = token ?? data?.access ?? null;
 
   const authStateValue: AuthContextType = {
-    user,
+    currentUser,
+    setUser,
     isLoading,
     accessToken,
     setAccessToken,
