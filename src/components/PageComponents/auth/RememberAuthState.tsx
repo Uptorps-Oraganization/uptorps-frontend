@@ -4,13 +4,13 @@ import { Navigate, Outlet } from "react-router";
 import { AuthStateCheckLoader } from "../sharedcomponents/AuthStateCheckLoader";
 
 export const RememberAuthState = () => {
-  const { user, isLoading } = useAuthState();
+  const { currentUser, isLoading } = useAuthState();
 
   if (isLoading) {
     return <AuthStateCheckLoader />;
   }
 
-  if (!user || user instanceof AxiosError) {
+  if (!currentUser || currentUser instanceof AxiosError) {
     return <Outlet />;
   }
 

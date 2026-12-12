@@ -1,7 +1,6 @@
 import { useAuthState } from "@/contexthandlers/AuthContextProvider";
 import axios from "axios";
-import type React from "react";
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { api } from "./mainapisetup";
 
@@ -22,7 +21,7 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = [];
 };
 
-export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { children: React.ReactNode; redirectUrl: string }) => {
+export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { children: ReactNode; redirectUrl: string }) => {
   const navigate = useNavigate();
   const { accessToken, setAccessToken } = useAuthState();
 
@@ -51,7 +50,9 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
                 originalRequest.headers["Authorization"] = `Bearer ${token}`;
                 return api(originalRequest);
               })
-              .catch((err) => Promise.reject(err));
+              .catch((err) => {
+                throw err;
+              });
           }
 
           originalRequest._retry = true;
@@ -62,9 +63,7 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
               .post(`${apiBaseURL}/accounts/refresh/`, {}, { withCredentials: true })
               .then(({ data }) => {
                 const newAccessToken = data?.access;
-
                 setAccessToken(newAccessToken);
-
                 processQueue(null, newAccessToken);
 
                 originalRequest.headers["Authorization"] = `Bearer ${newAccessToken}`;
@@ -72,9 +71,8 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
               })
               .catch((err) => {
                 processQueue(err, null);
-
                 setAccessToken(null);
-
+                
                 navigate(redirectUrl, { replace: true });
 
                 reject(err);
