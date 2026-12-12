@@ -53,6 +53,7 @@ function App() {
 
             <Route path="verificationemailsent" element={<VerificationLinkSent />} />
             <Route path="verifyemaillink/:token" element={<VerificationConfirm />} />
+            
             <Route path="passwordreset" element={<AccountReset />} />
             <Route path="passwordreset/resetlinksent" element={<AccountResetLinkSent />} />
             <Route path="passwordreset/:resetlink" element={<AccountPasswordReset />} />
