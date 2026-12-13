@@ -12,7 +12,7 @@ export const TextInputField = (props: TextInputType) => {
       </Label>
       <InputGroup>
         <InputGroupAddon align="inline-end">
-          <FieldIcon className={"text-green-500 cursor-pointer"} size={14} duration={0.5} />
+          <FieldIcon className={"text-green-600 cursor-pointer"} size={14} duration={0.5} />
         </InputGroupAddon>
         <InputGroupInput id={props.fieldname} {...props.register(props.fieldname)} type={props.type} className="text-[14px]! text-primary" placeholder={props.placeholder} />
       </InputGroup>

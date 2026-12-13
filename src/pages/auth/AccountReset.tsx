@@ -74,7 +74,7 @@ export const AccountReset = () => {
 
         <Button
           type="submit"
-          className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+          className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           disabled={passwordResetLoadingState && true}
         >
           {passwordResetLoadingState ? <Spinner /> : <Link />}

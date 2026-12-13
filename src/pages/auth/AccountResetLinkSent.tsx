@@ -57,7 +57,7 @@ export const AccountResetLinkSent = () => {
 
       <Button
         onClick={() => resendLink()}
-        className="w-80 h-12 md:h-10 text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+        className="w-80 h-12 md:h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary"
         disabled={mailLoadingState && true}
       >
         {mailLoadingState ? <Spinner /> : <Send />}

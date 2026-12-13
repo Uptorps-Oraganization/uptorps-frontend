@@ -59,31 +59,14 @@ export const AccountPasswordReset = () => {
 
       <p className="text-sm">Please enter your email to receive account reset link</p>
 
-      <form
-        onSubmit={handleSubmit(handleEmailSubmit)}
-        className="flex flex-col w-75 md:w-85  text-primary space-y-1"
-      >
-        <PasswordInputField
-          label="New Password"
-          fieldname="password"
-          register={register}
-          placeholder="Enter new password"
-          required={true}
-          errors={errors}
-        />
+      <form onSubmit={handleSubmit(handleEmailSubmit)} className="flex flex-col w-75 md:w-85  text-primary space-y-1">
+        <PasswordInputField label="New Password" fieldname="password" register={register} placeholder="Enter new password" required={true} errors={errors} />
 
-        <PasswordInputField
-          label="Confirm New Password"
-          fieldname="confirmpassword"
-          register={register}
-          placeholder="Enter new password again"
-          required={true}
-          errors={errors}
-        />
+        <PasswordInputField label="Confirm New Password" fieldname="confirmpassword" register={register} placeholder="Enter new password again" required={true} errors={errors} />
 
         <Button
           type="submit"
-          className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+          className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           disabled={passwordResetLoadingState && true}
         >
           {passwordResetLoadingState ? <Spinner /> : <RotateCcwKey />}

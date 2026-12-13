@@ -28,7 +28,6 @@ import {
   Mail,
   MailCheck,
   MapPin,
-  NotebookPen,
   Phone,
   Rss,
   Star,
@@ -68,7 +67,7 @@ const LandingPage = () => {
 
   const showToastForSubscription = () => {
     return toast.success("You have successfully subcribed to our newsletter.", {
-      className: "text-green-500!",
+      className: "text-green-600!",
       duration: 2000,
     });
   };
@@ -80,7 +79,7 @@ const LandingPage = () => {
       </Helmet>
 
       <div className="flex flex-col w-full h-full relative">
-        <header className="sticky top-0 bg-green-500 flex flex-row p-2 py-4 justify-between z-10">
+        <header className="sticky top-0 bg-green-600 flex flex-row p-2 py-4 justify-between z-10">
           <section className="flex flex-row items-center p-1 space-x-2">
             <DynamicUptorpLogo className="size-10" theme={theme} />
 
@@ -111,7 +110,7 @@ const LandingPage = () => {
         </header>
 
         <main>
-          <div className="relative h-100 lg:h-125">
+          <div className="relative h-90 md:h-100">
             {isLargeScreen ? (
               <Particles
                 className="absolute top-0 left-0 right-0 bottom-0"
@@ -119,7 +118,7 @@ const LandingPage = () => {
                 particleCount={1200}
                 particleSpread={10}
                 speed={0.2}
-                particleBaseSize={60}
+                particleBaseSize={40}
                 moveParticlesOnHover
                 alphaParticles
                 disableRotation={false}
@@ -132,7 +131,7 @@ const LandingPage = () => {
                 particleCount={800}
                 particleSpread={10}
                 speed={0.2}
-                particleBaseSize={20}
+                particleBaseSize={30}
                 moveParticlesOnHover
                 alphaParticles
                 disableRotation={false}
@@ -140,9 +139,9 @@ const LandingPage = () => {
               />
             )}
 
-            <div className="absolute top-0 left-0 right-0 grid md:grid-cols-2 pt-10 md:pt-15 lg:pt-18 justify-items-center items-center pointer-events-none">
+            <div className="absolute top-0 left-0 right-0 grid md:grid-cols-2 pt-5 md:pt-15 lg:pt-18 justify-items-center items-center pointer-events-none">
               <section className="w-full md:w-85 lg:w-125 p-4 md:p-4 lg:p-0">
-                <article className="w-fit bg-primary-foreground flex flex-row items-center p-1 px-4 space-x-1 border-2 border-green-500 rounded-4xl">
+                <article className="w-fit bg-primary-foreground flex flex-row items-center p-1 px-4 space-x-1 border-2 border-green-600 rounded-4xl">
                   <Star className="fill-primary" size={12} />
                   <span className="text-xs lg:text-sm">A next generation learning platform</span>
                 </article>
@@ -150,7 +149,7 @@ const LandingPage = () => {
                 <article className="text-[35px] md:text-4xl lg:text-6xl font-bold mt-2">
                   <span>Learn.</span>
                   <span>Earn.</span>
-                  <span className="text-green-500">Grow.</span>
+                  <span className="text-green-600">Grow.</span>
                 </article>
 
                 <h2 className="text-sm">
@@ -159,13 +158,13 @@ const LandingPage = () => {
 
                 <div className="flex flex-col md:flex-row justify-center md:justify-start items-center  mt-5 space-x-0 md:space-x-2 space-y-2 md:space-y-0  pointer-events-auto">
                   <Link to={"/auth/signup"}>
-                    <Button className="min-w-80 md:min-w-25 h-12 md:h-8  text-[13px]" variant="secondary">
+                    <Button className="min-w-80 md:min-w-25 h-12 md:h-8 text-xs" variant="secondary">
                       Get Started For Free <ArrowRightIcon size={32} />
                     </Button>
                   </Link>
 
                   <Link to={"#"}>
-                    <Button className="min-w-80 md:min-w-25 h-12 md:h-8 text-[13px]" variant="secondary">
+                    <Button className="min-w-80 md:min-w-25 h-12 md:h-8 text-xs" variant="secondary">
                       Read Our Blog <BookOpen size={32} />
                     </Button>
                   </Link>
@@ -173,13 +172,13 @@ const LandingPage = () => {
               </section>
 
               <section>
-                <img className="hidden md:inline md:w-80 md:h-60 lg:w-125 lg:h-90" src={uptorpillustration} alt="Uptorp Illustration" />
+                <img className="hidden md:inline md:h-60 lg:h-70" src={uptorpillustration} alt="Uptorp Illustration" />
               </section>
             </div>
           </div>
 
           <div className="flex flex-col justify-center items-center py-6">
-            <article className="w-10/12 h-12 md:w-100 lg:w-fit md:h-10 py-1 md:px-10 mb-4 bg-green-500 flex flex-row justify-center items-center text-primary-foreground space-x-1 border-2 border-green-500">
+            <article className="w-10/12 h-12 md:w-100 lg:w-fit md:h-10 py-1 md:px-10 mb-4 bg-green-600 flex flex-row justify-center items-center text-primary-foreground space-x-1 border-2 border-green-600">
               <Zap size={16} />
               <span className="text-sm">Platform Features</span>
             </article>
@@ -221,7 +220,7 @@ const LandingPage = () => {
                     <span
                       key={index}
                       onClick={() => setTestimonialIndex(index)}
-                      className={`${index === testimonialIndex ? "w-6.5 bg-green-500" : "w-2.5 bg-primary"}  h-2.5 transition-[width] duration-200 rounded-full`}
+                      className={`${index === testimonialIndex ? "w-6.5 bg-green-600" : "w-2.5 bg-primary"}  h-2.5 transition-[width] duration-200 rounded-full`}
                     ></span>
                   ))}
                 </article>
@@ -230,28 +229,24 @@ const LandingPage = () => {
                   <ChevronRight />
                 </Button>
               </div>
-
-              <span className="flex justify-center items-center px-4 md:px-0 py-2 text-[14px]">
-                <NotebookPen className="mr-3 text-green-500 animate-pulse ease-in-out" size={18} />
-                You can also add a review upon creating an account.
-              </span>
             </section>
           </div>
 
-          <div className="bg-primary-foreground flex flex-col justify-center items-center py-25">
-            <article className="w-10/12 h-12 md:w-100 lg:w-fit md:h-10 py-1 md:px-10 mb-4 bg-green-500 flex flex-row justify-center items-center text-primary-foreground space-x-1 border-2 border-green-500">
+          <div className="bg-primary-foreground flex flex-col justify-center items-center py-10 md:py-25">
+            <article className="w-10/12 h-12 md:w-100 lg:w-fit md:h-10 py-1 md:px-10 mb-4 bg-green-600 flex flex-row justify-center items-center text-primary-foreground space-x-1 border-2 border-green-600">
               <Rss size={16} />
-              <span className="text-[14px]">Newsletter</span>
+              <span className="text-sm">Newsletter</span>
             </article>
 
-            <p className="w-11/12 lg:w-8/12 py-6 text-xl md:text-3xl text-center text-pretty">
+            <p className="w-11/12 lg:w-8/12 py-6 text-lg md:text-3xl text-center text-pretty">
               Subscribe to our newsletter to get updates on our features, policies and processes.
             </p>
-            <span className="w-8/12 py-2 text-[14px] text-green-500 text-center">Get the latest updates, tips, and exclusive offers delivered to your inbox.</span>
 
-            <form onSubmit={handleSubmit(handleNewsletterSub)} className="flex flex-col md:flex-row items-center md:items-start py-3 space-x-0 space-y-2 md:space-x-4 md:space-y-0">
+            <span className="w-11/12 py-2 text-sm md:text-lg text-green-600 text-center">Get the latest updates, tips, and exclusive offers delivered to your inbox.</span>
+
+            <form onSubmit={handleSubmit(handleNewsletterSub)} className="flex flex-col md:flex-row items-center md:items-start py-3 gap-4">
               <div>
-                <InputGroup className="w-85 h-10 border border-green-500">
+                <InputGroup className="w-85 h-12 md:h-10 border border-green-600">
                   <InputGroupAddon align="inline-end">
                     <Mail />
                   </InputGroupAddon>
@@ -261,11 +256,7 @@ const LandingPage = () => {
                 {errors.email && <p className="py-1 text-xs text-destructive">{errors.email?.message}</p>}
               </div>
 
-              <Button
-                type="submit"
-                className="w-80 h-12 md:w-50 md:h-10 flex items-center gap-2 text-sm"
-                disabled={subscribeLoadingState && true}
-              >
+              <Button type="submit" className="w-80 h-14 md:w-50 md:h-10 flex items-center text-sm" disabled={subscribeLoadingState && true}>
                 {subscribeLoadingState === true ? <Spinner /> : <MailCheck />}
                 Subscribe
               </Button>
@@ -273,7 +264,7 @@ const LandingPage = () => {
           </div>
         </main>
 
-        <footer className="bg-green-500">
+        <footer className="bg-green-600">
           <div className="grid grid-rows-1 lg:grid-cols-3 gap-10 justify-center px-5 py-10 lg:px-10 lg:py-25 text-primary-foreground">
             <section className="flex flex-col items-start space-y-4">
               <DynamicUptorpLogo className="size-6 md:size-10 mr-2" theme={theme} />

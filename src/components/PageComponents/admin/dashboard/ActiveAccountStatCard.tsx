@@ -9,7 +9,7 @@ const chartData = [{ activeAccounts: 9370, inactiveAccounts: 975 }];
 const chartConfig = {
   activeAccounts: {
     label: "activeAccounts",
-    color: "var(--color-green-400)",
+    color: "var(--color-green-600)",
   },
   inactiveAccounts: {
     label: "inactiveAccounts",

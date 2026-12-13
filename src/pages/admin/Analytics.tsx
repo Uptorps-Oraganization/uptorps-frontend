@@ -11,7 +11,7 @@ export const AdminAnalytics = () => {
       <div className="flex flex-1 justify-center items-center">
         <section className="flex flex-col justify-center items-center">
           <p>
-            Site Analytics Handled With <b className="text-green-500">Umami</b>
+            Site Analytics Handled With <b className="text-green-600">Umami</b>
           </p>
 
           <img className="size-30 md:size-50 my-2" src={umamiIcon} alt="umami" />

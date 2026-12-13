@@ -29,7 +29,7 @@ export const RevenueStatCard = (props: StatType) => {
 
         {props.overallcomment && (
           <CardFooter className="flex-col items-start gap-1.5 text-sm">
-            <div className="text-green-500">{props.overallcomment}</div>
+            <div className="text-green-600">{props.overallcomment}</div>
           </CardFooter>
         )}
       </Card>

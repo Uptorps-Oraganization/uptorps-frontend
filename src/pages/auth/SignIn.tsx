@@ -56,7 +56,7 @@ export const SignIn = () => {
   const showToast = (state: boolean, accountType: SignInDataType["accounttype"]) => {
     if (state) {
       return toast.success("Sign in Successful.", {
-        className: "text-green-500!",
+        className: "text-green-600!",
         onAutoClose: () => {
           const actionpage = accountType === "learner" ? "learneractionpage" : "tutoractionpage";
           navigate(`/userpage/${actionpage}/dashboard`, { replace: true });
@@ -109,7 +109,7 @@ export const SignIn = () => {
 
             <Button
               type="submit"
-              className="w-80 h-12 md:h-10 mt-4 text-sm flex flex-row items-center bg-green-500 text-primary-foreground hover:text-secondary"
+              className="w-80 h-12 md:h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary"
               disabled={authLoadingState && true}
             >
               {authLoadingState ? <Spinner /> : <LogIn />}
@@ -120,7 +120,7 @@ export const SignIn = () => {
           <div className="flex flex-col justify-center items-center">
             <p className="text-sm text-primary">
               Forgot your password?{" "}
-              <Link to={"/auth/passwordreset"} className="text-green-500 transition-[font] hover:font-semibold">
+              <Link to={"/auth/passwordreset"} className="text-green-600 transition-[font] hover:font-semibold">
                 Reset Password
               </Link>
             </p>
@@ -130,14 +130,14 @@ export const SignIn = () => {
             <span>Demo Access Buttons</span>
             <Button
               onClick={() => navigate("/adminpage/dashboard", { replace: true })}
-              className="w-80 h-9 flex flex-row items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+              className="w-80 h-9 flex flex-row items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
             >
               Go to Admin Page
             </Button>
 
             {/*   <Button
             onClick={() => navigate("/userpage/tutoractionpage/dashboard", { replace: true })}
-            className="w-80 h-9 flex flex-row  items-center text-sm bg-green-500 text-primary-foreground hover:text-secondary"
+            className="w-80 h-9 flex flex-row  items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           >
             Go to Tutor Page
           </Button> */}

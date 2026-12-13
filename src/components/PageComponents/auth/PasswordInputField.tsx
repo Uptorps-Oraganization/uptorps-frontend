@@ -19,9 +19,9 @@ export const PasswordInputField = (props: PassInputType) => {
         </InputGroupAddon>
         <InputGroupAddon onClick={() => setShowState((prev) => !prev)} className="pointer-events-auto cursor-pointer" align="inline-end">
           {showstate ? (
-            <EyeClosedIcon className={"text-green-500 cursor-pointer"} size={14} duration={1} />
+            <EyeClosedIcon className={"text-green-600 cursor-pointer"} size={14} duration={1} />
           ) : (
-            <EyeIcon className={"text-green-500 cursor-pointer"} size={14} duration={1} />
+            <EyeIcon className={"text-green-600 cursor-pointer"} size={14} duration={1} />
           )}
         </InputGroupAddon>
         <InputGroupInput

@@ -77,14 +77,14 @@ export const VerificationLinkSent = () => {
       <Button
         variant={"ghost"}
         onClick={() => confirmVerification()}
-        className="w-80 h-10 text-sm bg-green-500 text-primary-foreground"
+        className="w-80 h-10 text-sm bg-green-600 text-primary-foreground"
         disabled={confirmVerificationLoadingState && true}
       >
         {confirmVerificationLoadingState ? <Spinner /> : <CircleCheckBig />}
         Confirm Verification
       </Button>
 
-      <Button variant={"ghost"} onClick={() => resendVerification()} className="w-80 h-10 text-sm bg-green-500 text-primary-foreground" disabled={mailLoadingState && true}>
+      <Button variant={"ghost"} onClick={() => resendVerification()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground" disabled={mailLoadingState && true}>
         {mailLoadingState ? <Spinner /> : <Send />}
         Resend Verification Mail
       </Button>
