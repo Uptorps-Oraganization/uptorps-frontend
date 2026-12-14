@@ -1,4 +1,4 @@
-import { useAuthState } from "@/contexthandlers/AuthContextProvider";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import type { SignInDataType, SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { useMutation, useQuery } from "@tanstack/react-query";

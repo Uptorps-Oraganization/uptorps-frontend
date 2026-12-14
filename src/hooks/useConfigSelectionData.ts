@@ -1,5 +1,5 @@
-import { useQuizConfigDisplayContext } from "@/contexthandlers/QuizConfigDisplayProvider";
-import { useQuizConfigSelectionContext } from "@/contexthandlers/QuizConfigSelectionProvider";
+import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
+import { useQuizConfigSelectionContext } from "@/contextproviders/QuizConfigSelectionProvider";
 import { quizConfigurationData } from "@/lib/data";
 import type { QuizConfigType } from "@/typesnschemas/types/DataTypes";
 

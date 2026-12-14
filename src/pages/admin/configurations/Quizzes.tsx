@@ -7,7 +7,7 @@ import { QuizEditDialog } from "@/components/PageComponents/admin/quizzes/quizpa
 import { QuizStatCard } from "@/components/PageComponents/admin/quizzes/QuizStatCard";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { QuizConfigDisplayProvider } from "@/contexthandlers/QuizConfigDisplayProvider";
+import { QuizConfigDisplayProvider } from "@/contextproviders/QuizConfigDisplayProvider";
 import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
 import { useIconHover } from "@animateicons/react";
 import { BrainIcon, CircleDotIcon } from "@animateicons/react/lucide";

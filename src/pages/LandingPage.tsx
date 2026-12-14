@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
 import { Spinner } from "@/components/ui/spinner";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { useTheme } from "@/contextproviders/ThemeProvider";
 import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { uptorpillustration } from "@/lib/assets";
 import { featuresData, testimonialsData } from "@/lib/data";

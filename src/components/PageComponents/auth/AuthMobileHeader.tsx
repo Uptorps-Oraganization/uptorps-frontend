@@ -1,6 +1,6 @@
 import { DynamicUptorpLogo } from "@/components/PageComponents/sharedcomponents/DynamicUptorpLogo";
 import { Button } from "@/components/ui/button";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { useTheme } from "@/contextproviders/ThemeProvider";
 import { Moon, Sun } from "@animateicons/react/lucide";
 import { Link } from "react-router";
 

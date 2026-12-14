@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader } from "@/components/ui/card";
-import { useQuizConfigDisplayContext } from "@/contexthandlers/QuizConfigDisplayProvider";
+import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import type { ConfigItemType } from "@/typesnschemas/types/DataTypes";
 import { SquarePenIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { Database, GraduationCapIcon, LayersIcon, LayoutGridCirclesIcon } from "lucide-react";

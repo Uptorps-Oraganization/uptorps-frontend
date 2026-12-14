@@ -1,6 +1,6 @@
 import { Separator } from "@/components/ui/separator";
 import { SidebarMenu, SidebarMenuItem } from "@/components/ui/sidebar";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { useTheme } from "@/contextproviders/ThemeProvider";
 import type { SidebarAccountHeaderType } from "@/typesnschemas/types/DataTypes";
 import { ShieldUser } from "@animateicons/react/lucide";
 import { CircleUserRoundIcon, LineDotLeftHorizontal, SquareUserRoundIcon } from "lucide-react";

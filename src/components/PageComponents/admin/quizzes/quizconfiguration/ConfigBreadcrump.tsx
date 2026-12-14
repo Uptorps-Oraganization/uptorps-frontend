@@ -1,5 +1,5 @@
 import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from "@/components/ui/breadcrumb";
-import { useQuizConfigDisplayContext } from "@/contexthandlers/QuizConfigDisplayProvider";
+import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { HouseIcon } from "@animateicons/react/lucide";
 import { Database, GraduationCapIcon, LayersIcon, LayoutGridCirclesIcon } from "lucide-react";
 import React from "react";

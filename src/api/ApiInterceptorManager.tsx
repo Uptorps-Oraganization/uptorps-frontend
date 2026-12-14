@@ -1,5 +1,5 @@
-import { useAuthState } from "@/contexthandlers/AuthContextProvider";
-import { queryClient } from "@/contexthandlers/QueryProvider";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
+import { queryClient } from "@/contextproviders/QueryProvider";
 import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import axios from "axios";
 import { useEffect, type ReactNode } from "react";

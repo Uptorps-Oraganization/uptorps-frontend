@@ -1,5 +1,5 @@
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { useQuizConfigDisplayContext } from "@/contexthandlers/QuizConfigDisplayProvider";
+import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { GitCommitHorizontalIcon } from "@animateicons/react/lucide";
 import { ConfigurationBreadcrump } from "./ConfigBreadcrump";
 import { ConfigItemContainer } from "./ConfigItemContainer";

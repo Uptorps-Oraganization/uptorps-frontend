@@ -1,6 +1,6 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { useTheme } from "@/contextproviders/ThemeProvider";
 import type { PageAccountHeaderType } from "@/typesnschemas/types/DataTypes";
 import { BellIcon, Moon, SunIcon } from "@animateicons/react/lucide";
 import { UserProfileImg } from "./UserProfileImg";

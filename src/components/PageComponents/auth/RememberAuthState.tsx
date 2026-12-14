@@ -1,4 +1,4 @@
-import { useAuthState } from "@/contexthandlers/AuthContextProvider";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { AxiosError } from "axios";
 import { Navigate, Outlet } from "react-router";
 import { AuthStateCheckLoader } from "../sharedcomponents/AuthStateCheckLoader";

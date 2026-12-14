@@ -2,7 +2,7 @@ import { QuizQuestionsDisplay } from "@/components/PageComponents/extras/learner
 import { QuizResultsDisplay } from "@/components/PageComponents/extras/learner/QuizResultsDisplay";
 import { DynamicUptorpLogo } from "@/components/PageComponents/sharedcomponents/DynamicUptorpLogo";
 import { PageAccountHeader } from "@/components/PageComponents/sharedcomponents/PageAccountHeader";
-import { useTheme } from "@/contexthandlers/ThemeProvider";
+import { useTheme } from "@/contextproviders/ThemeProvider";
 import { useState } from "react";
 import { Link } from "react-router";
 
