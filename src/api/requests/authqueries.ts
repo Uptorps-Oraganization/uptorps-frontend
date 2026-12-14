@@ -1,16 +1,25 @@
-import { getNewAccessFromRefresh } from "@/api/requests/getNewAccessToken";
+import { useAuthState } from "@/contexthandlers/AuthContextProvider";
 import type { SignInDataType, SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
-import { useQuery } from "@tanstack/react-query";
+import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
+import { useMutation, useQuery } from "@tanstack/react-query";
+import axios from "axios";
 import { api } from "../mainapisetup";
+
+export const AUTH_QUERY_KEY = ["currentUser"] as const;
 
 export const useAuthQuery = () =>
   useQuery({
-    queryKey: ["currentUser"],
+    queryKey: AUTH_QUERY_KEY,
     queryFn: getNewAccessFromRefresh,
     retry: false,
+    staleTime: Infinity,
     refetchOnWindowFocus: false,
-    staleTime: 60 * 60 * 1000,
   });
+
+export const getNewAccessFromRefresh = async () => {
+  const response = await api.post("/accounts/refresh/");
+  return response.data;
+};
 
 export const signUpUser = async (data: SignUpDataType) => {
   try {
@@ -22,14 +31,39 @@ export const signUpUser = async (data: SignUpDataType) => {
   }
 };
 
-export const signInUser = async (data: SignInDataType) => {
+export const verifyUserEmail = async (token: string) => {
   try {
-    const response = await api.post("/accounts/login/", data);
-    return { success: true, userData: response.data };
+    const response = await api.post("/accounts/verify-email/", { token });
+    return { success: true, message: response.data?.message };
   } catch (error: any) {
     const errorMessage = error.response?.data?.detail?.[0];
     return { success: false, message: errorMessage };
   }
 };
 
+export const signInUserApiCall = async (credentials: SignInDataType): Promise<AuthResponse> => {
+  try {
+    const { data } = await api.post<AuthResponse>("/accounts/login/", credentials);
+    return data;
+  } catch (error) {
+    if (axios.isAxiosError(error) && typeof error.response?.data === "string") {
+      throw new Error("Sign in failed. Please try again.");
+    }
 
+    throw new Error(`${credentials.accounttype === "learner" ? "Learner account not found. Sign In Unsuccessful" : "Tutor account not found. Sign In Unsuccessful"} `);
+  }
+};
+
+export const useSignInUser = () => {
+  const { setAuthData } = useAuthState();
+
+  return useMutation({
+    mutationFn: signInUserApiCall,
+    onSuccess: (response) => {
+      setAuthData({
+        user: response.user,
+        access: response.access,
+      });
+    },
+  });
+};

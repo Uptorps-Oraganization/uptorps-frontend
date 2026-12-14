@@ -16,10 +16,14 @@ export type ThemeProviderStateType = {
 
 export type AuthContextType = {
   currentUser: { uuid: string; email: string } | null;
-  setUser: (user: { uuid: string; email: string } | null) => void;
-  isLoading: boolean;
   accessToken: string | null;
-  setAccessToken: (accessToken: string | null) => void;
+  isLoading: boolean;
+  setAuthData: (authData: { user: AuthContextType["currentUser"]; access: string } | null) => void;
+};
+
+export type AuthResponse = {
+  user: { uuid: string; email: string };
+  access: string;
 };
 
 export type IconProps = {

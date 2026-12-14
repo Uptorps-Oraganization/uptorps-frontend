@@ -1,26 +1,24 @@
 /* eslint-disable react-refresh/only-export-components */
 
-import { useAuthQuery } from "@/api/requests/authqueries";
+import { AUTH_QUERY_KEY, useAuthQuery } from "@/api/requests/authqueries";
 import type { AuthContextType } from "@/typesnschemas/types/DataTypes";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
+import { queryClient } from "./QueryProvider";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const { data, isLoading } = useAuthQuery();
 
-  const [user, setUser] = useState<AuthContextType["currentUser"] | null>(null);
-  const [token, setAccessToken] = useState<string | null>(null);
-
-  const currentUser = user ?? data?.user ?? null;
-  const accessToken = token ?? data?.access ?? null;
+  const setAuthData = (authData: { user: AuthContextType["currentUser"]; access: string } | null) => {
+    queryClient.setQueryData(AUTH_QUERY_KEY, authData);
+  };
 
   const authStateValue: AuthContextType = {
-    currentUser,
-    setUser,
+    currentUser: data?.user ?? null,
+    accessToken: data?.access ?? null,
     isLoading,
-    accessToken,
-    setAccessToken,
+    setAuthData,
   };
 
   return <AuthContext.Provider value={authStateValue}>{children}</AuthContext.Provider>;

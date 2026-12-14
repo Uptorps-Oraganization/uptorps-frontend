@@ -1,5 +1,5 @@
 import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
-import { signInUser } from "@/api/requests/authqueries";
+import { useSignInUser } from "@/api/requests/authqueries";
 import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
@@ -8,13 +8,10 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
-import { useAuthState } from "@/contexthandlers/AuthContextProvider";
-import { useAuthStore } from "@/statemanagers/AuthStore";
 import { signInDataSchema, type SignInDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { MailIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { LogIn } from "lucide-react";
-import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { Controller, type SubmitHandler, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
@@ -22,8 +19,7 @@ import { toast } from "sonner";
 
 export const SignIn = () => {
   const navigate = useNavigate();
-  const { authLoadingState, setAuthLoadingState, clearAuthState } = useAuthStore();
-  const { setUser } = useAuthState();
+  const { mutate: signInUser, isPending } = useSignInUser();
 
   const {
     register,
@@ -39,21 +35,17 @@ export const SignIn = () => {
   });
 
   const handleSignInSubmit: SubmitHandler<SignInDataType> = async (data) => {
-    setAuthLoadingState();
-
-    const signInUserResponse = await signInUser(data);
-
-    if (signInUserResponse.success) {
-      setAuthLoadingState();
-      setUser(signInUserResponse.userData);
-      showToast(true, data.accounttype);
-    } else {
-      setAuthLoadingState();
-      showToast(false, data.accounttype);
-    }
+    signInUser(data, {
+      onSuccess: () => {
+        showToast(true, data.accounttype);
+      },
+      onError: (error) => {
+        showToast(false, data.accounttype, error?.message);
+      },
+    });
   };
 
-  const showToast = (state: boolean, accountType: SignInDataType["accounttype"]) => {
+  const showToast = (state: boolean, accountType: SignInDataType["accounttype"], errorMessage?: string) => {
     if (state) {
       return toast.success("Sign in Successful.", {
         className: "text-green-600!",
@@ -65,19 +57,13 @@ export const SignIn = () => {
       });
     }
 
-    return toast.error(`${accountType === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`, {
+    console.log(errorMessage);
+
+    return toast.error(errorMessage, {
       className: "text-destructive!",
       duration: 2000,
     });
   };
-
-  useEffect(() => {
-    clearAuthState();
-
-    return () => {
-      toast.dismiss();
-    };
-  }, [clearAuthState]);
 
   return (
     <>
@@ -110,9 +96,9 @@ export const SignIn = () => {
             <Button
               type="submit"
               className="w-80 h-12 md:h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary"
-              disabled={authLoadingState && true}
+              disabled={isPending && true}
             >
-              {authLoadingState ? <Spinner /> : <LogIn />}
+              {isPending ? <Spinner /> : <LogIn />}
               Sign In
             </Button>
           </form>
