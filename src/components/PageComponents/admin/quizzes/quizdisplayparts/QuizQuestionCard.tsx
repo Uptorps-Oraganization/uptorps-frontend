@@ -30,12 +30,12 @@ export const QuizQuestionCard = () => {
           <Separator className="my-2" />
 
           <section className="flex flex-row pt-2 gap-2">
-            <Button onClick={setAnswerCreationDialogOpen} className="w-fit h-10 md:h-8 text-green-500" variant="outline">
+            <Button onClick={setAnswerCreationDialogOpen} className="w-fit h-10 md:h-8 text-green-600" variant="outline">
               <CirclePlusIcon />
               {!isSmallScreen && "Add Answer"}
             </Button>
 
-            <Button onClick={setQuestionEditOpen} className="w-fit h-10 md:h-8 text-green-500" variant="outline">
+            <Button onClick={setQuestionEditOpen} className="w-fit h-10 md:h-8 text-green-600" variant="outline">
               <SquarePenIcon />
               {!isSmallScreen && "Edit Question"}
             </Button>

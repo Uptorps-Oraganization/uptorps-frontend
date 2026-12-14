@@ -50,7 +50,7 @@ export const LearnerSecuritySettings = () => {
             <ShieldOff size={70} />
           </article>
           {/* 
-          <article className="bg-green-500/10 size-40 flex justify-center items-center rounded-full">
+          <article className="bg-green-600/10 size-40 flex justify-center items-center rounded-full">
             <Shield size={70} />
           </article> */}
 
@@ -96,7 +96,7 @@ export const LearnerSecuritySettings = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-500 text-primary-foreground hover:text-secondary" disabled={passwordChangeState && true}>
+            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-600 text-primary-foreground hover:text-secondary" disabled={passwordChangeState && true}>
               {passwordChangeState ? <Spinner /> : <SaveCheck />}
               Save Changes
             </Button>

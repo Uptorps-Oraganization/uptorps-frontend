@@ -36,7 +36,7 @@ export const PayoutApprovalActionMenu = () => {
               <EyeIcon className="size-4!" {...eye} /> View Payout Details
             </DropdownMenuItem>
 
-            <DropdownMenuItem className="text-green-500" onClick={setShowApprovedPayoutRetryDialog} {...trigger}>
+            <DropdownMenuItem className="text-green-600" onClick={setShowApprovedPayoutRetryDialog} {...trigger}>
               <RotateCwIcon className="size-4!" {...retry} /> Retry Approval
             </DropdownMenuItem>
           </DropdownMenuGroup>

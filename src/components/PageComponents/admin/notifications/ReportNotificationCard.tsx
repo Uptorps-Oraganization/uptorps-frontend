@@ -22,7 +22,7 @@ export const ReportNotificationCard = (props: { roletype: "Learner" | "Tutor"; s
       <div className="p-1 pt-2">
         <Card className="p-2 gap-1!">
           <CardHeader className="p-1 pb-1! border-b">
-            <span className="flex flex-row items-center gap-2 text-green-500 font-semibold">
+            <span className="flex flex-row items-center gap-2 text-green-600 font-semibold">
               <MessageSquareDotIcon className="size-4" />
               {props.roletype === "Learner" && "Learner Report"}
               {props.roletype === "Tutor" && "Tutor Report"}
@@ -36,17 +36,12 @@ export const ReportNotificationCard = (props: { roletype: "Learner" | "Tutor"; s
 
             <span>I would like to report on the quizzes that I can take in premium</span>
 
-            <i className="pt-1 text-[10px] text-green-500/90">{displayShortDate(new Date("2026-09-20T10:13:00Z"))}</i>
+            <i className="pt-1 text-[10px] text-green-600/90">{displayShortDate(new Date("2026-09-20T10:13:00Z"))}</i>
           </CardContent>
 
           {props.status == "unread" && (
             <CardFooter className="p-1">
-              <Button
-                onClick={() => handleMarkAsRead()}
-                className="flex flex-row items-center text-green-500 p-1"
-                variant="link"
-                disabled={markAsReadLoading ? true : false}
-              >
+              <Button onClick={() => handleMarkAsRead()} className="flex flex-row items-center text-green-600 p-1" variant="link" disabled={markAsReadLoading ? true : false}>
                 {markAsReadLoading && <Spinner className="size-3!" />}
                 Mark as read
               </Button>

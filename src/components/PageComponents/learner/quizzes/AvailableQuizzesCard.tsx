@@ -28,14 +28,14 @@ export const AvailableQuizzesCard = (props: AvailableQuizzesCardType) => {
           </CardDescription>
 
           <CardDescription className="w-fit flex flex-row items-center gap-1">
-            <TimerIcon size={16} className="text-green-500" />
+            <TimerIcon size={16} className="text-green-600" />
             <span>Timing:</span>
             <span className="qc_amber_numb_display">{props.timing}</span>
             <span>minutes</span>
           </CardDescription>
 
           <CardDescription className="w-fit flex flex-row items-center gap-1">
-            <BlocksIcon size={16} className="text-green-500" />
+            <BlocksIcon size={16} className="text-green-600" />
             <span>Total Questions:</span>
             <span className="qc_amber_numb_display">{props.numbOfQuestions}</span>
             <span>questions</span>
@@ -43,7 +43,7 @@ export const AvailableQuizzesCard = (props: AvailableQuizzesCardType) => {
         </CardHeader>
 
         <CardFooter className="p-2">
-          <Button onClick={() => setAttemptQuizDialogShow(true)} className="text-green-500 bg-green-500/10" variant="ghost" {...triggerProps}>
+          <Button onClick={() => setAttemptQuizDialogShow(true)} className="text-green-600 bg-green-600/10" variant="ghost" {...triggerProps}>
             <ArrowUpRightIcon ref={attemptRef} />
             Attempt Quiz
           </Button>

@@ -7,7 +7,7 @@ export const ReferralNetworkLevelItem = (props: ReferralLevelCardType) => {
   return (
     <>
       <div className="flex flex-row justify-start items-center border p-2 gap-2">
-        <Badge className="text-green-500 bg-green-500/10 font-semibold py-4 md:px-4 md:[&>svg]:size-5!">
+        <Badge className="text-green-600 bg-green-600/10 font-semibold py-4 md:px-4 md:[&>svg]:size-5!">
           <UserGroupIcon />
         </Badge>
 

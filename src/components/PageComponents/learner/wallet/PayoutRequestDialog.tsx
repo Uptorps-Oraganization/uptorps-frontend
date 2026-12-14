@@ -47,7 +47,7 @@ export const PayoutRequestDialog = () => {
               <XIcon />
             </Button>
 
-            <DialogHeader className="text-green-500!">
+            <DialogHeader className="text-green-600!">
               <DialogTitle>Payout Request</DialogTitle>
               <DialogDescription>Request a payout based on your account balance</DialogDescription>
             </DialogHeader>

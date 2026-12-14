@@ -1,6 +1,6 @@
 export default function BeepingDot({ color = "green", size = "md" }) {
   const colorMap: any = {
-    green: { ping: "bg-green-400", dot: "bg-green-500" },
+    green: { ping: "bg-green-400", dot: "bg-green-600" },
     red: { ping: "bg-red-400", dot: "bg-red-500" },
     blue: { ping: "bg-sky-400", dot: "bg-sky-500" },
     amber: { ping: "bg-amber-400", dot: "bg-amber-500" },

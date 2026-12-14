@@ -29,7 +29,7 @@ export const PayoutPendingApprovalDialog = () => {
             <XIcon />
           </Button>
 
-          <DialogHeader className="text-green-500!">
+          <DialogHeader className="text-green-600!">
             <DialogTitle>Payout Approval</DialogTitle>
             <DialogDescription>Do you really want to approve this payout?</DialogDescription>
           </DialogHeader>

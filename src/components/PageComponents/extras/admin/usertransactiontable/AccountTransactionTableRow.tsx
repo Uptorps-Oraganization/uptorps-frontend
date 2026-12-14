@@ -21,7 +21,7 @@ export const AccountTransactionTableRow = (props: AccountTransactionTableRowType
         <TableCell className="table_cell_centered">{props.direction}</TableCell>
         <TableCell className="table_cell_centered">{props.amount}</TableCell>
         <TableCell className="table_cell_centered">
-          {props.status == "COMPLETED" && <Badge className="badge_in_table text-green-500 bg-green-500/10">COMPLETED</Badge>}
+          {props.status == "COMPLETED" && <Badge className="badge_in_table text-green-600 bg-green-600/10">COMPLETED</Badge>}
           {props.status == "PENDING" && <Badge className="badge_in_table text-amber-500 bg-amber-500/10">PENDING</Badge>}
           {props.status == "FAILED" && <span className="badge_in_table text-destructive bg-destructive/10">FAILED</span>}
         </TableCell>

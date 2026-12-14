@@ -7,7 +7,7 @@ import { TrendingUp } from "@animateicons/react/lucide";
 const chartData = [
   { month: "january", revenue: 1375, fill: "var(--color-green-300)" },
   { month: "february", revenue: 2200, fill: "var(--color-green-400)" },
-  { month: "march", revenue: 1587, fill: "var(--color-green-500)" },
+  { month: "march", revenue: 1587, fill: "var(--color-green-600)" },
   { month: "april", revenue: 1773, fill: "var(--color-green-600)" },
   { month: "may", revenue: 2490, fill: "var(--color-green-700)" },
   { month: "june", revenue: 6790, fill: "var(--color-green-800)" },

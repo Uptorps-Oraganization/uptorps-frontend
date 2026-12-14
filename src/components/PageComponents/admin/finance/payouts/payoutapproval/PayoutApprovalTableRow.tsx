@@ -30,7 +30,7 @@ export const PayoutApprovalTableRow = (props: PayoutApprovalTableRowType) => {
         <TableCell className="table_cell_centered">{props.date_approved}</TableCell>
         <TableCell className="table_cell_centered">
           {props.payout_status == "success" ? (
-            <Badge className="badge_in_table text-green-500 bg-green-500/10">SUCCESSFUL</Badge>
+            <Badge className="badge_in_table text-green-600 bg-green-600/10">SUCCESSFUL</Badge>
           ) : (
             <Badge className="badge_in_table text-destructive bg-destructive/10">FAILED</Badge>
           )}

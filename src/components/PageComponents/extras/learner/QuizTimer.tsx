@@ -26,7 +26,7 @@ export const QuizTimer = () => {
 
   return (
     <Progress value={progress} max={10 * 60} className="w-full max-w-sm items-center">
-      <TimerIcon className="text-green-500" size={16} />
+      <TimerIcon className="text-green-600" size={16} />
       <ProgressLabel className="text-sm font-normal">Time Left:</ProgressLabel>
       <ProgressLabel className="text-sm font-semibold">{durationToMMSS(progress)} out of 10 minutes</ProgressLabel>
     </Progress>

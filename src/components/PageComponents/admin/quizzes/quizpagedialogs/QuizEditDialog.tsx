@@ -55,7 +55,7 @@ export const QuizEditDialog = () => {
               <XIcon />
             </Button>
 
-            <DialogHeader className="text-green-500!">
+            <DialogHeader className="text-green-600!">
               <DialogTitle>Edit Quiz</DialogTitle>
               <DialogDescription>Change quiz configurations</DialogDescription>
             </DialogHeader>

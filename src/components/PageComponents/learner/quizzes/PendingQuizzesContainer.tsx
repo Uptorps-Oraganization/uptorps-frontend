@@ -51,7 +51,7 @@ export const PendingQuizzesContainer = () => {
             <span
               key={index}
               onClick={() => setCurrentPendingQuizGroupIndex(index)}
-              className={`${index === currentPendingQuizGroupIndex ? "w-6 bg-green-500" : "w-2 bg-primary cursor-pointer"}  h-2 transition-[width] duration-500 rounded-full`}
+              className={`${index === currentPendingQuizGroupIndex ? "w-6 bg-green-600" : "w-2 bg-primary cursor-pointer"}  h-2 transition-[width] duration-500 rounded-full`}
             ></span>
           ))}
         </article>

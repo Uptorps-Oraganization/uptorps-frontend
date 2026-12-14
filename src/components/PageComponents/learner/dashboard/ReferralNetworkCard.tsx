@@ -15,12 +15,12 @@ export const ReferralNetworkCard = () => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="w-fit flex flex-row items-center gap-1">
-            <NetworkIcon size={16} color="var(--color-green-500)" />
+            <NetworkIcon size={16} color="var(--color-green-600)" />
             Referral Network
           </CardTitle>
           <CardDescription>Your referral performance and earnings</CardDescription>
           <CardAction>
-            <Badge className="text-green-500 bg-green-500/10 font-semibold py-3">Active</Badge>
+            <Badge className="text-green-600 bg-green-600/10 font-semibold py-3">Active</Badge>
           </CardAction>
         </CardHeader>
 
@@ -31,7 +31,7 @@ export const ReferralNetworkCard = () => {
         </CardContent>
 
         <CardFooter className="justify-center">
-          <Button onClick={() => navigate("/userpage/learneractionpage/referrals")} className="text-green-500 bg-green-500/10" variant="ghost" {...triggerProps}>
+          <Button onClick={() => navigate("/userpage/learneractionpage/referrals")} className="text-green-600 bg-green-600/10" variant="ghost" {...triggerProps}>
             <EyeIcon ref={eyeRef} />
             View Full Referral Tree
           </Button>

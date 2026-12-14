@@ -33,7 +33,7 @@ export const ConfigDisplayStepper = () => {
                 ${step.type === "difficulty" && "text-teal-500 bg-teal-500/10"}
                 ${step.type === "level" && "text-red-500 bg-red-500/10"}
                 ${step.type === "programme" && "text-amber-500 bg-amber-500/10"}
-                ${step.type === "course" && "text-green-500 bg-green-500/10"}
+                ${step.type === "course" && "text-green-600 bg-green-600/10"}
                 `}
             >
               {step.type === "difficulty" && <LayoutGridCirclesIcon className="size-3" />}

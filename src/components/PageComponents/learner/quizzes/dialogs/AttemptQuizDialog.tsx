@@ -14,7 +14,7 @@ export const AttemptQuizDialog = (props: AttemptQuizDialogType) => {
   const handleQuizAttempt = () => {
     setSubmitLoading(true);
     setTimeout(() => {
-      console.log("Quiz started successfully")
+      console.log("Quiz started successfully");
       setSubmitLoading(false);
     }, 1000);
   };
@@ -27,7 +27,7 @@ export const AttemptQuizDialog = (props: AttemptQuizDialogType) => {
             <XIcon />
           </Button>
 
-          <DialogHeader className="text-green-500!">
+          <DialogHeader className="text-green-600!">
             <DialogTitle>Details for Quiz Attempt</DialogTitle>
             <DialogDescription>Full details of the quiz attempt</DialogDescription>
           </DialogHeader>

@@ -49,7 +49,7 @@ export const QuizCreationDialog = () => {
               <XIcon />
             </Button>
 
-            <DialogHeader className="text-green-500!">
+            <DialogHeader className="text-green-600!">
               <DialogTitle>Create Quiz</DialogTitle>
               <DialogDescription>Setup a quiz that can be accessed by learners</DialogDescription>
             </DialogHeader>

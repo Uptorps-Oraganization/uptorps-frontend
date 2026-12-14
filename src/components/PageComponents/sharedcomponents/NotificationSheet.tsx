@@ -35,7 +35,7 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
     <>
       <Sheet open={isSheetOpen} onOpenChange={setIsSheetOpen}>
         <SheetContent className={"w-80! md:w-100!"}>
-          <SheetHeader className="font-semibold text-green-500">Notifications</SheetHeader>
+          <SheetHeader className="font-semibold text-green-600">Notifications</SheetHeader>
 
           <ScrollArea className="max-h-10/12">
             <Accordion className="flex flex-col p-2 gap-3">
@@ -47,7 +47,7 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
                     </AccordionTrigger>
                     <Button
                       onClick={() => handleMarkAllAsRead()}
-                      className="flex flex-row items-center text-green-500 p-1"
+                      className="flex flex-row items-center text-green-600 p-1"
                       variant="link"
                       disabled={markAllAsReadLoading ? true : false}
                     >

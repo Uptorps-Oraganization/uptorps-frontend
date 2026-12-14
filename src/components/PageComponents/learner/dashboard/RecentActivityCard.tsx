@@ -10,7 +10,7 @@ export const RecentActivityCard = () => {
       <Card>
         <CardHeader className="border-b">
           <CardTitle className="w-fit flex flex-row items-center gap-1">
-            <HistoryIcon size={16} color="var(--color-green-500)" />
+            <HistoryIcon size={16} color="var(--color-green-600)" />
             Recent Activity
           </CardTitle>
           <CardDescription>Your most recent activitiy performed</CardDescription>
@@ -20,7 +20,7 @@ export const RecentActivityCard = () => {
           {Array.from({ length: 4 }).map((_, index) => (
             <Fragment key={index}>
               <div className="flex flex-row justify-start items-center border p-2 gap-2">
-                <Badge className="text-green-500 bg-green-500/10 font-semibold py-4 md:px-4 md:[&>svg]:size-5!">
+                <Badge className="text-green-600 bg-green-600/10 font-semibold py-4 md:px-4 md:[&>svg]:size-5!">
                   <Certificate />
                 </Badge>
 

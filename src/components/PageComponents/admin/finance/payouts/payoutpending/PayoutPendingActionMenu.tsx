@@ -32,7 +32,7 @@ export const PayoutPendingActionMenu = () => {
           <DropdownMenuGroup>
             <DropdownMenuLabel>Payout Approval Action</DropdownMenuLabel>
 
-            <DropdownMenuItem className="text-green-500" onClick={setShowApprovePayoutDialog} {...trigger}>
+            <DropdownMenuItem className="text-green-600" onClick={setShowApprovePayoutDialog} {...trigger}>
               <CheckmarkSquare01Icon className="size-4!" {...approve} /> Approve Payout
             </DropdownMenuItem>
 

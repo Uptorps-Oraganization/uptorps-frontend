@@ -13,7 +13,7 @@ export const QuizQuestionAnswerCard = () => {
           <span className="text-sm">Lorem ipsum dolor sit amet, consectetur adipisicing elit.</span>
 
           <section className="flex flex-wrap md:flex-row gap-0">
-            <Button onClick={setAnswerEditOpen} className="p-0 md:p-1 text-green-500" variant="ghost">
+            <Button onClick={setAnswerEditOpen} className="p-0 md:p-1 text-green-600" variant="ghost">
               <SquarePenIcon />
             </Button>
 

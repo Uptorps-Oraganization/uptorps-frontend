@@ -142,7 +142,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               <div className="w-fit flex flex-row items-center gap-2">
                 {acceptLoading && <Spinner className="mr-0! size-3! md:size-4!" />}
 
-                <Button type="submit" form="config-input-form" className="size-8 text-white bg-green-500 rounded-full hover:text-green-500" variant="ghost">
+                <Button type="submit" form="config-input-form" className="size-8 text-white bg-green-600 rounded-full hover:text-green-600" variant="ghost">
                   <CircleCheckIcon />
                 </Button>
 
@@ -159,7 +159,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               </div>
 
               {uploadStatus == "success" && (
-                <Badge className="md:self-center badge_in_table text-green-500 bg-green-500/10">
+                <Badge className="md:self-center badge_in_table text-green-600 bg-green-600/10">
                   <LayersIcon className="size-3" />
                   {props.configType[0].toUpperCase() + props.configType.slice(1)} Added
                 </Badge>

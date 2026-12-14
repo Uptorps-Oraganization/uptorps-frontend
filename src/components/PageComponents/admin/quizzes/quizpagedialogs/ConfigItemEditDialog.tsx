@@ -45,7 +45,7 @@ export const ConfigItemEditDialog = (props: any) => {
               <XIcon />
             </Button>
 
-            <DialogHeader className="text-green-500! py-2">
+            <DialogHeader className="text-green-600! py-2">
               <DialogTitle>Edit {type}</DialogTitle>
               <DialogDescription>Make changes to {props.name}</DialogDescription>
             </DialogHeader>

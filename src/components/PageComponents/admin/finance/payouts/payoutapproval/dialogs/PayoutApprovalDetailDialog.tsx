@@ -18,7 +18,7 @@ export const PayoutApprovalDetailDialog = () => {
             <XIcon />
           </Button>
 
-          <DialogHeader className="text-green-500!">
+          <DialogHeader className="text-green-600!">
             <DialogTitle>Approved Payout Details</DialogTitle>
             <DialogDescription>Full details of the approved payout</DialogDescription>
           </DialogHeader>
@@ -66,7 +66,7 @@ export const PayoutApprovalDetailDialog = () => {
 
             <Field className="w-fit">
               <span className="text-xs font-bold">TRANSACTION STATUS</span>
-              <Badge className="badge_in_table text-green-500 bg-green-500/10">SUCCESSFUL</Badge>
+              <Badge className="badge_in_table text-green-600 bg-green-600/10">SUCCESSFUL</Badge>
             </Field>
           </FieldGroup>
         </DialogContent>

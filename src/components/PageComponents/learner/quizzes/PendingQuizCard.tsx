@@ -41,7 +41,7 @@ export const PendingQuizCard = (props: PendingQuizCardType) => {
           </CardDescription>
 
           <CardDescription className="w-fit flex flex-row items-center gap-1">
-            <TimerIcon size={16} className="text-green-500" />
+            <TimerIcon size={16} className="text-green-600" />
             <span>Remaining Time:</span>
             <span className="qc_amber_numb_display">{props.remainingTime}</span>
             <span>out of</span>
@@ -50,7 +50,7 @@ export const PendingQuizCard = (props: PendingQuizCardType) => {
           </CardDescription>
 
           <CardDescription className="w-fit flex flex-row items-center gap-1">
-            <BlocksIcon size={16} className="text-green-500" />
+            <BlocksIcon size={16} className="text-green-600" />
             <span>Answered Questions:</span>
             <span className="qc_amber_numb_display">{props.numbOfAnsweredQuestions}</span>
             <span>out of</span>
@@ -60,7 +60,7 @@ export const PendingQuizCard = (props: PendingQuizCardType) => {
         </CardHeader>
 
         <CardFooter className="p-2 gap-2">
-          <Button onClick={() => setContinueQuizDialogShow(true)} className="text-green-500 bg-green-500/10" variant="ghost" {...trigger}>
+          <Button onClick={() => setContinueQuizDialogShow(true)} className="text-green-600 bg-green-600/10" variant="ghost" {...trigger}>
             <ArrowRight02Icon {...cont} />
             Continue Attempt
           </Button>

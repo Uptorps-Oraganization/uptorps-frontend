@@ -26,7 +26,7 @@ export const CourseContinueDialog = (props: QuizNCourseDialogType) => {
             <XIcon />
           </Button>
 
-          <DialogHeader className="text-green-500!">
+          <DialogHeader className="text-green-600!">
             <DialogTitle>Confirm Course Continuation</DialogTitle>
             <DialogDescription>Are you sure you want to continue {props.title}?</DialogDescription>
           </DialogHeader>

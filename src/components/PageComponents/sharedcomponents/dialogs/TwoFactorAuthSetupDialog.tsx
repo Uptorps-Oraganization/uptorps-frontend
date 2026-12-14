@@ -37,7 +37,7 @@ export const TwoFactorAuthSetupDialog = () => {
             <XIcon />
           </Button>
 
-          <DialogHeader className="text-green-500!">
+          <DialogHeader className="text-green-600!">
             <DialogTitle>2FA Setup</DialogTitle>
             <DialogDescription>Setup two factor authentication for your account</DialogDescription>
           </DialogHeader>

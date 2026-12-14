@@ -69,13 +69,13 @@ export const LearnerProfileSettings = () => {
             <span>Your new email is awaiting verification.</span>
 
             <span>
-              <i className="text-green-500">Verify or </i>
+              <i className="text-green-600">Verify or </i>
               <i className="text-destructive">Forfeit</i>
             </span>
 
             <span className="break-all text-center p-1 px-2 border border-destructive rounded-full">newemail@whoseewho.com</span>
 
-            <Button className="w-11/12 h-10 md:h-8 mt-2 bg-green-500 text-primary-foreground hover:text-secondary">
+            <Button className="w-11/12 h-10 md:h-8 mt-2 bg-green-600 text-primary-foreground hover:text-secondary">
               <CircleCheckBig />
               Verify Pending Email
             </Button>
@@ -116,14 +116,14 @@ export const LearnerProfileSettings = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-500 text-primary-foreground hover:text-secondary" disabled={picChangeState && true}>
+            <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-600 text-primary-foreground hover:text-secondary" disabled={picChangeState && true}>
               {profdetailchangeState ? <Spinner /> : <SaveCheck />}
               Save Changes
             </Button>
           </form>
 
           <span className="w-full pt-6">
-            <i className="text-green-500">NB: </i>
+            <i className="text-green-600">NB: </i>
             Changing email would require a verification, so your new email will be pending until verification. Please check this page for a "Verify Pending Email" button to verify
             your new email.
           </span>

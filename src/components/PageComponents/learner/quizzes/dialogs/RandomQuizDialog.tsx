@@ -45,7 +45,7 @@ export const RandomQuizDialog = () => {
               <XIcon />
             </Button>
 
-            <DialogHeader className="text-green-500!">
+            <DialogHeader className="text-green-600!">
               <DialogTitle>Randomized Quiz</DialogTitle>
               <DialogDescription>Generate a random quiz based on your preference</DialogDescription>
             </DialogHeader>

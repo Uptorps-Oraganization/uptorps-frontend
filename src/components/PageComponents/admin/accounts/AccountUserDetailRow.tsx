@@ -25,7 +25,7 @@ export const AccountUserDetailRow = (props: UserDetailTableRowType) => {
         </TableCell>
         <TableCell className="table_cell_centered">
           {props.activeStatus == "active" ? (
-            <Badge className="badge_in_table text-green-500 bg-green-500/10">ACTIVE</Badge>
+            <Badge className="badge_in_table text-green-600 bg-green-600/10">ACTIVE</Badge>
           ) : (
             <Badge className="badge_in_table text-destructive bg-destructive/10">INACTIVE</Badge>
           )}

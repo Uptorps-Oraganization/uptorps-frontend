@@ -16,7 +16,7 @@ export const QuizResultsDisplay = () => {
       <div className="w-full flex flex-col justify-start items-center p-10 ">
         <div className="w-6/12 flex flex-col p-10 space-y-10">
           <article className="flex flex-row items-center gap-3">
-            <Scroll01Icon className="[&_svg]:size-10! md:[&_svg]:size-10! text-green-500" />
+            <Scroll01Icon className="[&_svg]:size-10! md:[&_svg]:size-10! text-green-600" />
             <span className="text-lg font-semibold">Quiz Results</span>
           </article>
 
