@@ -1,63 +1,76 @@
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useAuthStore } from "@/statemanagers/AuthStore";
 import { CheckmarkCircle01Icon, type CheckmarkCircle01IconHandle } from "@animateicons/react/huge";
 import { ArrowRight } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 
 export const VerificationConfirm = () => {
   //const { token } = useParams();
   const navigate = useNavigate();
-  const { verificationLoadingState, setVerificationLoadingState, clearAuthState } = useAuthStore();
+  const [verificationCheckLoading, setVerificationCheckLoading] = useState(false);
+  const [verificationConfirmLoading, setVerificationConfirmLoading] = useState(false);
 
   const checkmarkRef = useRef<CheckmarkCircle01IconHandle>(null);
 
-  const proceedToDashboard = () => {
-    navigate("/userpage/learneractionpage/dashboard", { replace: true });
+  const confirmVerification = () => {
+    setVerificationConfirmLoading(true);
+    setTimeout(() => {
+      setVerificationConfirmLoading(false);
+      navigate("/userpage/learneractionpage/dashboard", { replace: true });
+      showToast();
+    }, 3000);
+  };
+
+  const showToast = () => {
+    return toast.success("Email verification Confirmed.", {
+      className: "text-green-600!",
+      onAutoClose: () => {
+        navigate("/userpage/learneractionpage/dashboard", { replace: true });
+      },
+      duration: 1000,
+    });
   };
 
   useEffect(() => {
-    clearAuthState();
-
     const timeoutId = setTimeout(() => {
-      setVerificationLoadingState();
+      setVerificationCheckLoading(true);
     }, 3000);
 
     return () => clearTimeout(timeoutId);
-  }, [clearAuthState, setVerificationLoadingState]);
-  
+  }, []);
 
   useEffect(() => {
-    if (verificationLoadingState && checkmarkRef.current) {
+    if (verificationCheckLoading && checkmarkRef.current) {
       checkmarkRef.current?.startAnimation();
     }
-  }, [verificationLoadingState]);
+  }, [verificationCheckLoading]);
 
   return (
     <>
       <div className="flex flex-col justify-center items-center text-primary text-pretty">
         <section className="py-4">
-          {verificationLoadingState ? (
+          {verificationCheckLoading ? (
             <CheckmarkCircle01Icon ref={checkmarkRef} className="[&_svg]:size-25! md:[&_svg]:size-20! text-green-600" />
           ) : (
             <Spinner className="size-6 md:size-8 lg:size-10" />
           )}
         </section>
 
-        {verificationLoadingState ? (
+        {verificationCheckLoading ? (
           <p className="text-lg md:text-xl font-bold transition-all duration-200">Email Verifed Successfully</p>
         ) : (
           <p className="animate-pulse">Verification in progress.....</p>
         )}
 
-        {verificationLoadingState && (
+        {verificationCheckLoading && (
           <Button
-            onClick={() => proceedToDashboard()}
+            onClick={() => confirmVerification()}
             className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           >
+            {verificationConfirmLoading ? <Spinner /> : <ArrowRight />}
             Go to Dashboard
-            <ArrowRight />
           </Button>
         )}
       </div>

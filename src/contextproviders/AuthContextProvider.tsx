@@ -1,14 +1,14 @@
-import { AUTH_QUERY_KEY, useAuthQuery } from "@/api/requests/authqueries";
-import type { AuthContextType } from "@/typesnschemas/types/DataTypes";
+import { AUTH_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/authqueries";
+import type { AuthContextType, AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, type ReactNode } from "react";
 import { queryClient } from "./QueryProvider";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
-  const { data, isLoading } = useAuthQuery();
+  const { data, isLoading } = useAuthRefreshQuery();
 
-  const setAuthData = (authData: { user: AuthContextType["currentUser"]; access: string } | null) => {
+  const setAuthData = (authData: AuthResponse | null) => {
     queryClient.setQueryData(AUTH_QUERY_KEY, authData);
   };
 

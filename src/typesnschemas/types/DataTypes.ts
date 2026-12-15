@@ -18,7 +18,7 @@ export type AuthContextType = {
   currentUser: { uuid: string; email: string } | null;
   accessToken: string | null;
   isLoading: boolean;
-  setAuthData: (authData: { user: AuthContextType["currentUser"]; access: string } | null) => void;
+  setAuthData: (authData: AuthResponse | null) => void;
 };
 
 export type AuthResponse = {

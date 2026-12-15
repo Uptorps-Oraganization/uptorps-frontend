@@ -2,19 +2,18 @@ import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHea
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useAuthStore } from "@/statemanagers/AuthStore";
 import { forgotPasswordDataSchema, type ForgotPasswordDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { MailIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "lucide-react";
-import { useEffect } from "react";
+import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 export const AccountReset = () => {
   const navigate = useNavigate();
-  const { passwordResetLoadingState, setPasswordResetLoadingState, clearAuthState } = useAuthStore();
+  const [resetLoadingState, setResetLoadingState] = useState(false);
 
   const {
     register,
@@ -25,10 +24,11 @@ export const AccountReset = () => {
   });
 
   const handleEmailSubmit: SubmitHandler<ForgotPasswordDataType> = (data) => {
-    setPasswordResetLoadingState();
+    setResetLoadingState(true);
+
     setTimeout(() => {
       console.log(data);
-      setPasswordResetLoadingState();
+      setResetLoadingState(false);
       showToast();
     }, 1000);
   };
@@ -43,24 +43,13 @@ export const AccountReset = () => {
     });
   };
 
-  useEffect(() => {
-    clearAuthState();
-
-    return () => {
-      toast.dismiss();
-    };
-  }, [clearAuthState]);
-
   return (
     <div className="flex flex-col justify-center items-center text-primary space-y-6">
       <AuthMobileHeader welcome={false} />
 
       <p className="font-bold text-sm md:text-2xl lg:text-4xl">Account Password Reset</p>
 
-      <form
-        onSubmit={handleSubmit(handleEmailSubmit)}
-        className="flex flex-col w-75 md:w-85  text-primary space-y-1"
-      >
+      <form onSubmit={handleSubmit(handleEmailSubmit)} className="flex flex-col w-75 md:w-85  text-primary space-y-1">
         <TextInputField
           type={"email"}
           label="Confirm Account Email"
@@ -75,9 +64,9 @@ export const AccountReset = () => {
         <Button
           type="submit"
           className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
-          disabled={passwordResetLoadingState && true}
+          disabled={resetLoadingState && true}
         >
-          {passwordResetLoadingState ? <Spinner /> : <Link />}
+          {resetLoadingState ? <Spinner /> : <Link />}
           Get Reset Link
         </Button>
       </form>

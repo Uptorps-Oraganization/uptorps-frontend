@@ -2,11 +2,10 @@ import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHea
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useAuthStore } from "@/statemanagers/AuthStore";
 import { resetPasswordDataSchema, type ResetPasswordDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RotateCcwKey } from "lucide-react";
-import { useEffect } from "react";
+import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
@@ -14,7 +13,7 @@ import { toast } from "sonner";
 export const AccountPasswordReset = () => {
   //const resetlink = useParams()
   const navigate = useNavigate();
-  const { passwordResetLoadingState, setPasswordResetLoadingState, clearAuthState } = useAuthStore();
+  const [passwordResetLoadingState, setPasswordResetLoadingState] = useState(false);
 
   const {
     register,
@@ -25,10 +24,10 @@ export const AccountPasswordReset = () => {
   });
 
   const handleEmailSubmit: SubmitHandler<ResetPasswordDataType> = (data) => {
-    setPasswordResetLoadingState();
+    setPasswordResetLoadingState(true);
     setTimeout(() => {
       console.log(data);
-      setPasswordResetLoadingState();
+      setPasswordResetLoadingState(false);
       showToast();
     }, 1000);
   };
@@ -42,14 +41,6 @@ export const AccountPasswordReset = () => {
       duration: 2000,
     });
   };
-
-  useEffect(() => {
-    clearAuthState();
-
-    return () => {
-      toast.dismiss();
-    };
-  }, [clearAuthState]);
 
   return (
     <div className="flex flex-col justify-center items-center text-primary space-y-6">

@@ -7,26 +7,24 @@ import { api } from "../mainapisetup";
 
 export const AUTH_QUERY_KEY = ["currentUser"] as const;
 
-export const useAuthQuery = () =>
+export const useAuthRefreshQuery = () =>
   useQuery({
     queryKey: AUTH_QUERY_KEY,
-    queryFn: getNewAccessFromRefresh,
+    queryFn: async () => {
+      const { data } = await api.post("/accounts/refresh/");
+      return data;
+    },
     retry: false,
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
-
-export const getNewAccessFromRefresh = async () => {
-  const response = await api.post("/accounts/refresh/");
-  return response.data;
-};
 
 export const signUpUser = async (data: SignUpDataType) => {
   try {
     const response = await api.post("/accounts/register/", data);
     return { success: true, message: response.data?.message };
   } catch (error: any) {
-    const errorMessage = error.response?.data?.email?.[0];
+    const errorMessage = error.response?.data;
     return { success: false, message: errorMessage };
   }
 };
@@ -50,7 +48,7 @@ export const signInUserApiCall = async (credentials: SignInDataType): Promise<Au
       throw new Error("Sign in failed. Please try again.");
     }
 
-    throw new Error(`${credentials.accounttype === "learner" ? "Learner account not found. Sign In Unsuccessful" : "Tutor account not found. Sign In Unsuccessful"} `);
+    throw new Error(`${credentials.accounttype === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`);
   }
 };
 

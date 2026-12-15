@@ -57,8 +57,6 @@ export const SignIn = () => {
       });
     }
 
-    console.log(errorMessage);
-
     return toast.error(errorMessage, {
       className: "text-destructive!",
       duration: 2000,

@@ -10,7 +10,7 @@ export const AuthMobileHeader = ({ welcome = true }) => {
   return (
     <>
       <article className="lg:hidden absolute top-0 left-0 p-2">
-        <Button onClick={() => setTheme(theme == "dark" ? "light" : "dark")} className="text-primary" size="icon-lg" variant="ghost">
+        <Button onClick={() => setTheme(theme == "dark" ? "light" : "dark")} className="text-primary rounded-full" size="icon-lg" variant="ghost">
           {theme == "dark" ? <Sun /> : <Moon />}
         </Button>
       </article>

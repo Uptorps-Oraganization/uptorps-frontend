@@ -6,12 +6,11 @@ import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInp
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useAuthStore } from "@/statemanagers/AuthStore";
 import { signUpDataSchema, type SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { ChevronsLeftRightEllipsisIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MailWarning, UserPlus } from "lucide-react";
-import { useEffect } from "react";
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
@@ -19,7 +18,7 @@ import { toast } from "sonner";
 
 export const SignUp = () => {
   const navigate = useNavigate();
-  const { authLoadingState, setAuthLoadingState, clearAuthState } = useAuthStore();
+  const [signUpIsLoading, setsignUpIsLoading] = useState(false);
 
   const {
     register,
@@ -35,18 +34,22 @@ export const SignUp = () => {
   });
 
   const handleSignUpSubmit: SubmitHandler<SignUpDataType> = async (data) => {
-    setAuthLoadingState();
+    setsignUpIsLoading(true);
 
     const signUpUserResponse = await signUpUser(data);
 
     if (signUpUserResponse.success) {
-      setAuthLoadingState();
+      setsignUpIsLoading(false);
       showToast(true);
     } else {
-      setAuthLoadingState();
+      setsignUpIsLoading(false);
 
-      if (signUpUserResponse.message) {
-        setError("email", { type: "server", message: signUpUserResponse.message }, { shouldFocus: true });
+      if (signUpUserResponse.message?.username) {
+        setError("username", { type: "server", message: signUpUserResponse.message?.username?.[0] }, { shouldFocus: true });
+      }
+
+      if (signUpUserResponse.message?.email) {
+        setError("email", { type: "server", message: signUpUserResponse.message?.email?.[0] }, { shouldFocus: true });
       }
 
       showToast(false);
@@ -69,14 +72,6 @@ export const SignUp = () => {
       duration: 1000,
     });
   };
-
-  useEffect(() => {
-    clearAuthState();
-
-    return () => {
-      toast.dismiss();
-    };
-  }, [clearAuthState]);
 
   return (
     <>
@@ -129,8 +124,8 @@ export const SignUp = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-80 h-12 md:h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={authLoadingState && true}>
-              {authLoadingState ? <Spinner /> : <UserPlus />}
+            <Button type="submit" className="w-80 h-12 md:h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
+              {signUpIsLoading ? <Spinner /> : <UserPlus />}
               Create Account
             </Button>
           </form>
