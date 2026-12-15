@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import type { QuizConfigSelectionProviderType } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, useState, type ReactNode } from "react";
 

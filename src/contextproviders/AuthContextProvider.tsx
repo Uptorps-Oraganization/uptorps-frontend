@@ -1,5 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
-
 import { AUTH_QUERY_KEY, useAuthQuery } from "@/api/requests/authqueries";
 import type { AuthContextType } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, type ReactNode } from "react";
