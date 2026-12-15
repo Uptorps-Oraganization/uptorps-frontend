@@ -11,9 +11,9 @@ export const AdminActionLayout = () => {
   const currentLocation = useLocation();
   const [isNotificationSheetOpen, setIsNotificationSheetOpen] = useState<boolean>(false);
 
-  const cleanPath = currentLocation.pathname.replace(/\/$/, "");
-  const isUserAccountPage = matchPath("/adminpage/extras/activity/:userID", cleanPath);
-  const isQuestionsPage = matchPath("/adminpage/extras/quizzes/:quizID", cleanPath);
+  const pageUrl = currentLocation.pathname;
+  const isUserAccountPage = matchPath("/adminpage/extras/activity/:userID", pageUrl);
+  const isQuestionsPage = matchPath("/adminpage/extras/quizzes/:quizID", pageUrl);
 
   return (
     <SidebarProvider className="select-none">
@@ -23,36 +23,27 @@ export const AdminActionLayout = () => {
           <div className="w-full justify-between flex items-center py-5 group-has-data-[collapsible=icon]/sidebar-wrapper:pt-4">
             <section className="flex items-center gap-2 px-4">
               <SidebarTrigger />
-              <Separator
-                orientation="vertical"
-                className="mr-2 data-[orientation=vertical]:h-8"
-              />
+              <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-8" />
 
               <article id="pageHeaderSection">
                 {adminMenuOptions.map((option) =>
                   option.subOptions
                     ? option.subOptions.map(
                         (subOption) =>
-                          cleanPath === subOption.link && (
-                            <h1
-                              key={subOption.name}
-                              className="text-sm font-bold"
-                            >
+                          pageUrl === subOption.link && (
+                            <h1 key={subOption.name} className="text-sm font-bold">
                               {subOption.name}
                             </h1>
                           ),
                       )
-                    : cleanPath === option.link && (
-                        <h1
-                          key={option.name}
-                          className="text-sm font-bold"
-                        >
+                    : pageUrl === option.link && (
+                        <h1 key={option.name} className="text-sm font-bold">
                           {option.name}
                         </h1>
                       ),
                 )}
 
-                {cleanPath == "/adminpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
+                {pageUrl == "/adminpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
 
                 {isUserAccountPage && <h1 className="text-sm font-bold">Account Activity</h1>}
                 {isQuestionsPage && <h1 className="text-sm font-bold">Quiz Questions</h1>}
@@ -72,10 +63,7 @@ export const AdminActionLayout = () => {
 
         <Outlet />
 
-        <NotificationSheet
-          isSheetOpen={isNotificationSheetOpen}
-          setIsSheetOpen={setIsNotificationSheetOpen}
-        />
+        <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
       </SidebarInset>
     </SidebarProvider>
   );

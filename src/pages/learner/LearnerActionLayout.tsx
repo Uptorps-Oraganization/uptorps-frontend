@@ -11,7 +11,7 @@ export const LearnerActionLayout = () => {
   const currentLocation = useLocation();
   const [isNotificationSheetOpen, setIsNotificationSheetOpen] = useState<boolean>(false);
 
-  const cleanPath = currentLocation.pathname.replace(/\/$/, "");
+  const pageUrl = currentLocation.pathname;
 
   return (
     <SidebarProvider className="select-none">
@@ -21,25 +21,19 @@ export const LearnerActionLayout = () => {
           <div className="w-full justify-between flex items-center py-5 group-has-data-[collapsible=icon]/sidebar-wrapper:pt-4">
             <section className="flex items-center gap-2 px-4">
               <SidebarTrigger />
-              <Separator
-                orientation="vertical"
-                className="mr-2 data-[orientation=vertical]:h-8"
-              />
+              <Separator orientation="vertical" className="mr-2 data-[orientation=vertical]:h-8" />
 
               <article id="pageHeaderSection">
                 {userMenuOptions.map(
                   (option) =>
-                    cleanPath === option.link && (
-                      <h1
-                        key={option.name}
-                        className="text-sm font-bold"
-                      >
+                    pageUrl === option.link && (
+                      <h1 key={option.name} className="text-sm font-bold">
                         {option.name}
                       </h1>
                     ),
                 )}
 
-                {cleanPath == "/userpage/learneractionpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
+                {pageUrl == "/userpage/learneractionpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
               </article>
             </section>
 
@@ -56,10 +50,7 @@ export const LearnerActionLayout = () => {
 
         <Outlet />
 
-        <NotificationSheet
-          isSheetOpen={isNotificationSheetOpen}
-          setIsSheetOpen={setIsNotificationSheetOpen}
-        />
+        <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
       </SidebarInset>
     </SidebarProvider>
   );

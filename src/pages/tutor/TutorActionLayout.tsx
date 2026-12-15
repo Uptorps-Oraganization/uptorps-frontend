@@ -11,7 +11,7 @@ export const TutorActionLayout = () => {
   const currentLocation = useLocation();
   const [isNotificationSheetOpen, setIsNotificationSheetOpen] = useState<boolean>(false);
 
-  const cleanPath = currentLocation.pathname.replace(/\/$/, "");
+  const pageUrl = currentLocation.pathname;
 
   return (
     <SidebarProvider className="select-none">
@@ -26,14 +26,14 @@ export const TutorActionLayout = () => {
               <article id="pageHeaderSection">
                 {tutorMenuOptions.map(
                   (option) =>
-                    cleanPath === option.link && (
+                    pageUrl === option.link && (
                       <h1 key={option.name} className="text-sm font-bold">
                         {option.name}
                       </h1>
                     ),
                 )}
 
-                {cleanPath == "/userpage/tutoractionpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
+                {pageUrl == "/userpage/tutoractionpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
               </article>
             </section>
 

@@ -40,7 +40,7 @@ export const SignUp = () => {
 
     if (signUpUserResponse.success) {
       setsignUpIsLoading(false);
-      showToast(true);
+      showToast(true, data.email);
     } else {
       setsignUpIsLoading(false);
 
@@ -56,20 +56,21 @@ export const SignUp = () => {
     }
   };
 
-  const showToast = (state: boolean) => {
+  const showToast = (state: boolean, email?: string) => {
     if (state) {
       return toast.message("Verification Required.", {
         icon: <MailWarning className="size-4 mr-1" />,
         onAutoClose: () => {
-          navigate("/auth/verificationemailsent", { replace: true });
+          const encodedEmailAddress = encodeURIComponent(email as string);
+          navigate(`/auth/verificationemailsent/?email=${encodedEmailAddress}`, { replace: true });
         },
-        duration: 1000,
+        duration: 2000,
       });
     }
 
     return toast.error("Account Creation Unsuccessful", {
       className: "text-destructive!",
-      duration: 1000,
+      duration: 2000,
     });
   };
 

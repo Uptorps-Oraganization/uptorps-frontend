@@ -12,13 +12,13 @@ import { AdminRevenue } from "@/pages/admin/finance/Revenue";
 import { LearnerReports } from "@/pages/admin/reports/LearnerReports";
 import { TutorReports } from "@/pages/admin/reports/TutorReports";
 import { AuthLayout } from "@/pages/auth/AuthLayout";
+import { EmailVerificationConfirm } from "@/pages/auth/EmailVerificationConfirm";
+import { EmailVerificationLinkSent } from "@/pages/auth/EmailVerificationLinkSent";
 import { ForgotAccountPassword } from "@/pages/auth/ForgotAccountPassword";
 import { PasswordResetLinkSent } from "@/pages/auth/PasswordResetLinkSent";
 import { ResetAccountPassword } from "@/pages/auth/ResetAccountPassword";
 import { SignIn } from "@/pages/auth/SignIn";
 import { SignUp } from "@/pages/auth/SignUp";
-import { VerificationConfirm } from "@/pages/auth/VerificationConfirm";
-import { VerificationLinkSent } from "@/pages/auth/VerificationLinkSent";
 import { AdminQuizQuestionsViewPage } from "@/pages/extras/admin/QuizQuestionsViewPage";
 import { UserAccountActivity } from "@/pages/extras/admin/UserAccountActivity";
 import { QuizFlowDisplay } from "@/pages/extras/learner/QuizFlowDisplay";
@@ -37,96 +37,99 @@ import { TutorActionLayout } from "@/pages/tutor/TutorActionLayout";
 import { TutorWallet } from "@/pages/tutor/Wallet";
 import { HashRouter, Navigate, Route, Routes } from "react-router";
 import { RememberAuthState } from "./components/PageComponents/auth/RememberAuthState";
+import { RemoveTrailingSlash } from "./components/PageComponents/sharedcomponents/RemoveTrailingSlash";
 
 function App() {
   return (
     <>
       <HashRouter>
-        <Routes>
-          <Route index element={<LandingPage />} />
+        <RemoveTrailingSlash>
+          <Routes>
+            <Route index element={<LandingPage />} />
 
-          <Route path="auth" element={<AuthLayout />}>
-            <Route element={<RememberAuthState />}>
-              <Route path="signin" element={<SignIn />} />
-              <Route path="signup" element={<SignUp />} />
+            <Route path="auth" element={<AuthLayout />}>
+              <Route element={<RememberAuthState />}>
+                <Route path="signin" element={<SignIn />} />
+                <Route path="signup" element={<SignUp />} />
+              </Route>
+
+              <Route path="emailverificationlinksent" element={<EmailVerificationLinkSent />} />
+              <Route path="verifyemaillink/:token" element={<EmailVerificationConfirm />} />
+
+              <Route path="forgotaccountpassword" element={<ForgotAccountPassword />} />
+              <Route path="passwordresetlinksent" element={<PasswordResetLinkSent />} />
+              <Route path="resetaccountpassword/:token" element={<ResetAccountPassword />} />
             </Route>
 
-            <Route path="verificationemailsent" element={<VerificationLinkSent />} />
-            <Route path="verifyemaillink/:token" element={<VerificationConfirm />} />
-
-            <Route path="forgotaccountpassword" element={<ForgotAccountPassword />} />
-            <Route path="passwordresetlinksent" element={<PasswordResetLinkSent />} />
-            <Route path="resetaccountpassword/:token" element={<ResetAccountPassword />} />
-          </Route>
-
-          <Route path="adminpage" element={<AdminActionLayout />}>
-            <Route index element={<Navigate to="dashboard" replace />} />
-            {/* <Route element={<ProtectedRoutes />}> */}
-            <Route path="dashboard" element={<AdminDashboard />} />
-
-            <Route path="accountmanagement" element={<AdminUserAccounts />} />
-
-            <Route path="analytics" element={<AdminAnalytics />} />
-
-            <Route path="configurations">
-              <Route path="courses" element={<AdminCourses />} />
-              <Route path="quizzes" element={<AdminQuizzes />} />
-            </Route>
-
-            <Route path="finance">
-              <Route path="revenue" element={<AdminRevenue />} />
-              <Route path="payouts" element={<AdminPayouts />} />
-            </Route>
-
-            <Route path="reports">
-              <Route path="tutorreports" element={<TutorReports />} />
-              <Route path="learnerreports" element={<LearnerReports />} />
-            </Route>
-
-            <Route path="settings" element={<AdminSettings />} />
-
-            <Route path="extras">
-              <Route path="activity/:userID" element={<UserAccountActivity />} />
-              <Route path="quizzes/:quizID" element={<AdminQuizQuestionsViewPage />} />
-            </Route>
-
-            {/* </Route> */}
-          </Route>
-
-          <Route path="userpage">
-            <Route index element={<Navigate to="/auth/signin" replace />} />
-
-            <Route path="learneractionpage" element={<LearnerActionLayout />}>
+            <Route path="adminpage" element={<AdminActionLayout />}>
               <Route index element={<Navigate to="dashboard" replace />} />
-
               {/* <Route element={<ProtectedRoutes />}> */}
-              <Route path="dashboard" element={<LearnerDashboard />} />
-              <Route path="courses" element={<LearnerCourses />} />
-              <Route path="quizzes" element={<LearnerQuizzes />} />
-              <Route path="referrals" element={<LearnerReferrals />} />
-              <Route path="wallet" element={<LearnerWallet />} />
-              <Route path="settings" element={<LearnerSettings />} />
+              <Route path="dashboard" element={<AdminDashboard />} />
+
+              <Route path="accountmanagement" element={<AdminUserAccounts />} />
+
+              <Route path="analytics" element={<AdminAnalytics />} />
+
+              <Route path="configurations">
+                <Route path="courses" element={<AdminCourses />} />
+                <Route path="quizzes" element={<AdminQuizzes />} />
+              </Route>
+
+              <Route path="finance">
+                <Route path="revenue" element={<AdminRevenue />} />
+                <Route path="payouts" element={<AdminPayouts />} />
+              </Route>
+
+              <Route path="reports">
+                <Route path="tutorreports" element={<TutorReports />} />
+                <Route path="learnerreports" element={<LearnerReports />} />
+              </Route>
+
+              <Route path="settings" element={<AdminSettings />} />
+
+              <Route path="extras">
+                <Route path="activity/:userID" element={<UserAccountActivity />} />
+                <Route path="quizzes/:quizID" element={<AdminQuizQuestionsViewPage />} />
+              </Route>
 
               {/* </Route> */}
             </Route>
 
-            <Route path="tutoractionpage" element={<TutorActionLayout />}>
-              <Route index element={<Navigate to="dashboard" replace />} />
+            <Route path="userpage">
+              <Route index element={<Navigate to="/auth/signin" replace />} />
 
-              {/* <Route element={<ProtectedRoutes />}> */}
-              <Route path="dashboard" element={<TutorDashboard />} />
-              <Route path="courses" element={<TutorCourses />} />
-              <Route path="quizzes" element={<TutorQuizzes />} />
-              <Route path="wallet" element={<TutorWallet />} />
-              <Route path="settings" element={<TutorSettings />} />
-              {/* </Route> */}
-            </Route>
+              <Route path="learneractionpage" element={<LearnerActionLayout />}>
+                <Route index element={<Navigate to="dashboard" replace />} />
 
-            <Route path="extras">
-              <Route path="quizflow/:attemptID" element={<QuizFlowDisplay />} />
+                {/* <Route element={<ProtectedRoutes />}> */}
+                <Route path="dashboard" element={<LearnerDashboard />} />
+                <Route path="courses" element={<LearnerCourses />} />
+                <Route path="quizzes" element={<LearnerQuizzes />} />
+                <Route path="referrals" element={<LearnerReferrals />} />
+                <Route path="wallet" element={<LearnerWallet />} />
+                <Route path="settings" element={<LearnerSettings />} />
+
+                {/* </Route> */}
+              </Route>
+
+              <Route path="tutoractionpage" element={<TutorActionLayout />}>
+                <Route index element={<Navigate to="dashboard" replace />} />
+
+                {/* <Route element={<ProtectedRoutes />}> */}
+                <Route path="dashboard" element={<TutorDashboard />} />
+                <Route path="courses" element={<TutorCourses />} />
+                <Route path="quizzes" element={<TutorQuizzes />} />
+                <Route path="wallet" element={<TutorWallet />} />
+                <Route path="settings" element={<TutorSettings />} />
+                {/* </Route> */}
+              </Route>
+
+              <Route path="extras">
+                <Route path="quizflow/:attemptID" element={<QuizFlowDisplay />} />
+              </Route>
             </Route>
-          </Route>
-        </Routes>
+          </Routes>
+        </RemoveTrailingSlash>
       </HashRouter>
 
       <Toaster position="bottom-right" />

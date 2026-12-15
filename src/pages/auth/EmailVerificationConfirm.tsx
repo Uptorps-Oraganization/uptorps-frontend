@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
-export const VerificationConfirm = () => {
+export const EmailVerificationConfirm = () => {
   //const { token } = useParams();
   const navigate = useNavigate();
   const [verificationCheckLoading, setVerificationCheckLoading] = useState(false);

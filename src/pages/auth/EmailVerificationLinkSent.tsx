@@ -6,7 +6,7 @@ import { ClockIcon, Info, MailsIcon, Send } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 
-export const VerificationLinkSent = () => {
+export const EmailVerificationLinkSent = () => {
   const [linkResendIsLoading, setlinkResendIsLoading] = useState(false);
 
   const resendVerification = () => {
