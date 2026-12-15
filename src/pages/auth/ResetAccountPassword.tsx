@@ -1,45 +1,44 @@
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
-import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
+import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { forgotPasswordDataSchema, type ForgotPasswordDataType } from "@/typesnschemas/schemas/AuthSchemas";
-import { MailIcon } from "@animateicons/react/lucide";
+import { resetPasswordDataSchema, type ResetPasswordDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Link } from "lucide-react";
+import { RotateCcwKey } from "lucide-react";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
-export const AccountReset = () => {
+export const ResetAccountPassword = () => {
+  //const resetlink = useParams()
   const navigate = useNavigate();
-  const [resetLoadingState, setResetLoadingState] = useState(false);
+  const [passwordResetLoading, setPasswordResetLoading] = useState(false);
 
   const {
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<ForgotPasswordDataType>({
-    resolver: zodResolver(forgotPasswordDataSchema),
+  } = useForm<ResetPasswordDataType>({
+    resolver: zodResolver(resetPasswordDataSchema),
   });
 
-  const handleEmailSubmit: SubmitHandler<ForgotPasswordDataType> = (data) => {
-    setResetLoadingState(true);
-
+  const handleEmailSubmit: SubmitHandler<ResetPasswordDataType> = (data) => {
+    setPasswordResetLoading(true);
     setTimeout(() => {
       console.log(data);
-      setResetLoadingState(false);
+      setPasswordResetLoading(false);
       showToast();
     }, 1000);
   };
 
   const showToast = () => {
-    return toast.success("Reset Request Successful", {
+    return toast.success("Password Reset Successful", {
       className: "!text-green-600",
       onAutoClose: () => {
-        navigate("/auth/passwordreset/resetlinksent", { replace: true });
+        navigate("/auth/signin", { replace: true });
       },
-      duration: 1000,
+      duration: 2000,
     });
   };
 
@@ -49,25 +48,20 @@ export const AccountReset = () => {
 
       <p className="font-bold text-sm md:text-2xl lg:text-4xl">Account Password Reset</p>
 
+      <p className="text-sm">Please set a new password for your account</p>
+
       <form onSubmit={handleSubmit(handleEmailSubmit)} className="flex flex-col w-75 md:w-85  text-primary space-y-1">
-        <TextInputField
-          type={"email"}
-          label="Confirm Account Email"
-          fieldname={"email"}
-          fieldicon={MailIcon}
-          register={register}
-          placeholder={"Enter your account email"}
-          required={true}
-          errors={errors}
-        />
+        <PasswordInputField label="New Password" fieldname="password" register={register} placeholder="Enter new password" required={true} errors={errors} />
+
+        <PasswordInputField label="Confirm New Password" fieldname="confirmpassword" register={register} placeholder="Enter new password again" required={true} errors={errors} />
 
         <Button
           type="submit"
           className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
-          disabled={resetLoadingState && true}
+          disabled={passwordResetLoading && true}
         >
-          {resetLoadingState ? <Spinner /> : <Link />}
-          Get Reset Link
+          {passwordResetLoading ? <Spinner /> : <RotateCcwKey />}
+          Reset Password
         </Button>
       </form>
     </div>

@@ -1,3 +1,4 @@
+import { passwordResetRequest } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
@@ -5,26 +6,36 @@ import { maildelivery } from "@/lib/assets";
 import { ClockIcon } from "@animateicons/react/lucide";
 import { MailsIcon, Send } from "lucide-react";
 import { useState } from "react";
+import { Navigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
-export const AccountResetLinkSent = () => {
-  const [mailLoadingState, setMailLoadingState] = useState(false);
+export const PasswordResetLinkSent = () => {
+  const [searchParams] = useSearchParams();
+  const email = searchParams.get("email");
 
-  const resendLink = () => {
-    setMailLoadingState(true);
+  const [resendMailLoading, setResendMailLoading] = useState(false);
 
-    setTimeout(() => {
-      setMailLoadingState(false);
-      showToastForResetLinkResent();
-    }, 3000);
+  const resendLink = async () => {
+    setResendMailLoading(true);
+
+    const resetRequest = await passwordResetRequest(email as string);
+
+    if (resetRequest.success) {
+      setResendMailLoading(false);
+      showToast();
+    }
   };
 
-  const showToastForResetLinkResent = () => {
+  const showToast = () => {
     return toast.success("Verification Mail Resent.", {
       icon: <MailsIcon className="size-4 mr-1" />,
-      duration: 1000,
+      duration: 2000,
     });
   };
+
+  if (!email) {
+    return <Navigate to="/auth/forgotaccountpassword" replace />;
+  }
 
   return (
     <div className="flex flex-col justify-center items-center text-primary space-y-10">
@@ -43,8 +54,8 @@ export const AccountResetLinkSent = () => {
         <span className="text-xs md:text-sm">If you didn't receive the reset link or it has expired, click the button below</span>
       </section>
 
-      <Button onClick={() => resendLink()} className="w-80 h-12 md:h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={mailLoadingState && true}>
-        {mailLoadingState ? <Spinner /> : <Send />}
+      <Button onClick={() => resendLink()} className="w-80 h-12 md:h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={resendMailLoading && true}>
+        {resendMailLoading ? <Spinner /> : <Send />}
         Resend Reset Mail
       </Button>
     </div>

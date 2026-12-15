@@ -104,7 +104,7 @@ export const SignIn = () => {
           <div className="flex flex-col justify-center items-center">
             <p className="text-sm text-primary">
               Forgot your password?{" "}
-              <Link to={"/auth/passwordreset"} className="text-green-600 transition-[font] hover:font-semibold">
+              <Link to={"/auth/forgotaccountpassword"} className="text-green-600 transition-[font] hover:font-semibold">
                 Reset Password
               </Link>
             </p>

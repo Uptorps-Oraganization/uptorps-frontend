@@ -29,12 +29,22 @@ export const signUpUser = async (data: SignUpDataType) => {
   }
 };
 
+export const resendEmailVerificationLink = async (email: string) => {
+  try {
+    const response = await api.post("/accounts/resend-verification/", { email });
+    return { success: true, message: response.data?.message };
+  } catch (error: any) {
+    const errorMessage = error.response?.data?.detail;
+    return { success: false, message: errorMessage };
+  }
+};
+
 export const verifyUserEmail = async (token: string) => {
   try {
     const response = await api.post("/accounts/verify-email/", { token });
     return { success: true, message: response.data?.message };
   } catch (error: any) {
-    const errorMessage = error.response?.data?.detail?.[0];
+    const errorMessage = error.response?.data?.detail;
     return { success: false, message: errorMessage };
   }
 };
@@ -64,4 +74,14 @@ export const useSignInUser = () => {
       });
     },
   });
+};
+
+export const passwordResetRequest = async (email: string) => {
+  try {
+    await api.post("/accounts/password-reset/", { email });
+    return { success: true };
+  } catch (error: any) {
+    const errorMessage = error.response?.data?.detail;
+    return { success: false, message: errorMessage };
+  }
 };

@@ -11,10 +11,10 @@ import { AdminPayouts } from "@/pages/admin/finance/Payouts";
 import { AdminRevenue } from "@/pages/admin/finance/Revenue";
 import { LearnerReports } from "@/pages/admin/reports/LearnerReports";
 import { TutorReports } from "@/pages/admin/reports/TutorReports";
-import { AccountPasswordReset } from "@/pages/auth/AccountPasswordReset";
-import { AccountReset } from "@/pages/auth/AccountReset";
-import { AccountResetLinkSent } from "@/pages/auth/AccountResetLinkSent";
 import { AuthLayout } from "@/pages/auth/AuthLayout";
+import { ForgotAccountPassword } from "@/pages/auth/ForgotAccountPassword";
+import { PasswordResetLinkSent } from "@/pages/auth/PasswordResetLinkSent";
+import { ResetAccountPassword } from "@/pages/auth/ResetAccountPassword";
 import { SignIn } from "@/pages/auth/SignIn";
 import { SignUp } from "@/pages/auth/SignUp";
 import { VerificationConfirm } from "@/pages/auth/VerificationConfirm";
@@ -53,10 +53,10 @@ function App() {
 
             <Route path="verificationemailsent" element={<VerificationLinkSent />} />
             <Route path="verifyemaillink/:token" element={<VerificationConfirm />} />
-            
-            <Route path="passwordreset" element={<AccountReset />} />
-            <Route path="passwordreset/resetlinksent" element={<AccountResetLinkSent />} />
-            <Route path="passwordreset/:resetlink" element={<AccountPasswordReset />} />
+
+            <Route path="forgotaccountpassword" element={<ForgotAccountPassword />} />
+            <Route path="passwordresetlinksent" element={<PasswordResetLinkSent />} />
+            <Route path="resetaccountpassword/:token" element={<ResetAccountPassword />} />
           </Route>
 
           <Route path="adminpage" element={<AdminActionLayout />}>
