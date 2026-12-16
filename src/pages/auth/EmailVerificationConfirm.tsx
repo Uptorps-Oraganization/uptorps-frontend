@@ -36,11 +36,9 @@ export const EmailVerificationConfirm = () => {
       const emailverificationRequest = await verifyUserEmail(token as string);
 
       if (emailverificationRequest.success) {
-        console.log(emailverificationRequest.message);
         setVerificationCheckLoading(false);
         setVericationStatus("verified");
       } else {
-        console.log(emailverificationRequest.message);
         setVerificationCheckLoading(false);
         setVericationStatus("expired");
       }
@@ -97,15 +95,19 @@ export const EmailVerificationConfirm = () => {
               <Link className="mr-2" size={12} /> Maybe link has expired
             </span>
 
+            <span className="text-sm pt-2 px-5 text-center">
+              If so, please use the button below to sign up with your username, email and password again and request a new verification link
+            </span>
+
             <Button
               variant={"destructive"}
               onClick={() => {
-                navigate("/", { replace: true });
+                navigate("/auth/signup", { replace: true });
               }}
               className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm "
             >
               <ArrowUpRight />
-              Go to homepage
+              Go to Sign Up
             </Button>
           </>
         )}

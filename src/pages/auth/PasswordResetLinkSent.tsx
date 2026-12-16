@@ -48,7 +48,7 @@ export const PasswordResetLinkSent = () => {
         <span className="text-sm md:text-[15px]">{"(Also check spam folder if you cannot see reset mail in mailbox)"}</span>
         <span className="text-sm md:text-[15px] inline-flex justify-center items-center">
           <ClockIcon className="text-green-600 size-4 mr-2" />
-          Link has a life span of <b className="ml-1 animate-pulse"> 10 minutes </b>
+          Link has a life span of <b className="ml-1 animate-pulse"> 10 minutes</b>
         </span>
 
         <span className="text-xs md:text-sm">If you didn't receive the reset link or it has expired, click the button below</span>

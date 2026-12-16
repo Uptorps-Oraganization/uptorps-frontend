@@ -46,7 +46,7 @@ export const EmailVerificationLinkSent = () => {
         </span>
         <span className="text-sm inline-flex justify-center items-center">
           <ClockIcon className="text-green-600 size-4 mr-2" />
-          Link has a life span of <b className="ml-1 animate-pulse"> 5 minutes </b>
+          Link has a life span of <b className="ml-1 animate-pulse"> 10 minutes</b>
         </span>
 
         <span className="mt-4 text-xs md:text-sm">If you didn't receive the verification link or it has expired, click the button below</span>
