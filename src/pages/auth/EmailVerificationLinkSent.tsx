@@ -1,27 +1,34 @@
+import { resendEmailVerificationLink } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon, Info, MailsIcon, Send } from "lucide-react";
 import { useState } from "react";
+import { useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 export const EmailVerificationLinkSent = () => {
+  const [searchParams] = useSearchParams();
+  const email = searchParams.get("email");
+
   const [linkResendIsLoading, setlinkResendIsLoading] = useState(false);
 
-  const resendVerification = () => {
+  const resendVerificationLink = async () => {
     setlinkResendIsLoading(true);
 
-    setTimeout(() => {
+    const verificationLinkRequest = await resendEmailVerificationLink(email as string);
+
+    if (verificationLinkRequest.success) {
       setlinkResendIsLoading(false);
-      showToastForVerificationResent();
-    }, 3000);
+      showToast();
+    }
   };
 
-  const showToastForVerificationResent = () => {
-    return toast.success("Verification Mail Sent.", {
+  const showToast = () => {
+    return toast.success("Email Verification Mail Sent.", {
       icon: <MailsIcon className="size-4 mr-1" />,
-      duration: 1000,
+      duration: 2000,
     });
   };
 
@@ -45,7 +52,7 @@ export const EmailVerificationLinkSent = () => {
         <span className="mt-4 text-xs md:text-sm">If you didn't receive the verification link or it has expired, click the button below</span>
       </section>
 
-      <Button variant={"ghost"} onClick={() => resendVerification()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground" disabled={linkResendIsLoading && true}>
+      <Button variant={"ghost"} onClick={() => resendVerificationLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground" disabled={linkResendIsLoading && true}>
         {linkResendIsLoading ? <Spinner /> : <Send />}
         Resend Verification Mail
       </Button>

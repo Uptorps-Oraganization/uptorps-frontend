@@ -84,7 +84,7 @@ const LandingPage = () => {
             <DynamicUptorpLogo className="size-10" theme={theme} />
 
             <Link to={"/"}>
-              <h1 className="text-sm md:text-[16px] lg:text-xl font-bold text-primary-foreground cursor-pointer">Uptorps</h1>
+              <h1 className="text-sm md:text-lg lg:text-xl font-bold text-primary-foreground cursor-pointer">Uptorps</h1>
             </Link>
           </section>
 
@@ -159,7 +159,8 @@ const LandingPage = () => {
                 <div className="flex flex-col md:flex-row justify-center md:justify-start items-center  mt-5 space-x-0 md:space-x-2 space-y-2 md:space-y-0  pointer-events-auto">
                   <Link to={"/auth/signup"}>
                     <Button className="min-w-80 md:min-w-25 h-12 md:h-8 text-xs" variant="secondary">
-                      Get Started For Free <ArrowRightIcon size={32} />
+                      Join Us For Free
+                      <ArrowRightIcon size={32} />
                     </Button>
                   </Link>
 

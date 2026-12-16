@@ -58,11 +58,11 @@ export const SignUp = () => {
 
   const showToast = (state: boolean, email?: string) => {
     if (state) {
-      return toast.message("Verification Required.", {
+      return toast.message("Email Verification Required.", {
         icon: <MailWarning className="size-4 mr-1" />,
         onAutoClose: () => {
           const encodedEmailAddress = encodeURIComponent(email as string);
-          navigate(`/auth/verificationemailsent/?email=${encodedEmailAddress}`, { replace: true });
+          navigate(`/auth/emailverificationlinksent/?email=${encodedEmailAddress}`, { replace: true });
         },
         duration: 2000,
       });

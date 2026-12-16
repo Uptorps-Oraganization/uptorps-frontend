@@ -15,7 +15,7 @@ export const PasswordResetLinkSent = () => {
 
   const [resendMailLoading, setResendMailLoading] = useState(false);
 
-  const resendLink = async () => {
+  const resendResetLink = async () => {
     setResendMailLoading(true);
 
     const resetRequest = await passwordResetRequest(email as string);
@@ -27,7 +27,7 @@ export const PasswordResetLinkSent = () => {
   };
 
   const showToast = () => {
-    return toast.success("Verification Mail Resent.", {
+    return toast.success("Password Reset Mail Resent.", {
       icon: <MailsIcon className="size-4 mr-1" />,
       duration: 2000,
     });
@@ -54,7 +54,11 @@ export const PasswordResetLinkSent = () => {
         <span className="text-xs md:text-sm">If you didn't receive the reset link or it has expired, click the button below</span>
       </section>
 
-      <Button onClick={() => resendLink()} className="w-80 h-12 md:h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={resendMailLoading && true}>
+      <Button
+        onClick={() => resendResetLink()}
+        className="w-80 h-12 md:h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary"
+        disabled={resendMailLoading && true}
+      >
         {resendMailLoading ? <Spinner /> : <Send />}
         Resend Reset Mail
       </Button>

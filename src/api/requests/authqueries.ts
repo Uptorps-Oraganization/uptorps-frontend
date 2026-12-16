@@ -29,19 +29,19 @@ export const signUpUser = async (data: SignUpDataType) => {
   }
 };
 
-export const resendEmailVerificationLink = async (email: string) => {
+export const verifyUserEmail = async (token: string) => {
   try {
-    const response = await api.post("/accounts/resend-verification/", { email });
-    return { success: true, message: response.data?.message };
+    const response = await api.post("/accounts/verify-email/", { token });
+    return { success: true, message: response.data };
   } catch (error: any) {
     const errorMessage = error.response?.data?.detail;
     return { success: false, message: errorMessage };
   }
 };
 
-export const verifyUserEmail = async (token: string) => {
+export const resendEmailVerificationLink = async (email: string) => {
   try {
-    const response = await api.post("/accounts/verify-email/", { token });
+    const response = await api.post("/accounts/resend-verification/", { email });
     return { success: true, message: response.data?.message };
   } catch (error: any) {
     const errorMessage = error.response?.data?.detail;
