@@ -1,11 +1,8 @@
 import { Button } from "@/components/ui/button";
 import { umamiIcon } from "@/lib/assets";
-import { useIconHover } from "@animateicons/react";
-import { ArrowUpRight } from "@animateicons/react/lucide";
+import { SquareArrowUpRight } from "lucide-react";
 
 export const AdminAnalytics = () => {
-  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
-
   return (
     <>
       <div className="flex flex-1 justify-center items-center">
@@ -16,8 +13,8 @@ export const AdminAnalytics = () => {
 
           <img className="size-30 md:size-50 my-2" src={umamiIcon} alt="umami" />
 
-          <Button className="w-80 h-12 md:h-10 p-5 px-8" {...triggerProps}>
-            <ArrowUpRight ref={ref} />
+          <Button className="w-80 h-12 md:h-10 p-5 px-8">
+            <SquareArrowUpRight />
             Visit Analytics Dashbord
           </Button>
         </section>

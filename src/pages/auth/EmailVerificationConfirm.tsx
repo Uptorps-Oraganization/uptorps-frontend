@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { CheckmarkCircle01Icon, type CheckmarkCircle01IconHandle } from "@animateicons/react/huge";
 import { CircleXIcon } from "@animateicons/react/lucide";
-import { ArrowRight, ArrowUpRight, Link } from "lucide-react";
+import { Link, SquareArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
@@ -12,23 +12,15 @@ export const EmailVerificationConfirm = () => {
   const token = searchParams.get("token");
 
   const navigate = useNavigate();
-  const [pageRedirectLoading, setPageRedirectLoading] = useState(false);
 
   const [verificationCheckLoading, setVerificationCheckLoading] = useState(true);
   const [verificationStatus, setVericationStatus] = useState<"verified" | "expired" | null>(null);
 
   const checkmarkRef = useRef<CheckmarkCircle01IconHandle>(null);
 
-  const proceedToUserPage = () => {
-    setPageRedirectLoading(true);
-    setTimeout(() => {
-      setPageRedirectLoading(false);
-      navigate("/userpage/learneractionpage/dashboard", { replace: true });
-    }, 2000);
-  };
-
   useEffect(() => {
     if (!token) {
+      navigate("/", { replace: true });
       return;
     }
 
@@ -45,7 +37,7 @@ export const EmailVerificationConfirm = () => {
     };
 
     confirmVerification();
-  }, []);
+  }, [token]);
 
   useEffect(() => {
     if (!verificationCheckLoading && checkmarkRef.current) {
@@ -74,11 +66,11 @@ export const EmailVerificationConfirm = () => {
             <p className="text-lg md:text-xl font-bold transition-all duration-200">Email Verifed Successfully</p>
 
             <Button
-              onClick={() => proceedToUserPage()}
-              className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
+              onClick={() => navigate("/auth/signin", { replace: true })}
+              className="w-80 h-12 md:h-10 mt-5 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
             >
-              {pageRedirectLoading ? <Spinner /> : <ArrowRight />}
-              Go to Dashboard
+              <SquareArrowUpRight />
+              Go to Sign In
             </Button>
           </>
         )}
@@ -101,12 +93,10 @@ export const EmailVerificationConfirm = () => {
 
             <Button
               variant={"destructive"}
-              onClick={() => {
-                navigate("/auth/signup", { replace: true });
-              }}
-              className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm "
+              onClick={() => navigate("/auth/signup", { replace: true })}
+              className="w-80 h-12 md:h-10 mt-5 flex flex-row self-center items-center text-sm "
             >
-              <ArrowUpRight />
+              <SquareArrowUpRight />
               Go to Sign Up
             </Button>
           </>
