@@ -67,7 +67,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
   };
 
   if (props.configType === "difficulty") {
-    if (configItemData.length === 0) {
+    if (configItemData.length === 0)
       return (
         <>
           <div className="flex flex-col justify-center items-center gap-2 py-4">
@@ -76,7 +76,6 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           </div>
         </>
       );
-    }
 
     return (
       <>

@@ -1,11 +1,22 @@
+import { getQuizConfigData } from "@/api/requests/quizqueries";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { GitCommitHorizontalIcon } from "@animateicons/react/lucide";
+import { useEffect } from "react";
 import { ConfigurationBreadcrump } from "./ConfigBreadcrump";
 import { ConfigItemContainer } from "./ConfigItemContainer";
 
 export const ConfigContainerCard = () => {
   const { selectedConfiguration } = useQuizConfigDisplayContext();
+
+  useEffect(() => {
+    const fetchConfigData = async () => {
+      const configQueryDataRequest = await getQuizConfigData();
+      console.log(configQueryDataRequest.message?.detail);
+    };
+
+    fetchConfigData();
+  }, []);
 
   return (
     <>
