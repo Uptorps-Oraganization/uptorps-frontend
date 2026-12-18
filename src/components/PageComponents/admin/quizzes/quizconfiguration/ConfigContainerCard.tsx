@@ -1,22 +1,17 @@
-import { getQuizConfigData } from "@/api/requests/quizqueries";
+import { useGetQuizConfigData } from "@/api/requests/quizqueries";
+import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Spinner } from "@/components/ui/spinner";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { GitCommitHorizontalIcon } from "@animateicons/react/lucide";
-import { useEffect } from "react";
+import { CircleXIcon, RefreshCwIcon } from "lucide-react";
 import { ConfigurationBreadcrump } from "./ConfigBreadcrump";
 import { ConfigItemContainer } from "./ConfigItemContainer";
 
 export const ConfigContainerCard = () => {
   const { selectedConfiguration } = useQuizConfigDisplayContext();
 
-  useEffect(() => {
-    const fetchConfigData = async () => {
-      const configQueryDataRequest = await getQuizConfigData();
-      console.log(configQueryDataRequest.message?.detail);
-    };
-
-    fetchConfigData();
-  }, []);
+  const { data, isLoading, error, refetch } = useGetQuizConfigData();
 
   return (
     <>
@@ -40,12 +35,32 @@ export const ConfigContainerCard = () => {
             </CardDescription>
           </CardHeader>
 
-          <CardContent className="px-2">
-            {selectedConfiguration == 0 && <ConfigItemContainer configType="difficulty" />}
-            {selectedConfiguration == 1 && <ConfigItemContainer configType="level" />}
-            {selectedConfiguration == 2 && <ConfigItemContainer configType="programme" />}
-            {selectedConfiguration == 3 && <ConfigItemContainer configType="course" />}
-          </CardContent>
+          {isLoading && (
+            <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
+              <Spinner className="size-6" />
+              <span className="text-sm">fetching quiz configuration data...</span>
+            </CardContent>
+          )}
+
+          {error && (
+            <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
+              <CircleXIcon className="size-10 text-destructive" />
+              <span className="text-sm">Error fetching configuration data</span>
+              <Button variant={"outline"} className="h-10 md:h-8 flex flex-row items-center px-10" onClick={() => refetch()}>
+                <RefreshCwIcon />
+                Retry
+              </Button>
+            </CardContent>
+          )}
+
+          {data && (
+            <CardContent className="px-2">
+              {selectedConfiguration == 0 && <ConfigItemContainer configType="difficulty" />}
+              {selectedConfiguration == 1 && <ConfigItemContainer configType="level" />}
+              {selectedConfiguration == 2 && <ConfigItemContainer configType="programme" />}
+              {selectedConfiguration == 3 && <ConfigItemContainer configType="course" />}
+            </CardContent>
+          )}
         </Card>
       </div>
     </>
