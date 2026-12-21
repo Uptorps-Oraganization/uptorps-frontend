@@ -6,7 +6,7 @@ import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserS
 import { Button } from "@/components/ui/button";
 import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
 import { useIconHover } from "@animateicons/react";
-import { BrainIcon, CircleDotIcon } from "@animateicons/react/lucide";
+import { BrainIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 
 export const LearnerQuizzes = () => {
@@ -26,9 +26,9 @@ export const LearnerQuizzes = () => {
           <p className="font-semibold">Quiz Statistcs</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={CircleDotIcon} />
+            <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
 
-            <UserStatCard title={"Pending Quizzes"} figure={3} trendicon={CircleDotIcon} />
+            <UserStatCard title={"Pending Quizzes"} figure={3} trendicon={BrainIcon} />
           </div>
         </section>
 

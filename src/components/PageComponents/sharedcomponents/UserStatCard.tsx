@@ -5,7 +5,6 @@ import { formatFigureAsRaw } from "@/lib/utils";
 export type StatType = {
   title: string;
   figure: number;
-  trend?: string;
   trendicon?: any;
   overallcomment?: string;
 };
@@ -22,7 +21,6 @@ export const UserStatCard = (props: StatType) => {
           <CardAction>
             <Badge variant="secondary" className="font-semibold py-3">
               <FieldIcon className="size-4" />
-              {props.trend}
             </Badge>
           </CardAction>
         </CardHeader>

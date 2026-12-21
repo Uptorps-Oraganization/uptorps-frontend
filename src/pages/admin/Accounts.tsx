@@ -5,7 +5,7 @@ import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserS
 import { Separator } from "@/components/ui/separator";
 import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 
-import { CircleDotIcon, TrendingUp } from "@animateicons/react/lucide";
+import { CircleUserRoundIcon, SquareUserRoundIcon, UserCheckIcon, UserLock, UserMinusIcon, UsersIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 
 export const AdminUserAccounts = () => {
@@ -22,21 +22,21 @@ export const AdminUserAccounts = () => {
           <p className="font-semibold">User Account Statistics</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <UserStatCard title={"Total Users"} figure={10345} trend={"+12.5%"} trendicon={TrendingUp} />
+            <UserStatCard title={"Total Users"} figure={10345} trendicon={UsersIcon} />
 
-            <UserStatCard title={"Total Learners"} figure={10000} trend={"+2.5%"} trendicon={TrendingUp} />
+            <UserStatCard title={"Total Learners"} figure={10000} trendicon={CircleUserRoundIcon} />
 
-            <UserStatCard title={"Total Tutors"} figure={345} trend={"+10.5%"} trendicon={TrendingUp} />
+            <UserStatCard title={"Total Tutors"} figure={345} trendicon={SquareUserRoundIcon} />
           </div>
 
           <Separator className="h-10" orientation="horizontal" />
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
-            <UserStatCard title={"Premium Accounts"} figure={9234} trendicon={CircleDotIcon} />
+            <UserStatCard title={"Premium Accounts"} figure={9234} trendicon={UserCheckIcon} />
 
-            <UserStatCard title={"Free Accounts"} figure={1000} trendicon={CircleDotIcon} />
+            <UserStatCard title={"Free Accounts"} figure={1000} trendicon={UserLock} />
 
-            <UserStatCard title={"Suspended Accounts"} figure={345} trendicon={CircleDotIcon} />
+            <UserStatCard title={"Suspended Accounts"} figure={345} trendicon={UserMinusIcon} />
           </div>
         </section>
 

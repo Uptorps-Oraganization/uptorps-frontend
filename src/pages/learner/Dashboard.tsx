@@ -9,7 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { pendingQuizzes } from "@/lib/data";
 import { useIconHover } from "@animateicons/react";
 import { ArrowRight02Icon } from "@animateicons/react/huge";
-import { BrainIcon, GraduationCapIcon, TrendingUpIcon, UserGroupIcon, WalletIcon } from "@animateicons/react/lucide";
+import { BrainIcon, CoinsIcon, GraduationCapIcon, UserGroupIcon, WalletIcon } from "@animateicons/react/lucide";
 import { useNavigate } from "react-router";
 
 const iconTriggerConfig = [
@@ -31,11 +31,11 @@ export const LearnerDashboard = () => {
           <p className="font-semibold">User Activity Overview</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <RevenueStatCard title={"Total Earnings"} amount={1200} trend={"+1.5%"} trendicon={TrendingUpIcon} />
+            <RevenueStatCard title={"Total Earnings"} amount={1200} trendicon={CoinsIcon} />
 
             <RevenueStatCard title={"Wallet Balance"} amount={1000} trendicon={WalletIcon} />
 
-            <RevenueStatCard title={"Referral Earnings"} amount={120} trend={"+2.5%"} trendicon={TrendingUpIcon} />
+            <RevenueStatCard title={"Referral Earnings"} amount={120} trendicon={CoinsIcon} />
           </div>
 
           <Separator className="h-10" orientation="horizontal" />

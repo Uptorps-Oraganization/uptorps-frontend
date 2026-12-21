@@ -2,7 +2,7 @@ import { ActiveAccountStatCard } from "@/components/PageComponents/admin/dashboa
 import { RevenueChartCard } from "@/components/PageComponents/admin/dashboard/RevenueChartCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
-import { CircleDotIcon, TrendingUp } from "@animateicons/react/lucide";
+import { BanknoteArrowDownIcon, CircleUserRoundIcon, DollarSignIcon, SquareUserRoundIcon, UsersIcon } from "@animateicons/react/lucide";
 
 export const AdminDashboard = () => {
   return (
@@ -12,11 +12,11 @@ export const AdminDashboard = () => {
           <p className="font-semibold">Account Statistics</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <UserStatCard title={"Total Users"} figure={10345} trend={"+12.5%"} trendicon={TrendingUp} overallcomment={"Total for the last 6 months: 3,345 (3k)"} />
+            <UserStatCard title={"Total Users"} figure={10345} trendicon={UsersIcon} overallcomment={"Total for the last 6 months: 3,345 (3k)"} />
 
-            <UserStatCard title={"Total Learners"} figure={10000} trend={"+2.5%"} trendicon={TrendingUp} overallcomment={"Learners for the last 6 months: 1,453"} />
+            <UserStatCard title={"Total Learners"} figure={10000} trendicon={CircleUserRoundIcon} overallcomment={"Learners for the last 6 months: 1,453"} />
 
-            <UserStatCard title={"Total Tutors"} figure={345} trend={"+10.5%"} trendicon={TrendingUp} overallcomment={"Tutors for the last 6 months: 45"} />
+            <UserStatCard title={"Total Tutors"} figure={345} trendicon={SquareUserRoundIcon} overallcomment={"Tutors for the last 6 months: 45"} />
           </div>
         </section>
 
@@ -24,11 +24,11 @@ export const AdminDashboard = () => {
           <p className="font-semibold">Revenue Statistics</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={CircleDotIcon} overallcomment={"All time revenue generated"} />
+            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={DollarSignIcon} overallcomment={"All time revenue generated"} />
 
-            <RevenueStatCard title={"Recent Revenue"} amount={20265} trend={"+1.5%"} trendicon={TrendingUp} overallcomment={"Revenue for the last 6 months"} />
+            <RevenueStatCard title={"Recent Revenue"} amount={20265} trendicon={DollarSignIcon} overallcomment={"Revenue for the last 6 months"} />
 
-            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={CircleDotIcon} overallcomment={"All time successful payouts"} />
+            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={BanknoteArrowDownIcon} overallcomment={"All time successful payouts"} />
           </div>
         </section>
 

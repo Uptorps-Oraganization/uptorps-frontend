@@ -5,7 +5,6 @@ import { formatAmountWithCurrencySymbol } from "@/lib/utils";
 type StatType = {
   title: string;
   amount: number;
-  trend?: string;
   trendicon: any;
   overallcomment?: string;
 };
@@ -22,7 +21,6 @@ export const RevenueStatCard = (props: StatType) => {
           <CardAction>
             <Badge variant="secondary" className="font-semibold py-3">
               <FieldIcon className="size-4" />
-              {props.trend}
             </Badge>
           </CardAction>
         </CardHeader>

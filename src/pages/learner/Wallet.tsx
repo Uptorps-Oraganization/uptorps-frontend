@@ -5,7 +5,7 @@ import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/Re
 import { Button } from "@/components/ui/button";
 import { useLearnerWalletStore } from "@/statemanagers/learnerpagestore/LearnerWalletStore";
 import { useIconHover } from "@animateicons/react";
-import { BanknoteArrowDownIcon, CircleDotIcon } from "@animateicons/react/lucide";
+import { BanknoteArrowDownIcon, CoinsIcon, WalletIcon } from "@animateicons/react/lucide";
 
 export const LearnerWallet = () => {
   const { ref: WithdrawalIconRef, triggerProps } = useIconHover({ trigger: "hover" });
@@ -19,9 +19,9 @@ export const LearnerWallet = () => {
           <p className="font-semibold">Wallet Statistcs</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <RevenueStatCard title={"Wallet Balance"} amount={120} trendicon={CircleDotIcon} />
-            <RevenueStatCard title={"Total Earnings"} amount={200} trendicon={CircleDotIcon} />
-            <RevenueStatCard title={"Total Withdrawal"} amount={80} trendicon={CircleDotIcon} />
+            <RevenueStatCard title={"Wallet Balance"} amount={120} trendicon={WalletIcon} />
+            <RevenueStatCard title={"Total Earnings"} amount={200} trendicon={CoinsIcon} />
+            <RevenueStatCard title={"Total Withdrawal"} amount={80} trendicon={BanknoteArrowDownIcon} />
           </div>
         </section>
 

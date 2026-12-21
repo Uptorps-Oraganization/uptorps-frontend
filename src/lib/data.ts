@@ -8,6 +8,7 @@ import {
   LayoutDashboard,
   MessageSquareDotIcon,
   MessagesSquareIcon,
+  UserCogIcon,
   UserGroupIcon,
   WalletIcon,
   WrenchIcon,
@@ -17,7 +18,7 @@ import { BadgeDollarSign, BrainCircuit, ChartNoAxesCombined, GraduationCap, Trop
 //Page Navigation Data
 export const adminMenuOptions = [
   { name: "Admin Dashboard", link: "/adminpage/dashboard", icon: LayoutDashboard },
-  { name: "Account Management", link: "/adminpage/accountmanagement", icon: UserGroupIcon },
+  { name: "Account Management", link: "/adminpage/accountmanagement", icon: UserCogIcon },
   { name: "Analytics", link: "/adminpage/analytics", icon: ChartPieIcon },
   {
     name: "Configurations",
