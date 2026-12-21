@@ -67,7 +67,7 @@ export const EmailVerificationConfirm = () => {
 
             <Button
               onClick={() => navigate("/auth/signin", { replace: true })}
-              className="w-80 h-12 md:h-10 mt-5 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
+              className="w-80 h-10 mt-5 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
             >
               <SquareArrowUpRight />
               Go to Sign In
@@ -91,11 +91,7 @@ export const EmailVerificationConfirm = () => {
               If so, please use the button below to sign up with your username, email and password again and request a new verification link
             </span>
 
-            <Button
-              variant={"destructive"}
-              onClick={() => navigate("/auth/signup", { replace: true })}
-              className="w-80 h-12 md:h-10 mt-5 flex flex-row self-center items-center text-sm "
-            >
+            <Button variant={"destructive"} onClick={() => navigate("/auth/signup", { replace: true })} className="w-80 h-10 mt-5 flex flex-row self-center items-center text-sm ">
               <SquareArrowUpRight />
               Go to Sign Up
             </Button>

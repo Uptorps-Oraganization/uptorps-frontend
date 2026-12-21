@@ -57,7 +57,7 @@ export const ResetAccountPassword = () => {
 
         <Button
           type="submit"
-          className="w-80 h-12 md:h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
+          className="w-80 h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           disabled={passwordResetLoading && true}
         >
           {passwordResetLoading ? <Spinner /> : <RotateCcwKey />}

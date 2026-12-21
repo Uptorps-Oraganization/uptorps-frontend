@@ -1,5 +1,5 @@
 import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
-import { useSignInUser } from "@/api/requests/authqueries";
+import { signInUser } from "@/api/requests/authqueries";
 import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
@@ -8,14 +8,30 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { signInDataSchema, type SignInDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { MailIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useMutation } from "@tanstack/react-query";
 import { LogIn } from "lucide-react";
 import { Helmet } from "react-helmet-async";
 import { Controller, type SubmitHandler, useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
+
+export const useSignInUser = () => {
+  const { setAuthData } = useAuthState();
+
+  return useMutation({
+    mutationFn: signInUser,
+    onSuccess: (response) => {
+      setAuthData({
+        user: response.user,
+        access: response.access,
+      });
+    },
+  });
+};
 
 export const SignIn = () => {
   const navigate = useNavigate();
@@ -93,7 +109,7 @@ export const SignIn = () => {
 
             <Button
               type="submit"
-              className="w-80 h-12 md:h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary"
+              className="w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary"
               disabled={isPending && true}
             >
               {isPending ? <Spinner /> : <LogIn />}

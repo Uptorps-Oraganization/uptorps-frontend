@@ -41,6 +41,9 @@ export const SignUp = () => {
     if (signUpUserResponse.success) {
       setsignUpIsLoading(false);
       showToast(true, data.email);
+    } else if (signUpUserResponse.message?.code === "email_verification_required") {
+      setsignUpIsLoading(false);
+      console.log("Email verification required. Please check your email for the verification link.");
     } else {
       setsignUpIsLoading(false);
 
@@ -125,7 +128,7 @@ export const SignUp = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-80 h-12 md:h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
+            <Button type="submit" className="w-80 h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
               {signUpIsLoading ? <Spinner /> : <UserPlus />}
               Create Account
             </Button>

@@ -56,7 +56,7 @@ export const PasswordResetLinkSent = () => {
 
       <Button
         onClick={() => resendResetLink()}
-        className="w-80 h-12 md:h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary"
+        className="w-80 h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary"
         disabled={resendMailLoading && true}
       >
         {resendMailLoading ? <Spinner /> : <Send />}

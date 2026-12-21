@@ -1,7 +1,6 @@
-import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import type { SignInDataType, SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
-import { useMutation, useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { api } from "../mainapisetup";
 
@@ -18,6 +17,19 @@ export const useAuthRefreshQuery = () =>
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
+
+export const signInUser = async (credentials: SignInDataType): Promise<AuthResponse> => {
+  try {
+    const { data } = await api.post<AuthResponse>("/accounts/login/", credentials);
+    return data;
+  } catch (error) {
+    if (axios.isAxiosError(error) && typeof error.response?.data === "string") {
+      throw new Error("Sign in failed. Please try again.");
+    }
+
+    throw new Error(`${credentials.accounttype === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`);
+  }
+};
 
 export const signUpUser = async (data: SignUpDataType) => {
   try {
@@ -47,33 +59,6 @@ export const resendEmailVerificationLink = async (email: string) => {
     const errorMessage = error.response?.data?.detail;
     return { success: false, message: errorMessage };
   }
-};
-
-export const signInUserApiCall = async (credentials: SignInDataType): Promise<AuthResponse> => {
-  try {
-    const { data } = await api.post<AuthResponse>("/accounts/login/", credentials);
-    return data;
-  } catch (error) {
-    if (axios.isAxiosError(error) && typeof error.response?.data === "string") {
-      throw new Error("Sign in failed. Please try again.");
-    }
-
-    throw new Error(`${credentials.accounttype === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`);
-  }
-};
-
-export const useSignInUser = () => {
-  const { setAuthData } = useAuthState();
-
-  return useMutation({
-    mutationFn: signInUserApiCall,
-    onSuccess: (response) => {
-      setAuthData({
-        user: response.user,
-        access: response.access,
-      });
-    },
-  });
 };
 
 export const passwordResetRequest = async (email: string) => {
