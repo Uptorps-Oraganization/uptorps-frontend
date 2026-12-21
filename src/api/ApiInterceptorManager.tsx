@@ -1,11 +1,10 @@
 import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { queryClient } from "@/contextproviders/QueryProvider";
-import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import axios from "axios";
 import { useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { api } from "./mainapisetup";
-import { AUTH_QUERY_KEY } from "./requests/authqueries";
+import { CURRENT_USER_QUERY_KEY } from "./requests/authqueries";
 
 const apiBaseURL = import.meta.env.VITE_API_BASE_URL;
 
@@ -26,7 +25,8 @@ const processQueue = (error: any, token: string | null = null) => {
 
 export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { children: ReactNode; redirectUrl: string }) => {
   const navigate = useNavigate();
-  const { accessToken } = useAuthState();
+  const { getAuthData } = useAuthState();
+  const { accessToken } = getAuthData() ?? {};
 
   useEffect(() => {
     const requestInterceptor = api.interceptors.request.use(
@@ -64,10 +64,10 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
           return new Promise((resolve, reject) => {
             axios
               .post(`${apiBaseURL}/accounts/refresh/`, {}, { withCredentials: true })
-              .then(({ data }: { data: AuthResponse }) => {
+              .then(({ data }) => {
                 const newAccessToken = data?.access;
 
-                queryClient.setQueryData(AUTH_QUERY_KEY, (oldData: any) => ({
+                queryClient.setQueryData(CURRENT_USER_QUERY_KEY, (oldData: any) => ({
                   ...oldData,
                   access: newAccessToken,
                   user: data.user ?? oldData?.user,
@@ -81,7 +81,7 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
               .catch((err) => {
                 processQueue(err, null);
 
-                queryClient.setQueryData(AUTH_QUERY_KEY, null);
+                queryClient.setQueryData(CURRENT_USER_QUERY_KEY, null);
 
                 navigate(redirectUrl, { replace: true });
 

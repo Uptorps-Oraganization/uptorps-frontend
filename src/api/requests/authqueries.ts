@@ -4,11 +4,11 @@ import { useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { api } from "../mainapisetup";
 
-export const AUTH_QUERY_KEY = ["currentUser"] as const;
+export const CURRENT_USER_QUERY_KEY = ["currentuser"] as const;
 
 export const useAuthRefreshQuery = () =>
   useQuery({
-    queryKey: AUTH_QUERY_KEY,
+    queryKey: CURRENT_USER_QUERY_KEY,
     queryFn: async () => {
       const { data } = await api.post("/accounts/refresh/");
       return data;
@@ -20,7 +20,7 @@ export const useAuthRefreshQuery = () =>
 
 export const signInUser = async (credentials: SignInDataType): Promise<AuthResponse> => {
   try {
-    const { data } = await api.post<AuthResponse>("/accounts/login/", credentials);
+    const { data } = await api.post("/accounts/login/", credentials);
     return data;
   } catch (error) {
     if (axios.isAxiosError(error) && typeof error.response?.data === "string") {

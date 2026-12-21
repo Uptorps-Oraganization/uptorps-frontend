@@ -15,15 +15,14 @@ export type ThemeProviderStateType = {
 };
 
 export type AuthContextType = {
-  currentUser: { uuid: string; email: string } | null;
-  accessToken: string | null;
   isLoading: boolean;
   setAuthData: (authData: AuthResponse | null) => void;
+  getAuthData: () => AuthResponse | null;
 };
 
 export type AuthResponse = {
-  user: { uuid: string; email: string };
-  access: string;
+  user: { uuid: string; email: string; role: string | null };
+  accessToken: string;
 };
 
 export type IconProps = {

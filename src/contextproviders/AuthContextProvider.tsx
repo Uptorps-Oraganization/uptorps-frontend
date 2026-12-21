@@ -1,22 +1,29 @@
-import { AUTH_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/authqueries";
+import { CURRENT_USER_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/authqueries";
 import type { AuthContextType, AuthResponse } from "@/typesnschemas/types/DataTypes";
-import { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { queryClient } from "./QueryProvider";
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
-  const { data, isLoading } = useAuthRefreshQuery();
+  const { data, isLoading, isSuccess } = useAuthRefreshQuery();
 
-  const setAuthData = (authData: AuthResponse | null) => {
-    queryClient.setQueryData(AUTH_QUERY_KEY, authData);
+  const setAuthData = async (authData: AuthResponse | null) => {
+    await queryClient.setQueryData(CURRENT_USER_QUERY_KEY, authData);
   };
 
+  const getAuthData = () => queryClient.getQueryData(CURRENT_USER_QUERY_KEY) as AuthResponse | null;
+
+  useEffect(() => {
+    if (isSuccess && data) {
+      setAuthData({ user: data.user, accessToken: data.access });
+    }
+  }, [isSuccess, data]);
+
   const authStateValue: AuthContextType = {
-    currentUser: data?.user ?? null,
-    accessToken: data?.access ?? null,
     isLoading,
     setAuthData,
+    getAuthData,
   };
 
   return <AuthContext.Provider value={authStateValue}>{children}</AuthContext.Provider>;
