@@ -16,12 +16,12 @@ export type ThemeProviderStateType = {
 
 export type AuthContextType = {
   isLoading: boolean;
-  setAuthData: (authData: AuthResponse | null) => void;
+  setAuthData: (authData: AuthResponse) => void;
   getAuthData: () => AuthResponse | null;
 };
 
 export type AuthResponse = {
-  user: { uuid: string; email: string; role: string | null };
+  user: { uuid: string; email: string; role: string };
   accessToken: string;
 };
 

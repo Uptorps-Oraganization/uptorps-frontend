@@ -27,7 +27,7 @@ export const useSignInUser = () => {
     onSuccess: (response) => {
       setAuthData({
         user: response.user,
-        access: response.access,
+        accessToken: response.accessToken,
       });
     },
   });
@@ -45,7 +45,7 @@ export const SignIn = () => {
   } = useForm<SignInDataType>({
     resolver: zodResolver(signInDataSchema),
     defaultValues: {
-      accounttype: "learner",
+      role: "learner",
       remember_me: true,
     },
   });
@@ -53,15 +53,15 @@ export const SignIn = () => {
   const handleSignInSubmit: SubmitHandler<SignInDataType> = async (data) => {
     signInUser(data, {
       onSuccess: () => {
-        showToast(true, data.accounttype);
+        showToast(true, data.role);
       },
       onError: (error) => {
-        showToast(false, data.accounttype, error?.message);
+        showToast(false, data.role, error?.message);
       },
     });
   };
 
-  const showToast = (state: boolean, accountType: SignInDataType["accounttype"], errorMessage?: string) => {
+  const showToast = (state: boolean, accountType: SignInDataType["role"], errorMessage?: string) => {
     if (state) {
       return toast.success("Sign in Successful.", {
         className: "text-green-600!",

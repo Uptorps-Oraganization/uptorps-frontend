@@ -29,7 +29,7 @@ export const SignUp = () => {
   } = useForm<SignUpDataType>({
     resolver: zodResolver(signUpDataSchema),
     defaultValues: {
-      accounttype: "learner",
+      role: "learner",
     },
   });
 
@@ -38,22 +38,16 @@ export const SignUp = () => {
 
     const signUpUserResponse = await signUpUser(data);
 
-    if (signUpUserResponse.success) {
+    if (signUpUserResponse.success || signUpUserResponse.message?.code === "email_verification_required") {
       setsignUpIsLoading(false);
       showToast(true, data.email);
-    } else if (signUpUserResponse.message?.code === "email_verification_required") {
-      setsignUpIsLoading(false);
-      console.log("Email verification required. Please check your email for the verification link.");
     } else {
       setsignUpIsLoading(false);
 
-      if (signUpUserResponse.message?.username) {
-        setError("username", { type: "server", message: signUpUserResponse.message?.username?.[0] }, { shouldFocus: true });
-      }
-
-      if (signUpUserResponse.message?.email) {
-        setError("email", { type: "server", message: signUpUserResponse.message?.email?.[0] }, { shouldFocus: true });
-      }
+      (["username", "email"] as const).forEach((field) => {
+        const message = signUpUserResponse.message?.[field]?.[0];
+        if (message) setError(field, { type: "server", message }, { shouldFocus: true });
+      });
 
       showToast(false);
     }

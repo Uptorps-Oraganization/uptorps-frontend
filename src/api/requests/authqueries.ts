@@ -21,13 +21,13 @@ export const useAuthRefreshQuery = () =>
 export const signInUser = async (credentials: SignInDataType): Promise<AuthResponse> => {
   try {
     const { data } = await api.post("/accounts/login/", credentials);
-    return data;
+    return { user: data.user, accessToken: data.access };
   } catch (error) {
     if (axios.isAxiosError(error) && typeof error.response?.data === "string") {
       throw new Error("Sign in failed. Please try again.");
     }
 
-    throw new Error(`${credentials.accounttype === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`);
+    throw new Error(`${credentials.role === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`);
   }
 };
 
