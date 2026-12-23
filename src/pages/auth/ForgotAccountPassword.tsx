@@ -37,7 +37,7 @@ export const ForgotAccountPassword = () => {
 
   const showToast = (email: string) => {
     return toast.success("Reset request successful. Link sent to mail.", {
-      className: "!text-green-600!",
+      className: "text-green-600!",
       onAutoClose: () => {
         const encodedEmailAddress = encodeURIComponent(email);
         navigate(`/auth/passwordresetlinksent/?email=${encodedEmailAddress}`, { replace: true });

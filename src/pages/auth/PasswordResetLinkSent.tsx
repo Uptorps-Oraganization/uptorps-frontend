@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon } from "@animateicons/react/lucide";
-import { MailsIcon, Send } from "lucide-react";
+import { Info, MailsIcon, Send } from "lucide-react";
 import { useState } from "react";
 import { Navigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
@@ -45,7 +45,10 @@ export const PasswordResetLinkSent = () => {
 
       <section className="flex flex-col justify-center items-center px-2 lg:px-6 space-y-4 text-center text-pretty">
         <span className="text-sm md:text-[15px] font-bold">Click on the reset link you will find in your mailbox to reset your password.</span>
-        <span className="text-sm md:text-[15px]">{"(Also check spam folder if you cannot see reset mail in mailbox)"}</span>
+        <span className="text-sm text-destructive inline-flex justify-center items-center">
+          <Info className="size-4 mr-2" />
+          Also check spam folder if you cannot see reset mail in mailbox
+        </span>
         <span className="text-sm md:text-[15px] inline-flex justify-center items-center">
           <ClockIcon className="text-green-600 size-4 mr-2" />
           Link has a life span of <b className="ml-1 animate-pulse"> 10 minutes</b>
@@ -54,11 +57,7 @@ export const PasswordResetLinkSent = () => {
         <span className="text-xs md:text-sm">If you didn't receive the reset link or it has expired, click the button below</span>
       </section>
 
-      <Button
-        onClick={() => resendResetLink()}
-        className="w-80 h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary"
-        disabled={resendMailLoading && true}
-      >
+      <Button onClick={() => resendResetLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={resendMailLoading && true}>
         {resendMailLoading ? <Spinner /> : <Send />}
         Resend Reset Mail
       </Button>
