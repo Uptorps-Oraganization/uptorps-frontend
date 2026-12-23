@@ -2,6 +2,7 @@ import type { LucideIcon } from "lucide-react";
 import type { FieldErrors } from "react-hook-form";
 
 export type Theme = "dark" | "light" | "system";
+export type UserRoles = "STUDENT" | "TEACHER" | "ADMIN";
 
 export type ThemeProviderProps = {
   children: React.ReactNode;
@@ -21,7 +22,7 @@ export type AuthContextType = {
 };
 
 export type AuthResponse = {
-  user: { uuid: string; email: string; role: string };
+  user: { uuid: string; email: string; role: UserRoles };
   accessToken: string;
 };
 
@@ -76,7 +77,7 @@ export type SidebarAccountHeaderType = {
   headerImgUrl: string;
   accountName: string;
   accountRole: string;
-  accountType: "learner" | "tutor" | "admin";
+  role: UserRoles;
 };
 
 export type NotificationSheetType = {
@@ -87,7 +88,7 @@ export type NotificationSheetType = {
 export type PageAccountHeaderType = {
   accountImgUrl: string;
   accountName: string;
-  accountRole: string;
+  role: UserRoles;
   notificationToggle?: (state: boolean) => void;
 };
 
@@ -95,7 +96,7 @@ export type UserDetailTableRowType = {
   username: string;
   email: string;
   profileImgUrl: string;
-  userType: "admin" | "tutor" | "learner";
+  role: UserRoles;
   activeStatus: "active" | "inactive";
   dateJoined: string;
   lastDateActive: string;
@@ -112,7 +113,7 @@ export type PayoutPendingTableRowType = {
   profileImgUrl: string;
   username: string;
   email: string;
-  userType: "admin" | "tutor" | "learner";
+  role: UserRoles;
   amount: number;
   method: "mobile_money" | "bank_transfer";
   date_created: string;
@@ -122,7 +123,7 @@ export type PayoutApprovalTableRowType = {
   profileImgUrl: string;
   username: string;
   email: string;
-  userType: "admin" | "tutor" | "learner";
+  role: UserRoles;
   amount: number;
   method: "mobile_money" | "bank_transfer";
   date_approved: string;

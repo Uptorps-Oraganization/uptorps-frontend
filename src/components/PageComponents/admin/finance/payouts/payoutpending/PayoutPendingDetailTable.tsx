@@ -23,7 +23,7 @@ export const PayoutPendingDetailTable = () => {
             }
             username={"Kweku Boateng"}
             email={"kwekuaboagye@gmail.com"}
-            userType={"learner"}
+            role="STUDENT"
             amount={300}
             method={"mobile_money"}
             date_created={"2026-11-23"}
@@ -35,7 +35,7 @@ export const PayoutPendingDetailTable = () => {
             }
             username={"Eric Ashun"}
             email={"ericashun@gmail.com"}
-            userType={"tutor"}
+            role="TEACHER"
             amount={100}
             method={"bank_transfer"}
             date_created={"2026-11-23"}

@@ -27,7 +27,7 @@ export const signUpDataSchema = z
       .regex(/[a-z]/, "Password must contain at least one lowercase letter")
       .regex(/[0-9]/, "Password must contain at least one number")
       .regex(/[^A-Za-z0-9]/, "Password must contain at least one special character"),
-    role: z.enum(["learner", "tutor"], {
+    role: z.enum(["STUDENT", "TEACHER"], {
       error: "Please select an account type",
     }),
     referralcode: z.string().optional(),
@@ -42,9 +42,6 @@ export const signInDataSchema = z.object({
   email: z.email("Please enter a valid email address"),
   password: z.string().min(8, "Password must be at least 8 characters long"),
   remember_me: z.boolean(),
-  role: z.enum(["learner", "tutor"], {
-    error: "Please select an account type",
-  }),
 });
 export type SignInDataType = z.infer<typeof signInDataSchema>;
 

@@ -24,7 +24,7 @@ export const PayoutApprovalDetailTable = () => {
             }
             username={"Kweku Boateng"}
             email={"kwekuaboagye@gmail.com"}
-            userType={"learner"}
+            role="STUDENT"
             amount={300}
             method={"mobile_money"}
             date_approved={"2026-11-23"}
@@ -37,7 +37,7 @@ export const PayoutApprovalDetailTable = () => {
             }
             username={"Eric Ashun"}
             email={"ericashun@gmail.com"}
-            userType={"tutor"}
+            role="TEACHER"
             amount={100}
             method={"bank_transfer"}
             date_approved={"2026-11-23"}

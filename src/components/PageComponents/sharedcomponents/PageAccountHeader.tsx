@@ -18,7 +18,7 @@ export const PageAccountHeader = (props: PageAccountHeaderType) => {
         <div className="hidden md:flex flex-row items-center rounded-full border-4 p-0.5 space-x-2">
           <p className="text-xs font-semibold px-2">{props.accountName}</p>
 
-          <span className="bg-green-600/10 text-[11px] text-green-600 rounded-full px-2">{props.accountRole}</span>
+          <span className="bg-green-600/10 text-[11px] text-green-600 rounded-full px-2">{props.role}</span>
 
           <UserProfileImg size="size-8" borderStyle="border-4" headerImgUrl={props.accountImgUrl} altText={"UserImg"} />
         </div>

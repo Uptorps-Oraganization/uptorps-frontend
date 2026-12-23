@@ -17,7 +17,7 @@ export const AdminSideBar = () => {
           }
           accountName={"Kweku Boateng"}
           accountRole={"Admin & Manager"}
-          accountType="admin"
+          role="ADMIN"
         />
       </SidebarHeader>
 

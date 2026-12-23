@@ -25,9 +25,9 @@ export const SidebarAccountHeader = (props: SidebarAccountHeaderType) => {
 
           <section className="flex flex-col w-[95%] my-3 space-y-2">
             <span className="flex flex-row justify-center items-center font-bold w-full text-[13px] text-center text-pretty pointer-events-auto">
-              {props.accountType === "learner" && <CircleUserRoundIcon className="mr-1 size-4" />}
-              {props.accountType === "tutor" && <SquareUserRoundIcon className="mr-1 size-4" />}
-              {props.accountType === "admin" && <ShieldUser className="mr-1 size-4" />}
+              {props.role === "STUDENT" && <CircleUserRoundIcon className="mr-1 size-4" />}
+              {props.role === "TEACHER" && <SquareUserRoundIcon className="mr-1 size-4" />}
+              {props.role === "ADMIN" && <ShieldUser className="mr-1 size-4" />}
               {props.accountName}
             </span>
 

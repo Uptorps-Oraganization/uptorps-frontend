@@ -38,11 +38,9 @@ export const LearnerActionLayout = () => {
             </section>
 
             <PageAccountHeader
-              accountImgUrl={
-                "https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=d6bd97&skinColor=e9d3b0&hairColor=4a3526&outlineColor=4a3526&eyebrowsColor=4a3526&eyesColor=4a3526&noseColor=4a3526&mouthColor=4a3526&frecklesColor=4a3526&glassesColor=4a3526&earringsColor=4a3526&hairAccessoriesColor=4a3526&seed=62tesywc"
-              }
-              accountName={"Jessica Annum Doe"}
-              accountRole={"Learner"}
+              accountImgUrl="https://api.dicebear.com/10.x/lorelei/svg?backgroundColor=d6bd97&skinColor=e9d3b0&hairColor=4a3526&outlineColor=4a3526&eyebrowsColor=4a3526&eyesColor=4a3526&noseColor=4a3526&mouthColor=4a3526&frecklesColor=4a3526&glassesColor=4a3526&earringsColor=4a3526&hairAccessoriesColor=4a3526&seed=62tesywc"
+              accountName="Jessica Annum Doe"
+              role="STUDENT"
               notificationToggle={setIsNotificationSheetOpen}
             />
           </div>

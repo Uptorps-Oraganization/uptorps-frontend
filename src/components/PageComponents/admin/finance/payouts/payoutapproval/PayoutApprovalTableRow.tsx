@@ -19,8 +19,8 @@ export const PayoutApprovalTableRow = (props: PayoutApprovalTableRowType) => {
           </section>
         </TableCell>
         <TableCell className="table_cell_centered">
-          {props.userType == "tutor" && <Badge className="role_badge_in_table text-teal-600 bg-teal-600/10">Tutor</Badge>}
-          {props.userType == "learner" && <Badge className="role_badge_in_table text-purple-600 bg-purple-600/10">Learner</Badge>}
+          {props.role == "STUDENT" && <Badge className="role_badge_in_table text-purple-600 bg-purple-600/10">Student</Badge>}
+          {props.role == "TEACHER" && <Badge className="role_badge_in_table text-teal-600 bg-teal-600/10">Teacher</Badge>}
         </TableCell>
         <TableCell className="table_cell_centered">{formatAmountToTwoDecimalPlaces(props.amount)}</TableCell>
         <TableCell className="table_cell_centered">

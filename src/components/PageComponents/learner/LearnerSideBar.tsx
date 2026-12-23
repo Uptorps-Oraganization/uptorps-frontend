@@ -7,10 +7,7 @@ import { SidebarMenuButtonWithIcon } from "../sharedcomponents/sidebarunits/Side
 
 export const LearnerSideBar = () => {
   return (
-    <Sidebar
-      collapsible="icon"
-      className="text-primary-foreground!"
-    >
+    <Sidebar collapsible="icon" className="text-primary-foreground!">
       <SidebarHeader className="p-2 mt-2">
         <SidebarAccountHeader
           headerImgUrl={
@@ -18,7 +15,7 @@ export const LearnerSideBar = () => {
           }
           accountName={"Jessica Annum Doe"}
           accountRole={"Learner"}
-          accountType="learner"
+          role="STUDENT"
         />
       </SidebarHeader>
 
@@ -26,11 +23,7 @@ export const LearnerSideBar = () => {
         <SidebarMenu>
           {userMenuOptions.map((option) => (
             <SidebarMenuItem key={option.name}>
-              <SidebarMenuButtonWithIcon
-                name={option.name}
-                link={option.link}
-                icon={option.icon}
-              />
+              <SidebarMenuButtonWithIcon name={option.name} link={option.link} icon={option.icon} />
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
@@ -46,11 +39,7 @@ export const LearnerSideBar = () => {
           </SidebarMenuItem>
 
           <SidebarMenuItem>
-            <SidebarMenuButtonWithIcon
-              name={"Account Settings"}
-              link={"/userpage/learneractionpage/settings"}
-              icon={Settings}
-            />
+            <SidebarMenuButtonWithIcon name={"Account Settings"} link={"/userpage/learneractionpage/settings"} icon={Settings} />
           </SidebarMenuItem>
 
           <SidebarMenuItem>

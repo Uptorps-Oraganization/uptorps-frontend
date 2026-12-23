@@ -27,7 +27,7 @@ export const signInUser = async (credentials: SignInDataType): Promise<AuthRespo
       throw new Error("Sign in failed. Please try again.");
     }
 
-    throw new Error(`${credentials.role === "learner" ? "Learner" : "Tutor"} account not found. Sign In Unsuccessful`);
+    throw new Error(`Account not found. Sign In Unsuccessful`);
   }
 };
 
