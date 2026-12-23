@@ -1,29 +1,63 @@
+import { logOutUser } from "@/api/requests/authqueries";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { Spinner } from "@/components/ui/spinner";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { useIconHover } from "@animateicons/react";
 import { LogOut } from "@animateicons/react/lucide";
-import { useState } from "react";
+import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
+
+export const useLogOutUser = () => {
+  const { setAuthData } = useAuthState();
+
+  return useMutation({
+    mutationFn: logOutUser,
+    onSuccess: () => {
+      setAuthData(null);
+    },
+  });
+};
 
 export const SidebarLogOutButton = () => {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
 
   const navigate = useNavigate();
-  const [logOutLoadingState, setlogOutLoadingState] = useState(false);
+
+  const { mutate: logoutUser, isPending } = useLogOutUser();
 
   const logOutAdmin = () => {
-    setlogOutLoadingState(true);
+    logoutUser(undefined, {
+      onSuccess: () => {
+        showToast({ state: true });
+      },
+      onError: (error) => {
+        showToast({ state: false, errorMessage: error.message });
+      },
+    });
+  };
 
-    setTimeout(() => {
-      navigate("/auth/signin", { replace: true });
-      setlogOutLoadingState(false);
-    }, 2000);
+  const showToast = ({ state, errorMessage }: { state: boolean; errorMessage?: string }) => {
+    if (state) {
+      return toast.success("Logged Out Successfully.", {
+        className: "text-green-600!",
+        onAutoClose: () => {
+          navigate("/auth/signin", { replace: true });
+        },
+        duration: 2000,
+      });
+    }
+
+    return toast.error(errorMessage, {
+      className: "text-destructive!",
+      duration: 2000,
+    });
   };
 
   return (
     <>
-      <SidebarMenuButton tooltip={"Log Out"} className="font-bold" onClick={logOutAdmin} {...triggerProps}>
-        {logOutLoadingState ? <Spinner /> : <LogOut ref={ref} />}
+      <SidebarMenuButton tooltip={"Log Out"} className="font-bold" onClick={logOutAdmin} {...triggerProps} disabled={isPending}>
+        {isPending ? <Spinner /> : <LogOut ref={ref} />}
         <span>Log Out</span>
       </SidebarMenuButton>
     </>

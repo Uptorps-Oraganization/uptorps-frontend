@@ -62,7 +62,7 @@ export const SignIn = () => {
 
   const showToast = ({ state, role, errorMessage }: { state: boolean; role?: UserRoles; errorMessage?: string }) => {
     if (state) {
-      return toast.success("Sign in Successful.", {
+      return toast.success("Signed In Successfully.", {
         className: "text-green-600!",
         onAutoClose: () => {
           const redirectRoutes: Record<UserRoles, string> = {
@@ -71,9 +71,9 @@ export const SignIn = () => {
             ADMIN: "/adminpage/dashboard",
           };
 
-          if (role) navigate(redirectRoutes[role], { replace: true });
+          navigate(redirectRoutes[role ?? "ADMIN"], { replace: true });
         },
-        duration: 1000,
+        duration: 2000,
       });
     }
 
@@ -109,11 +109,7 @@ export const SignIn = () => {
               <Label htmlFor="remember-me">Remember me</Label>
             </section>
 
-            <Button
-              type="submit"
-              className="w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary"
-              disabled={isPending && true}
-            >
+            <Button type="submit" className="w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary" disabled={isPending}>
               {isPending ? <Spinner /> : <LogIn />}
               Sign In
             </Button>

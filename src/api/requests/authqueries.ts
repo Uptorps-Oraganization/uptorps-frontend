@@ -70,3 +70,13 @@ export const passwordResetRequest = async (email: string) => {
     return { success: false, message: errorMessage };
   }
 };
+
+export const logOutUser = async () => {
+  try {
+    await api.post("/accounts/logout/");
+    return { success: true };
+  } catch (error: any) {
+    const errorMessage = error.response?.data?.detail;
+    return { success: false, message: errorMessage };
+  }
+};

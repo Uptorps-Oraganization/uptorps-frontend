@@ -8,7 +8,7 @@ const AuthContext = createContext<AuthContextType | null>(null);
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const { data, isLoading, isSuccess } = useAuthRefreshQuery();
 
-  const setAuthData = async (authData: AuthResponse) => {
+  const setAuthData = async (authData: AuthResponse | null) => {
     await queryClient.setQueryData(CURRENT_USER_QUERY_KEY, authData);
   };
 

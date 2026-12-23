@@ -17,7 +17,7 @@ export type ThemeProviderStateType = {
 
 export type AuthContextType = {
   isLoading: boolean;
-  setAuthData: (authData: AuthResponse) => void;
+  setAuthData: (authData: AuthResponse | null) => void;
   getAuthData: () => AuthResponse | null;
 };
 
