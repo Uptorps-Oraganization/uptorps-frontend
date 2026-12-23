@@ -34,7 +34,7 @@ export const PasswordResetLinkSent = () => {
   };
 
   if (!email) {
-    return <Navigate to="/auth/forgotaccountpassword" replace />;
+    return <Navigate to="/auth/signin" replace />;
   }
 
   return (

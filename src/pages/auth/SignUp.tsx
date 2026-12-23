@@ -81,7 +81,7 @@ export const SignUp = () => {
         <div className="flex flex-col justify-center items-center text-primary space-y-2">
           <AuthMobileHeader />
 
-          <p className="font-bold text-sm md:text-2xl lg:text-4xl">Create a new account</p>
+          <p className="font-bold text-sm md:text-2xl lg:text-3xl">Account Sign Up</p>
 
           <form onSubmit={handleSubmit(handleSignUpSubmit)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-1">
             <AccountSelect control={control} errors={errors} />

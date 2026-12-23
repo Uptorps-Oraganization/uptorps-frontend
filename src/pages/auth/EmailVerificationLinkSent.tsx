@@ -5,7 +5,7 @@ import { Spinner } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon, Info, MailsIcon, Send } from "lucide-react";
 import { useState } from "react";
-import { useSearchParams } from "react-router";
+import { Navigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
 export const EmailVerificationLinkSent = () => {
@@ -31,6 +31,10 @@ export const EmailVerificationLinkSent = () => {
       duration: 2000,
     });
   };
+
+  if (!email) {
+    return <Navigate to="/auth/signup" replace />;
+  }
 
   return (
     <div className="flex flex-col justify-center items-center text-primary space-y-6">
