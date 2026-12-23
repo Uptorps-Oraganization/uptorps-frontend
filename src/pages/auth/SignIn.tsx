@@ -1,6 +1,5 @@
 import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
 import { signInUser } from "@/api/requests/authqueries";
-import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
@@ -10,6 +9,7 @@ import { Label } from "@/components/ui/label";
 import { Spinner } from "@/components/ui/spinner";
 import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { signInDataSchema, type SignInDataType } from "@/typesnschemas/schemas/AuthSchemas";
+import type { UserRoles } from "@/typesnschemas/types/DataTypes";
 import { MailIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation } from "@tanstack/react-query";
@@ -45,29 +45,33 @@ export const SignIn = () => {
   } = useForm<SignInDataType>({
     resolver: zodResolver(signInDataSchema),
     defaultValues: {
-      role: "learner",
       remember_me: true,
     },
   });
 
   const handleSignInSubmit: SubmitHandler<SignInDataType> = async (data) => {
     signInUser(data, {
-      onSuccess: () => {
-        showToast(true, data.role);
+      onSuccess: (response) => {
+        showToast({ state: true, role: response.user.role });
       },
       onError: (error) => {
-        showToast(false, data.role, error?.message);
+        showToast({ state: false, errorMessage: error?.message });
       },
     });
   };
 
-  const showToast = (state: boolean, accountType: SignInDataType["role"], errorMessage?: string) => {
+  const showToast = ({ state, role, errorMessage }: { state: boolean; role?: UserRoles; errorMessage?: string }) => {
     if (state) {
       return toast.success("Sign in Successful.", {
         className: "text-green-600!",
         onAutoClose: () => {
-          const actionpage = accountType === "learner" ? "learneractionpage" : "tutoractionpage";
-          navigate(`/userpage/${actionpage}/dashboard`, { replace: true });
+          const redirectRoutes: Record<UserRoles, string> = {
+            STUDENT: "/userpage/learneractionpage/dashboard",
+            TEACHER: "/userpage/tutoractionpage/dashboard",
+            ADMIN: "/adminpage/dashboard",
+          };
+
+          if (role) navigate(redirectRoutes[role], { replace: true });
         },
         duration: 1000,
       });
@@ -92,8 +96,6 @@ export const SignIn = () => {
           <p className="font-bold text-sm md:text-2xl lg:text-4xl">Log into your account</p>
 
           <form onSubmit={handleSubmit(handleSignInSubmit)} className="flex flex-col items-center w-75 md:w-85 text-primary space-y-1">
-            <AccountSelect control={control} errors={errors} />
-
             <TextInputField type="email" label="Email" fieldname="email" fieldicon={MailIcon} register={register} placeholder="Enter your email" required={true} errors={errors} />
 
             <PasswordInputField label="Password" fieldname="password" register={register} placeholder="Enter your password" required={true} errors={errors} />
@@ -124,23 +126,6 @@ export const SignIn = () => {
                 Reset Password
               </Link>
             </p>
-          </div>
-
-          <div>
-            <span>Demo Access Buttons</span>
-            <Button
-              onClick={() => navigate("/adminpage/dashboard", { replace: true })}
-              className="w-80 h-9 flex flex-row items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
-            >
-              Go to Admin Page
-            </Button>
-
-            {/*   <Button
-            onClick={() => navigate("/userpage/tutoractionpage/dashboard", { replace: true })}
-            className="w-80 h-9 flex flex-row  items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
-          >
-            Go to Tutor Page
-          </Button> */}
           </div>
         </div>
       </AuthInterceptorManager>

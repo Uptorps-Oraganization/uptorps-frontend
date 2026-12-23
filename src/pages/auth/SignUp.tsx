@@ -29,7 +29,7 @@ export const SignUp = () => {
   } = useForm<SignUpDataType>({
     resolver: zodResolver(signUpDataSchema),
     defaultValues: {
-      role: "learner",
+      role: "STUDENT",
     },
   });
 
