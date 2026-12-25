@@ -109,7 +109,7 @@ export const SignIn = () => {
               <Label htmlFor="remember-me">Remember me</Label>
             </section>
 
-            <Button type="submit" className="w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary" disabled={isPending}>
+            <Button type="submit" className="w-70 md:w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary" disabled={isPending}>
               {isPending ? <Spinner /> : <LogIn />}
               Sign In
             </Button>

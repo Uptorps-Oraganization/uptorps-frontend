@@ -122,7 +122,7 @@ export const SignUp = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-80 h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
+            <Button type="submit" className="w-70 md:w-80 h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
               {signUpIsLoading ? <Spinner /> : <UserPlus />}
               Create Account
             </Button>
