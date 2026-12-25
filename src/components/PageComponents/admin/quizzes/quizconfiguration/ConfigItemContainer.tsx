@@ -67,7 +67,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
   };
 
   if (props.configType === "difficulty") {
-    if (configItemData.length === 0)
+    if (configItemData?.length === 0)
       return (
         <>
           <div className="flex flex-col justify-center items-center gap-2 py-4">
@@ -174,7 +174,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           </motion.div>
         )}
 
-        {configItemData.length === 0 && (
+        {configItemData?.length === 0 && (
           <>
             <div className="flex flex-col justify-center items-center gap-2 py-4">
               <CircleOff size={35} className="text-destructive" />

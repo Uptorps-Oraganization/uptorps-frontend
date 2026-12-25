@@ -12,7 +12,7 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     await queryClient.setQueryData(CURRENT_USER_QUERY_KEY, authData);
   };
 
-  const getAuthData = () => queryClient.getQueryData(CURRENT_USER_QUERY_KEY) as AuthResponse | null;
+  const getAuthData = queryClient.getQueryData(CURRENT_USER_QUERY_KEY) as AuthResponse | null;
 
   useEffect(() => {
     if (isSuccess && data) {

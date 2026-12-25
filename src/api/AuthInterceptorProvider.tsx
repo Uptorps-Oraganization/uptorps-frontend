@@ -1,7 +1,8 @@
 import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { queryClient } from "@/contextproviders/QueryProvider";
+import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import axios from "axios";
-import { useEffect, type ReactNode } from "react";
+import { useLayoutEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { api } from "./mainapisetup";
 import { CURRENT_USER_QUERY_KEY } from "./requests/authqueries";
@@ -23,12 +24,12 @@ const processQueue = (error: any, token: string | null = null) => {
   failedQueue = [];
 };
 
-export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { children: ReactNode; redirectUrl: string }) => {
+export const AuthInterceptorProvider = ({ children, redirectUrl = "" }: { children: ReactNode; redirectUrl: string }) => {
   const navigate = useNavigate();
   const { getAuthData } = useAuthState();
-  const { accessToken } = getAuthData() ?? {};
+  const { accessToken } = getAuthData ?? {};
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const requestInterceptor = api.interceptors.request.use(
       (config) => {
         if (accessToken) {
@@ -65,12 +66,12 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
             axios
               .post(`${apiBaseURL}/accounts/refresh/`, {}, { withCredentials: true })
               .then(({ data }) => {
-                const newAccessToken = data?.access;
+                const { access: newAccessToken, user: newCurrentUser } = data;
 
-                queryClient.setQueryData(CURRENT_USER_QUERY_KEY, (oldData: any) => ({
+                queryClient.setQueryData(CURRENT_USER_QUERY_KEY, (oldData: AuthResponse) => ({
                   ...oldData,
-                  access: newAccessToken,
-                  user: data.user ?? oldData?.user,
+                  accessToken: newAccessToken,
+                  user: newCurrentUser,
                 }));
 
                 processQueue(null, newAccessToken);
@@ -101,7 +102,7 @@ export const AuthInterceptorManager = ({ children, redirectUrl = "" }: { childre
       api.interceptors.request.eject(requestInterceptor);
       api.interceptors.response.eject(responseInterceptor);
     };
-  }, [accessToken, navigate, redirectUrl]);
+  }, [accessToken]);
 
   return <>{children}</>;
 };

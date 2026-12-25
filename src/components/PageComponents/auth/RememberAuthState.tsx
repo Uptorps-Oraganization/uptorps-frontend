@@ -11,7 +11,7 @@ export const RememberAuthState = () => {
     return <AuthStateCheckLoader />;
   }
 
-  const authData = getAuthData();
+  const authData = getAuthData;
   if (!authData || authData instanceof AxiosError) {
     return <Outlet />;
   }

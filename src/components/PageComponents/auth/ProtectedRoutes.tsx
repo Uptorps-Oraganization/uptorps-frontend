@@ -10,7 +10,7 @@ export const ProtectedRoutes = () => {
     return <AuthStateCheckLoader />;
   }
 
-  const authData = getAuthData();
+  const authData = getAuthData;
   if (!authData || authData instanceof AxiosError) {
     return <Navigate to={"/auth/signin"} replace />;
   }

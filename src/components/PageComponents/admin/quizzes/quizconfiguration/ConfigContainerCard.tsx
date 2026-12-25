@@ -1,7 +1,7 @@
 import { useGetQuizConfigData } from "@/api/requests/quizqueries";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { SpinnerWheel } from "@/components/ui/spinner";
+import { SpinnerCircle } from "@/components/ui/spinner";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { GitCommitHorizontalIcon } from "@animateicons/react/lucide";
 import { CircleXIcon, RefreshCwIcon } from "lucide-react";
@@ -37,7 +37,7 @@ export const ConfigContainerCard = () => {
 
           {isLoading && (
             <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
-              <SpinnerWheel className="size-6" />
+              <SpinnerCircle className="size-6" />
               <span className="text-sm">fetching quiz configuration data...</span>
             </CardContent>
           )}

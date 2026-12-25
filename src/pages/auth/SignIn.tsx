@@ -1,4 +1,4 @@
-import { AuthInterceptorManager } from "@/api/ApiInterceptorManager";
+import { AuthInterceptorProvider } from "@/api/AuthInterceptorProvider";
 import { signInUser } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
@@ -85,7 +85,7 @@ export const SignIn = () => {
 
   return (
     <>
-      <AuthInterceptorManager redirectUrl="">
+      <AuthInterceptorProvider redirectUrl="">
         <Helmet>
           <title>Sign In | Uptorps</title>
         </Helmet>
@@ -128,7 +128,7 @@ export const SignIn = () => {
             </p>
           </div>
         </div>
-      </AuthInterceptorManager>
+      </AuthInterceptorProvider>
     </>
   );
 };

@@ -15,7 +15,7 @@ export const ConfigItem = (props: ConfigItemType) => {
 
   return (
     <>
-      <Card className="max-w-100 flex flex-row items-center justify-between p-0">
+      <Card className="max-w-100 flex flex-row items-center justify-between p-0 border border-green-500">
         <CardContent
           className={`w-full h-full flex flex-col gap-0.5 py-3 ${!(props.type === "course") && "hover:bg-accent cursor-pointer"}`}
           onClick={() => ConfigItemClickCondition({ type: props.type, name: props.name, setselectedConfiguration, configQueryData, setconfigQueryData })}
