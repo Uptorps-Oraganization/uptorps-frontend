@@ -1,6 +1,7 @@
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import type { SignInDataType, SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import axios from "axios";
 import { api } from "../mainapisetup";
 
@@ -17,6 +18,20 @@ export const useAuthRefreshQuery = () =>
     staleTime: Infinity,
     refetchOnWindowFocus: false,
   });
+
+export const useSignInUser = () => {
+  const { setAuthData } = useAuthState();
+
+  return useMutation({
+    mutationFn: signInUser,
+    onSuccess: (response) => {
+      setAuthData({
+        user: response.user,
+        accessToken: response.accessToken,
+      });
+    },
+  });
+};
 
 export const signInUser = async (credentials: SignInDataType): Promise<AuthResponse> => {
   try {
@@ -69,6 +84,17 @@ export const passwordResetRequest = async (email: string) => {
     const errorMessage = error.response?.data?.detail;
     return { success: false, message: errorMessage };
   }
+};
+
+export const useLogOutUser = () => {
+  const { setAuthData } = useAuthState();
+
+  return useMutation({
+    mutationFn: logOutUser,
+    onSuccess: () => {
+      setAuthData(null);
+    },
+  });
 };
 
 export const logOutUser = async () => {

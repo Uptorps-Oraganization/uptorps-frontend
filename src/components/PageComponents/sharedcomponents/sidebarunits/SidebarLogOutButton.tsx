@@ -1,23 +1,10 @@
-import { logOutUser } from "@/api/requests/authqueries";
+import { useLogOutUser } from "@/api/requests/authqueries";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { useIconHover } from "@animateicons/react";
 import { LogOut } from "@animateicons/react/lucide";
-import { useMutation } from "@tanstack/react-query";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
-
-export const useLogOutUser = () => {
-  const { setAuthData } = useAuthState();
-
-  return useMutation({
-    mutationFn: logOutUser,
-    onSuccess: () => {
-      setAuthData(null);
-    },
-  });
-};
 
 export const SidebarLogOutButton = () => {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });

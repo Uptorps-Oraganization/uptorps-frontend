@@ -1,3 +1,4 @@
+import { setAccessToken } from "@/api/mainapisetup";
 import { CURRENT_USER_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/authqueries";
 import type { AuthContextType, AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
@@ -17,8 +18,9 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     if (isSuccess && data) {
       setAuthData({ user: data.user, accessToken: data.access });
+      setAccessToken(data.access);
     }
-  }, [isSuccess, data]);
+  }, [isSuccess]);
 
   const authStateValue: AuthContextType = {
     isLoading,

@@ -1,15 +1,14 @@
-import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { queryClient } from "@/contextproviders/QueryProvider";
 import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import axios from "axios";
-import { useLayoutEffect, type ReactNode } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { api } from "./mainapisetup";
 import { CURRENT_USER_QUERY_KEY } from "./requests/authqueries";
 
 const apiBaseURL = import.meta.env.VITE_API_BASE_URL;
 
-let isRefreshing = false;
+export let isRefreshing = false;
 let failedQueue: any[] = [];
 
 const processQueue = (error: any, token: string | null = null) => {
@@ -26,20 +25,8 @@ const processQueue = (error: any, token: string | null = null) => {
 
 export const AuthInterceptorProvider = ({ children, redirectUrl = "" }: { children: ReactNode; redirectUrl: string }) => {
   const navigate = useNavigate();
-  const { getAuthData } = useAuthState();
-  const { accessToken } = getAuthData ?? {};
 
-  useLayoutEffect(() => {
-    const requestInterceptor = api.interceptors.request.use(
-      (config) => {
-        if (accessToken) {
-          config.headers["Authorization"] = `Bearer ${accessToken}`;
-        }
-        return config;
-      },
-      (err) => Promise.reject(err),
-    );
-
+  useEffect(() => {
     const responseInterceptor = api.interceptors.response.use(
       (response) => response,
       async (error) => {
@@ -99,10 +86,9 @@ export const AuthInterceptorProvider = ({ children, redirectUrl = "" }: { childr
     );
 
     return () => {
-      api.interceptors.request.eject(requestInterceptor);
       api.interceptors.response.eject(responseInterceptor);
     };
-  }, [accessToken]);
+  }, []);
 
   return <>{children}</>;
 };

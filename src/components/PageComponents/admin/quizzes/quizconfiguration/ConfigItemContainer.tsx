@@ -1,7 +1,9 @@
+import { useAddCourse, useAddLevel, useAddProgramme } from "@/api/requests/quizqueries";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { SpinnerWheel } from "@/components/ui/spinner";
+import { queryClient } from "@/contextproviders/QueryProvider";
 import { useConfigItemChoiceData } from "@/hooks/useConfigSelectionData";
 import { quizConfigNameSchema, type QuizConfigNameType } from "@/typesnschemas/schemas/QuizSchema";
 import type { QuizConfigType, QuizConfigUpdateStatusType } from "@/typesnschemas/types/DataTypes";
@@ -16,11 +18,13 @@ import { ConfigItem } from "./ConfigItem";
 
 export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
   const { quizConfigItemData, configQueryData } = useConfigItemChoiceData();
+  const { mutate: addLevel, isPending: levelPending } = useAddLevel();
+  const { mutate: addProgramme, isPending: programmePending } = useAddProgramme();
+  const { mutate: addCourse, isPending: coursePending } = useAddCourse();
 
   const { ref: addRef, triggerProps } = useIconHover({ trigger: "hover" });
 
   const [showInput, setShowInput] = useState(false);
-  const [acceptLoading, setAcceptLoading] = useState(false);
 
   const [uploadStatus, setUploadStatus] = useState<QuizConfigUpdateStatusType>(null);
 
@@ -33,37 +37,32 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
     resolver: zodResolver(quizConfigNameSchema),
   });
 
-  const handleConfigUpload: SubmitHandler<QuizConfigNameType> = (data) => {
-    setAcceptLoading(true);
-    setTimeout(() => {
-      const { difficulty, level, programme } = configQueryData;
+  const handleConfigUpload: SubmitHandler<QuizConfigNameType> = ({ name }) => {
+    const { difficulty, level, programme } = configQueryData;
 
-      if (props.configType === "level") {
-        const refinedLevelRequestData = { difficulty, name: data.name };
-        console.log("Level Added", refinedLevelRequestData);
-      }
+    const options = {
+      onSuccess: () => {
+        showUploadStatusBadge("success");
 
-      if (props.configType === "programme") {
-        const refinedProgrammeRequestData = { difficulty, level, name: data.name };
-        console.log("Programme Added", refinedProgrammeRequestData);
-      }
+        queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
+      },
+      onError: () => showUploadStatusBadge("failure"),
+    };
 
-      if (props.configType === "course") {
-        const refinedCourseRequestData = { difficulty, level, programme, name: data.name };
-        console.log("Course Added", refinedCourseRequestData);
-      }
-
-      setAcceptLoading(false);
-      showUploadStatusBadge("failure");
-      formReset();
-    }, 1000);
+    if (props.configType === "level") {
+      addLevel({ name, difficulty }, options);
+    } else if (props.configType === "programme") {
+      addProgramme({ name, difficulty, level }, options);
+    } else if (props.configType === "course") {
+      addCourse({ name, difficulty, level, programme }, options);
+    }
   };
 
   const showUploadStatusBadge = (status: QuizConfigUpdateStatusType) => {
     setUploadStatus(status);
     setTimeout(() => {
       setUploadStatus(null);
-    }, 1000);
+    }, 2000);
   };
 
   if (props.configType === "difficulty") {
@@ -139,7 +138,9 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               </form>
 
               <div className="w-fit flex flex-row items-center gap-2">
-                {acceptLoading && <SpinnerWheel className="mr-0! size-3! md:size-4!" />}
+                {((props.configType === "level" && levelPending) || (props.configType === "programme" && programmePending) || (props.configType === "course" && coursePending)) && (
+                  <SpinnerWheel className="mr-0! size-3! md:size-4!" />
+                )}
 
                 <Button type="submit" form="config-input-form" className="size-8 bg-green-600 rounded-full hover:text-green-600" variant="ghost">
                   <CircleCheckIcon />

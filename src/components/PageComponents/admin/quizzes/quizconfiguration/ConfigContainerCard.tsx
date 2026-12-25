@@ -46,7 +46,7 @@ export const ConfigContainerCard = () => {
             <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
               <CircleXIcon className="size-10 text-destructive" />
               <span className="text-sm">Error fetching configuration data</span>
-              <Button variant={"outline"} className="h-10 md:h-8 flex flex-row items-center px-10" onClick={() => refetch()}>
+              <Button onClick={() => refetch()} variant={"outline"} className="h-10 md:h-8 flex flex-row items-center px-10">
                 <RefreshCwIcon />
                 Reload
               </Button>
