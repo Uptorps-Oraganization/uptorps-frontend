@@ -1,4 +1,4 @@
-import { useGetQuizConfigData } from "@/api/requests/quizqueries";
+import { useQuizConfigData } from "@/api/requests/quizqueries";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SpinnerCircle } from "@/components/ui/spinner";
@@ -11,7 +11,7 @@ import { ConfigItemContainer } from "./ConfigItemContainer";
 export const ConfigContainerCard = () => {
   const { selectedConfiguration } = useQuizConfigDisplayContext();
 
-  const { data, isLoading, error, refetch } = useGetQuizConfigData();
+  const { data, isLoading, error, refetch } = useQuizConfigData();
 
   return (
     <>

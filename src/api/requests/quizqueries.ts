@@ -2,7 +2,7 @@ import type { QuizConfigDataType } from "@/typesnschemas/types/DataTypes";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "../mainapisetup";
 
-export const useGetQuizConfigData = () =>
+export const useQuizConfigData = () =>
   useQuery({
     queryKey: ["quizConfigData"],
     queryFn: async () => {
@@ -13,14 +13,12 @@ export const useGetQuizConfigData = () =>
     retry: false,
   });
 
-
-
 export const useAddLevel = () => {
   return useMutation({
     mutationFn: async (requestData: { name: string; difficulty: string }) => {
       const { data } = await api.post("/quizz/level/", requestData);
       return data;
-    }
+    },
   });
 };
 
