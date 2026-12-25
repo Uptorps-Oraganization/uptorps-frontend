@@ -15,7 +15,7 @@ import { useForm, type SubmitHandler } from "react-hook-form";
 import { ConfigItem } from "./ConfigItem";
 
 export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
-  const { configItemData, configQueryData } = useConfigItemChoiceData();
+  const { quizConfigItemData, configQueryData } = useConfigItemChoiceData();
 
   const { ref: addRef, triggerProps } = useIconHover({ trigger: "hover" });
 
@@ -67,7 +67,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
   };
 
   if (props.configType === "difficulty") {
-    if (configItemData?.length === 0)
+    if (quizConfigItemData?.length === 0)
       return (
         <>
           <div className="flex flex-col justify-center items-center gap-2 py-4">
@@ -88,7 +88,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           className="px-1 md:px-8 gap-4"
         >
           <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
-            {configItemData?.map((item, index) =>
+            {quizConfigItemData?.map((item, index) =>
               typeof item === "object" && "difficulty" in item ? <ConfigItem key={index} name={item.difficulty} description={item.description} type="difficulty" /> : null,
             )}
           </section>
@@ -141,7 +141,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               <div className="w-fit flex flex-row items-center gap-2">
                 {acceptLoading && <SpinnerWheel className="mr-0! size-3! md:size-4!" />}
 
-                <Button type="submit" form="config-input-form" className="size-8 text-white bg-green-600 rounded-full hover:text-green-600" variant="ghost">
+                <Button type="submit" form="config-input-form" className="size-8 bg-green-600 rounded-full hover:text-green-600" variant="ghost">
                   <CircleCheckIcon />
                 </Button>
 
@@ -150,7 +150,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
                     setShowInput(false);
                     formReset();
                   }}
-                  className="size-8 text-white bg-destructive rounded-full hover:text-destructive"
+                  className="size-8 bg-destructive rounded-full hover:text-destructive"
                   variant="ghost"
                 >
                   <CircleXIcon />
@@ -174,7 +174,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
           </motion.div>
         )}
 
-        {configItemData?.length === 0 && (
+        {quizConfigItemData?.length === 0 && (
           <>
             <div className="flex flex-col justify-center items-center gap-2 py-4">
               <CircleOff size={35} className="text-destructive" />
@@ -188,7 +188,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         )}
 
         <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
-          {configItemData?.map((item, index) => {
+          {quizConfigItemData?.map((item, index) => {
             if (props.configType === "level" && typeof item === "object" && "level" in item) {
               return <ConfigItem key={index} name={item.level} type="level" />;
             }

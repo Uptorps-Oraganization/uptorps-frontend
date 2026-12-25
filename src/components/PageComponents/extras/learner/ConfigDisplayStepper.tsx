@@ -30,10 +30,10 @@ export const ConfigDisplayStepper = () => {
               className={`relative flex-1 flex items-center justify-center gap-2.5 h-8 px-6 text-sm font-semibold 
                 ${!isFirst ? "-ml-2.5" : ""} 
                 ${isLast ? "rounded-r-lg" : ""} 
-                ${step.type === "difficulty" && "text-teal-500 bg-teal-500/10"}
-                ${step.type === "level" && "text-red-500 bg-red-500/10"}
-                ${step.type === "programme" && "text-amber-500 bg-amber-500/10"}
-                ${step.type === "course" && "text-green-600 bg-green-600/10"}
+                ${step.type === "difficulty" && " text-green-600 bg-green-600/10"}
+                ${step.type === "level" && "text-pink-600 bg-pink-600/10"}
+                ${step.type === "programme" && "text-amber-600 bg-amber-600/10"}
+                ${step.type === "course" && "text-teal-600 bg-teal-600/10"}
                 `}
             >
               {step.type === "difficulty" && <LayoutGridCirclesIcon className="size-3" />}
