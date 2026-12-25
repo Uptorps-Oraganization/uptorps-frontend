@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Sheet, SheetContent, SheetFooter, SheetHeader } from "@/components/ui/sheet";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { displayLongDate } from "@/lib/utils";
 import type { NotificationSheetType } from "@/typesnschemas/types/DataTypes";
 import { useEffect, useState } from "react";
@@ -51,7 +51,7 @@ export const NotificationSheet = ({ isSheetOpen, setIsSheetOpen }: NotificationS
                       variant="link"
                       disabled={markAllAsReadLoading ? true : false}
                     >
-                      {markAllAsReadLoading && <Spinner className="size-3!" />}
+                      {markAllAsReadLoading && <SpinnerWheel className="size-3!" />}
                       Mark all as read
                     </Button>
                   </div>

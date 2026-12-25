@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { useIconHover } from "@animateicons/react";
 import { ImagePlusIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
@@ -58,7 +58,7 @@ export const LearnerProfileSettings = () => {
             />
 
             <Button variant="outline" onClick={() => handleProfilePicChange()} className="px-8 h-9 max-w-fit" {...triggerProps}>
-              {picChangeState ? <Spinner /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
+              {picChangeState ? <SpinnerWheel /> : <ImagePlusIcon ref={ImagePlusIconRef} />}
               Change Profile Picture
             </Button>
           </div>
@@ -117,7 +117,7 @@ export const LearnerProfileSettings = () => {
             />
 
             <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-600 text-primary-foreground hover:text-secondary" disabled={picChangeState && true}>
-              {profdetailchangeState ? <Spinner /> : <SaveCheck />}
+              {profdetailchangeState ? <SpinnerWheel /> : <SaveCheck />}
               Save Changes
             </Button>
           </form>

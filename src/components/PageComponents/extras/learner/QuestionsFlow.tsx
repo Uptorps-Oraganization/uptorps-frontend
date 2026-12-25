@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { ArrowRight, ArrowUpRightSquare } from "lucide-react";
 import { useState } from "react";
 
@@ -71,7 +71,7 @@ export const QuestionsFlow = (props: QuestionsFlowType) => {
         </Button>
 
         <Button onClick={() => handleQuizSubmission()} className="min-w-40 h-10 text-sm text-primary-foreground hover:text-secondary px-10">
-          {submitLoading && <Spinner />}
+          {submitLoading && <SpinnerWheel />}
           Submit For Result
           <ArrowUpRightSquare />
         </Button>

@@ -1,7 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useConfigItemChoiceData } from "@/hooks/useConfigSelectionData";
 import { quizConfigNameSchema, type QuizConfigNameType } from "@/typesnschemas/schemas/QuizSchema";
 import type { QuizConfigType, QuizConfigUpdateStatusType } from "@/typesnschemas/types/DataTypes";
@@ -139,7 +139,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               </form>
 
               <div className="w-fit flex flex-row items-center gap-2">
-                {acceptLoading && <Spinner className="mr-0! size-3! md:size-4!" />}
+                {acceptLoading && <SpinnerWheel className="mr-0! size-3! md:size-4!" />}
 
                 <Button type="submit" form="config-input-form" className="size-8 text-white bg-green-600 rounded-full hover:text-green-600" variant="ghost">
                   <CircleCheckIcon />

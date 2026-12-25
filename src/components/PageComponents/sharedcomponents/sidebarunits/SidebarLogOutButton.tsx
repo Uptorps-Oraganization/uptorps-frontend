@@ -1,6 +1,6 @@
 import { logOutUser } from "@/api/requests/authqueries";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { useIconHover } from "@animateicons/react";
 import { LogOut } from "@animateicons/react/lucide";
@@ -57,7 +57,7 @@ export const SidebarLogOutButton = () => {
   return (
     <>
       <SidebarMenuButton tooltip={"Log Out"} className="font-bold" onClick={logOutAdmin} {...triggerProps} disabled={isPending}>
-        {isPending ? <Spinner /> : <LogOut ref={ref} />}
+        {isPending ? <SpinnerWheel /> : <LogOut ref={ref} />}
         <span>Log Out</span>
       </SidebarMenuButton>
     </>

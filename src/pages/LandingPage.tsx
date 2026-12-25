@@ -5,7 +5,7 @@ import { DynamicUptorpLogo } from "@/components/PageComponents/sharedcomponents/
 import { Button } from "@/components/ui/button";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Separator } from "@/components/ui/separator";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useTheme } from "@/contextproviders/ThemeProvider";
 import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { uptorpillustration } from "@/lib/assets";
@@ -258,7 +258,7 @@ const LandingPage = () => {
               </div>
 
               <Button type="submit" className="w-80 h-14 md:w-50 md:h-10 flex items-center text-sm" disabled={subscribeLoadingState && true}>
-                {subscribeLoadingState === true ? <Spinner /> : <MailCheck />}
+                {subscribeLoadingState === true ? <SpinnerWheel /> : <MailCheck />}
                 Subscribe
               </Button>
             </form>

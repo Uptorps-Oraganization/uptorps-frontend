@@ -2,7 +2,7 @@ import { QuizConfigSelection, QuizTimingSelection } from "@/components/PageCompo
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { FieldGroup } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contextproviders/QuizConfigSelectionProvider";
 import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
 import { type RandomQuizType, randomQuizSchema } from "@/typesnschemas/schemas/QuizSchema";
@@ -68,7 +68,7 @@ export const RandomQuizDialog = () => {
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="quiz-creation-form" className="px-6 h-10 min-w-50">
-                {submitLoading && <Spinner />}
+                {submitLoading && <SpinnerWheel />}
                 Start Randomized Quiz
               </Button>
             </DialogFooter>

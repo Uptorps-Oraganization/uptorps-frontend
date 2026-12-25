@@ -5,7 +5,7 @@ import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHea
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { signUpDataSchema, type SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { ChevronsLeftRightEllipsisIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -123,7 +123,7 @@ export const SignUp = () => {
             />
 
             <Button type="submit" className="w-70 md:w-80 h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
-              {signUpIsLoading ? <Spinner /> : <UserPlus />}
+              {signUpIsLoading ? <SpinnerWheel /> : <UserPlus />}
               Create Account
             </Button>
           </form>

@@ -2,7 +2,7 @@ import { passwordResetRequest } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { forgotPasswordDataSchema, type ForgotPasswordDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { MailIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -71,7 +71,7 @@ export const ForgotAccountPassword = () => {
           className="w-70 md:w-80 h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           disabled={resetLoadingState && true}
         >
-          {resetLoadingState ? <Spinner /> : <Link />}
+          {resetLoadingState ? <SpinnerWheel /> : <Link />}
           Get Reset Link
         </Button>
       </form>

@@ -4,7 +4,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useLearnerWalletStore } from "@/statemanagers/learnerpagestore/LearnerWalletStore";
 import { payoutSchema, type PayoutRequestType } from "@/typesnschemas/schemas/PayoutSchema";
 import { XIcon } from "@animateicons/react/lucide";
@@ -68,7 +68,7 @@ export const PayoutRequestDialog = () => {
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="payout-request-form" className="px-6 h-10 min-w-50">
-                {submitLoading && <Spinner />}
+                {submitLoading && <SpinnerWheel />}
                 Confirm Request
               </Button>
             </DialogFooter>

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { displayShortDate } from "@/lib/utils";
 import { MessageSquareDotIcon } from "lucide-react";
 import { useState } from "react";
@@ -42,7 +42,7 @@ export const ReportNotificationCard = (props: { roletype: "Learner" | "Tutor"; s
           {props.status == "unread" && (
             <CardFooter className="p-1">
               <Button onClick={() => handleMarkAsRead()} className="flex flex-row items-center text-green-600 p-1" variant="link" disabled={markAsReadLoading ? true : false}>
-                {markAsReadLoading && <Spinner className="size-3!" />}
+                {markAsReadLoading && <SpinnerWheel className="size-3!" />}
                 Mark as read
               </Button>
             </CardFooter>

@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
 import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
 import { accountPasswordSettingsSchema, type AccountPasswordSettingsType } from "@/typesnschemas/schemas/AccountSchema";
@@ -97,7 +97,7 @@ export const LearnerSecuritySettings = () => {
             />
 
             <Button type="submit" className="w-70 h-12 md:h-10 mt-4 bg-green-600 text-primary-foreground hover:text-secondary" disabled={passwordChangeState && true}>
-              {passwordChangeState ? <Spinner /> : <SaveCheck />}
+              {passwordChangeState ? <SpinnerWheel /> : <SaveCheck />}
               Save Changes
             </Button>
           </form>

@@ -1,6 +1,6 @@
 import { verifyUserEmail } from "@/api/requests/authqueries";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { CheckmarkCircle01Icon, type CheckmarkCircle01IconHandle } from "@animateicons/react/huge";
 import { CircleXIcon } from "@animateicons/react/lucide";
 import { Link, SquareArrowUpRight } from "lucide-react";
@@ -51,7 +51,7 @@ export const EmailVerificationConfirm = () => {
         {verificationCheckLoading && (
           <>
             <section className="py-4">
-              <Spinner className="size-6 md:size-8 lg:size-10" />
+              <SpinnerWheel className="size-6 md:size-8 lg:size-10" />
             </section>
             <p className="animate-pulse">Verification in progress.....</p>
           </>

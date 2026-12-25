@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { XIcon } from "@animateicons/react/lucide";
 
@@ -44,7 +44,7 @@ export const DeleteAccountDialog = () => {
             </Button>
 
             <Button onClick={() => handleAccountDeletion()}>
-              {submitLoading && <Spinner />}
+              {submitLoading && <SpinnerWheel />}
               Confirm Account Deletion
             </Button>
           </DialogFooter>

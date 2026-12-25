@@ -1,7 +1,7 @@
 import { resendEmailVerificationLink } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon, Info, MailsIcon, Send } from "lucide-react";
 import { useState } from "react";
@@ -57,7 +57,7 @@ export const EmailVerificationLinkSent = () => {
       </section>
 
       <Button variant={"ghost"} onClick={() => resendVerificationLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground" disabled={linkResendIsLoading && true}>
-        {linkResendIsLoading ? <Spinner /> : <Send />}
+        {linkResendIsLoading ? <SpinnerWheel /> : <Send />}
         Resend Verification Mail
       </Button>
     </div>

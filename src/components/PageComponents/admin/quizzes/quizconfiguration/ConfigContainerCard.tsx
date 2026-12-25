@@ -1,7 +1,7 @@
 import { useGetQuizConfigData } from "@/api/requests/quizqueries";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { GitCommitHorizontalIcon } from "@animateicons/react/lucide";
 import { CircleXIcon, RefreshCwIcon } from "lucide-react";
@@ -37,7 +37,7 @@ export const ConfigContainerCard = () => {
 
           {isLoading && (
             <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
-              <Spinner className="size-6" />
+              <SpinnerWheel className="size-6" />
               <span className="text-sm">fetching quiz configuration data...</span>
             </CardContent>
           )}
@@ -48,7 +48,7 @@ export const ConfigContainerCard = () => {
               <span className="text-sm">Error fetching configuration data</span>
               <Button variant={"outline"} className="h-10 md:h-8 flex flex-row items-center px-10" onClick={() => refetch()}>
                 <RefreshCwIcon />
-                Retry
+                Reload
               </Button>
             </CardContent>
           )}

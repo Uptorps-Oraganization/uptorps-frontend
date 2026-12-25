@@ -4,14 +4,15 @@ import { AxiosError } from "axios";
 import { Navigate, Outlet } from "react-router";
 
 export const ProtectedRoutes = () => {
-  const { currentUser, isLoading } = useAuthState();
+  const { isLoading, getAuthData } = useAuthState();
 
   if (isLoading) {
     return <AuthStateCheckLoader />;
   }
 
-  if (!currentUser || currentUser instanceof AxiosError) {
-    return <Navigate to="/auth/signin" replace />;
+  const authData = getAuthData();
+  if (!authData || authData instanceof AxiosError) {
+    return <Navigate to={"/auth/signin"} replace />;
   }
 
   return <Outlet />;

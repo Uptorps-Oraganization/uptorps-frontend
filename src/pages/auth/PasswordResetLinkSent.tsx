@@ -1,7 +1,7 @@
 import { passwordResetRequest } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon } from "@animateicons/react/lucide";
 import { Info, MailsIcon, Send } from "lucide-react";
@@ -58,7 +58,7 @@ export const PasswordResetLinkSent = () => {
       </section>
 
       <Button onClick={() => resendResetLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={resendMailLoading && true}>
-        {resendMailLoading ? <Spinner /> : <Send />}
+        {resendMailLoading ? <SpinnerWheel /> : <Send />}
         Resend Reset Mail
       </Button>
     </div>

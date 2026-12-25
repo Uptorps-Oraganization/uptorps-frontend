@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import type { QuizNCourseDialogType } from "@/typesnschemas/types/DataTypes";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
@@ -78,7 +78,7 @@ export const AttemptQuizDialog = (props: AttemptQuizDialogType) => {
 
           <DialogFooter className="justify-center!">
             <Button onClick={() => handleQuizAttempt()} className="px-6 h-10 min-w-50">
-              {submitLoading && <Spinner />}
+              {submitLoading && <SpinnerWheel />}
               Start Quiz Attempt
             </Button>
           </DialogFooter>

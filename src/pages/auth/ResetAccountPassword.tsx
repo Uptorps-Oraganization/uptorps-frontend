@@ -1,7 +1,7 @@
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { Button } from "@/components/ui/button";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { resetPasswordDataSchema, type ResetPasswordDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { RotateCcwKey } from "lucide-react";
@@ -60,7 +60,7 @@ export const ResetAccountPassword = () => {
           className="w-70 md:w-80 h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
           disabled={passwordResetLoading && true}
         >
-          {passwordResetLoading ? <Spinner /> : <RotateCcwKey />}
+          {passwordResetLoading ? <SpinnerWheel /> : <RotateCcwKey />}
           Reset Password
         </Button>
       </form>

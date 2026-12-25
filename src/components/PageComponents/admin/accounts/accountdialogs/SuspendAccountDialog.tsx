@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
@@ -34,9 +34,7 @@ export const SuspendAccountDialog = () => {
           </DialogHeader>
 
           <div>
-            <p className="text-amber-500 text-pretty">
-              Please note that this action suspends the account and owner does not get access until action is reversed.
-            </p>
+            <p className="text-amber-500 text-pretty">Please note that this action suspends the account and owner does not get access until action is reversed.</p>
           </div>
 
           <DialogFooter>
@@ -45,7 +43,7 @@ export const SuspendAccountDialog = () => {
             </Button>
 
             <Button onClick={() => handleAccountSuspension()}>
-              {submitLoading && <Spinner />}
+              {submitLoading && <SpinnerWheel />}
               Confirm Account Suspension
             </Button>
           </DialogFooter>

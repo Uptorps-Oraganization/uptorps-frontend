@@ -6,7 +6,7 @@ import { TextInputField } from "@/components/PageComponents/auth/TextInputField"
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { signInDataSchema, type SignInDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import type { UserRoles } from "@/typesnschemas/types/DataTypes";
@@ -109,8 +109,12 @@ export const SignIn = () => {
               <Label htmlFor="remember-me">Remember me</Label>
             </section>
 
-            <Button type="submit" className="w-70 md:w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary" disabled={isPending}>
-              {isPending ? <Spinner /> : <LogIn />}
+            <Button
+              type="submit"
+              className="w-70 md:w-80 h-10 mt-4 text-sm flex flex-row items-center bg-green-600 text-primary-foreground hover:text-secondary"
+              disabled={isPending}
+            >
+              {isPending ? <SpinnerWheel /> : <LogIn />}
               Sign In
             </Button>
           </form>

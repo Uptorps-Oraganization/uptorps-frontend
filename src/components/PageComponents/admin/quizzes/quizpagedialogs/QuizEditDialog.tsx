@@ -3,7 +3,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contextproviders/QuizConfigSelectionProvider";
 import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
 import { quizCreationSchema, type QuizCreationType } from "@/typesnschemas/schemas/QuizSchema";
@@ -96,7 +96,7 @@ export const QuizEditDialog = () => {
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="quiz-edit-form" className="px-6 h-10 min-w-50">
-                {submitLoading && <Spinner />}
+                {submitLoading && <SpinnerWheel />}
                 Save Changes
               </Button>
             </DialogFooter>

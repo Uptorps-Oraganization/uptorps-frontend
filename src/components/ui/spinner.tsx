@@ -1,8 +1,12 @@
 import { cn } from "cn";
-import { LoaderPinwheelIcon } from "lucide-react";
+import { Loader2, LoaderPinwheelIcon } from "lucide-react";
 
-function Spinner({ className, ...props }: React.ComponentProps<"svg">) {
+function SpinnerWheel({ className, ...props }: React.ComponentProps<"svg">) {
   return <LoaderPinwheelIcon data-slot="spinner" role="status" aria-label="Loading" className={cn("mr-2 size-4 animate-spin", className)} {...props} />;
 }
 
-export { Spinner };
+function SpinnerCircle({ className, ...props }: React.ComponentProps<"svg">) {
+  return <Loader2 data-slot="spinner" role="status" aria-label="Loading" className={cn("mr-2 size-4 animate-spin", className)} {...props} />;
+}
+
+export { SpinnerCircle, SpinnerWheel };

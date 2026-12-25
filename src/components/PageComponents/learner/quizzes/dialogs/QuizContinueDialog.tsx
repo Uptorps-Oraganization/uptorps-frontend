@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import type { QuizNCourseDialogType } from "@/typesnschemas/types/DataTypes";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
@@ -37,7 +37,7 @@ export const QuizContinueDialog = (props: QuizNCourseDialogType) => {
             </Button>
 
             <Button onClick={() => handleQuizContinuation()}>
-              {submitLoading && <Spinner />}
+              {submitLoading && <SpinnerWheel />}
               Continue Quiz
             </Button>
           </DialogFooter>

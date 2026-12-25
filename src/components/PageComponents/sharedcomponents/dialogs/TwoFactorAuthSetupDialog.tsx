@@ -1,7 +1,7 @@
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
 import { twoFactorAuthCodeSchema, type TwoFactorAuthCodeType } from "@/typesnschemas/schemas/AccountSchema";
 import { ShieldLock, XIcon } from "@animateicons/react/lucide";
@@ -63,7 +63,7 @@ export const TwoFactorAuthSetupDialog = () => {
 
           <DialogFooter className="justify-center!">
             <Button type="submit" form="2fa-form" className="px-6 h-10 min-w-50">
-              {submitLoadingState && <Spinner />}
+              {submitLoadingState && <SpinnerWheel />}
               Verify 2FA Code
             </Button>
           </DialogFooter>

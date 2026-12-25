@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
@@ -39,7 +39,7 @@ export const QuestionDeleteDialog = () => {
             </Button>
 
             <Button onClick={handleQuestionDeletion}>
-              {submitLoading && <Spinner />}
+              {submitLoading && <SpinnerWheel />}
               Confirm Question Deletion
             </Button>
           </DialogFooter>

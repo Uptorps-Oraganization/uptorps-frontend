@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
-import { Spinner } from "@/components/ui/spinner";
+import { SpinnerWheel } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
 import { answerCreationSchema, type AnswerCreationType } from "@/typesnschemas/schemas/QuizSchema";
@@ -71,7 +71,7 @@ export const AnswerCreationDialog = () => {
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="answer-creation-form" className="px-6 h-10 min-w-50">
-                {submitLoading && <Spinner />}
+                {submitLoading && <SpinnerWheel />}
                 Create Answer
               </Button>
             </DialogFooter>
