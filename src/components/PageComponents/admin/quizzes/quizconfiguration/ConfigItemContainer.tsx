@@ -18,6 +18,7 @@ import { ConfigItem } from "./ConfigItem";
 
 export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
   const { quizConfigItemData, configQueryData } = useConfigItemChoiceData();
+
   const { mutate: addLevel, isPending: levelPending } = useAddLevel();
   const { mutate: addProgramme, isPending: programmePending } = useAddProgramme();
   const { mutate: addCourse, isPending: coursePending } = useAddCourse();
@@ -43,7 +44,6 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
     const options = {
       onSuccess: () => {
         showUploadStatusBadge("success");
-
         queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
       },
       onError: () => showUploadStatusBadge("failure"),
@@ -62,6 +62,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
     setUploadStatus(status);
     setTimeout(() => {
       setUploadStatus(null);
+      formReset();
     }, 2000);
   };
 

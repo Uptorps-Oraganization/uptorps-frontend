@@ -7,7 +7,7 @@ export const ProtectedRoutes = () => {
   const { isLoading, getAuthData } = useAuthState();
 
   if (isLoading) {
-    return <AuthStateCheckLoader />;
+    return <AuthStateCheckLoader showText={false} />;
   }
 
   const authData = getAuthData;

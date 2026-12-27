@@ -22,6 +22,15 @@ export const useAddLevel = () => {
   });
 };
 
+export const useDeleteLevel = () => {
+  return useMutation({
+    mutationFn: async (difficulty: string) => {
+      const { data } = await api.delete(`/quizz/level/`, { params: { difficulty } });
+      return data;
+    },
+  });
+};
+
 export const useAddProgramme = () => {
   return useMutation({
     mutationFn: async (requestData: { name: string; difficulty: string; level: string }) => {

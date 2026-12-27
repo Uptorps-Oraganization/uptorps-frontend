@@ -16,7 +16,7 @@ export const useConfigItemChoiceData = () => {
       const refinedData = quizConfigData
         ?.find(({ difficulty: diff }) => diff === difficulty)
         ?.levels.find(({ level: lvl }) => lvl === level)
-        ?.programmes.find(({ programme: prog }) => prog === programme)?.courses;
+        ?.programmes.find(({ programme: prog }) => prog === programme)?.course;
 
       return refinedData ?? [];
     }
