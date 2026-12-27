@@ -1,6 +1,6 @@
 import { useQuizConfigData } from "@/api/requests/quizqueries";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SpinnerCircle } from "@/components/ui/spinner";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { GitCommitHorizontalIcon } from "@animateicons/react/lucide";
@@ -11,7 +11,7 @@ import { ConfigItemContainer } from "./ConfigItemContainer";
 export const ConfigContainerCard = () => {
   const { selectedConfiguration } = useQuizConfigDisplayContext();
 
-  const { data, isLoading, error, refetch } = useQuizConfigData();
+  const { data, error, refetch, isFetching } = useQuizConfigData();
 
   return (
     <>
@@ -30,12 +30,19 @@ export const ConfigContainerCard = () => {
               </span>
             </CardTitle>
 
+            <CardAction>
+              <Button onClick={() => refetch()} variant={"outline"} className="h-10 md:h-8 flex flex-row items-center">
+                <RefreshCwIcon />
+                Refresh Configurations
+              </Button>
+            </CardAction>
+
             <CardDescription>
               <ConfigurationBreadcrump />
             </CardDescription>
           </CardHeader>
 
-          {isLoading && (
+          {isFetching && (
             <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
               <SpinnerCircle className="size-6" />
               <span className="text-sm">fetching quiz configuration data...</span>
@@ -53,7 +60,7 @@ export const ConfigContainerCard = () => {
             </CardContent>
           )}
 
-          {data && (
+          {data && !isFetching && (
             <CardContent className="px-2">
               {selectedConfiguration == 0 && <ConfigItemContainer configType="difficulty" />}
               {selectedConfiguration == 1 && <ConfigItemContainer configType="level" />}

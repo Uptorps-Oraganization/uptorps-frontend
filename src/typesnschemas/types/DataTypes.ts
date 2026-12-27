@@ -153,10 +153,15 @@ export type QuizConfigDataType = {
   difficulty: string;
   description: string;
   levels: {
+    pk: number;
     level: string;
     programmes: {
+      pk: number;
       programme: string;
-      course: string[];
+      courses: {
+        pk: number;
+        course: string;
+      }[];
     }[];
   }[];
 };

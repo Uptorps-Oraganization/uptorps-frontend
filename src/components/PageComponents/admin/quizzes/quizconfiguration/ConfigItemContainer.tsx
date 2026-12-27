@@ -46,7 +46,12 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         showUploadStatusBadge("success");
         queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
       },
-      onError: () => showUploadStatusBadge("failure"),
+      onError: (error: Error) => {
+        showUploadStatusBadge("failure");
+        if (error.name === "TimeoutError" || error.name === "AbortError") {
+          console.error("Mutation stopped due to poor internet connection.");
+        }
+      },
     };
 
     if (props.configType === "level") {
@@ -199,8 +204,8 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               return <ConfigItem key={index} name={item.programme} type="programme" />;
             }
 
-            if (props.configType === "course" && typeof item === "string") {
-              return <ConfigItem key={index} name={item} type="course" />;
+            if (props.configType === "course" && typeof item === "object" && "course" in item) {
+              return <ConfigItem key={index} name={item.course} type="course" />;
             }
           })}
         </section>
