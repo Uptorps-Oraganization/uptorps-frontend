@@ -1,4 +1,4 @@
-import { passwordResetRequest } from "@/api/requests/authqueries";
+import { usePasswordResetRequest } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";
 import { Button } from "@/components/ui/button";
@@ -7,14 +7,14 @@ import { forgotPasswordDataSchema, type ForgotPasswordDataType } from "@/typesns
 import { MailIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Link } from "lucide-react";
-import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 export const ForgotAccountPassword = () => {
   const navigate = useNavigate();
-  const [resetLoadingState, setResetLoadingState] = useState(false);
+
+  const { mutate: passwordResetRequest, isPending } = usePasswordResetRequest();
 
   const {
     register,
@@ -25,23 +25,29 @@ export const ForgotAccountPassword = () => {
   });
 
   const handleEmailSubmit: SubmitHandler<ForgotPasswordDataType> = async (data) => {
-    setResetLoadingState(true);
+    const { email } = data;
 
-    const resetRequest = await passwordResetRequest(data.email);
-
-    if (resetRequest.success) {
-      setResetLoadingState(false);
-      showToast(data.email);
-    }
+    passwordResetRequest(email, {
+      onSuccess: () => {
+        showToast(true, email);
+      },
+    });
   };
 
-  const showToast = (email: string) => {
-    return toast.success("Reset request successful. Link sent to mail.", {
-      className: "text-green-600!",
-      onAutoClose: () => {
-        const encodedEmailAddress = encodeURIComponent(email);
-        navigate(`/auth/passwordresetlinksent/?email=${encodedEmailAddress}`, { replace: true });
-      },
+  const showToast = (status: boolean, email: string) => {
+    if (status) {
+      return toast.success("Password reset request successful.", {
+        className: "text-green-600!",
+        onAutoClose: () => {
+          const encodedEmailAddress = encodeURIComponent(email);
+          navigate(`/auth/passwordresetlinksent/?email=${encodedEmailAddress}`, { replace: true });
+        },
+        duration: 2000,
+      });
+    }
+
+    return toast.error("Password reset request unsuccessful", {
+      className: "text-destructive!",
       duration: 2000,
     });
   };
@@ -69,9 +75,9 @@ export const ForgotAccountPassword = () => {
         <Button
           type="submit"
           className="w-70 md:w-80 h-10 mt-6 flex flex-row self-center items-center text-sm bg-green-600 text-primary-foreground hover:text-secondary"
-          disabled={resetLoadingState && true}
+          disabled={isPending && true}
         >
-          {resetLoadingState ? <SpinnerWheel /> : <Link />}
+          {isPending ? <SpinnerWheel /> : <Link />}
           Get Reset Link
         </Button>
       </form>

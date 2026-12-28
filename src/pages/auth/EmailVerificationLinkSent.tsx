@@ -1,10 +1,9 @@
-import { resendEmailVerificationLink } from "@/api/requests/authqueries";
+import { useResendEmailVerificationLink } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon, Info, MailsIcon, Send } from "lucide-react";
-import { useState } from "react";
 import { Navigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
@@ -12,22 +11,30 @@ export const EmailVerificationLinkSent = () => {
   const [searchParams] = useSearchParams();
   const email = searchParams.get("email");
 
-  const [linkResendIsLoading, setlinkResendIsLoading] = useState(false);
+  const { mutate: resendEmailVerificationLink, isPending } = useResendEmailVerificationLink();
 
   const resendVerificationLink = async () => {
-    setlinkResendIsLoading(true);
-
-    const verificationLinkRequest = await resendEmailVerificationLink(email as string);
-
-    if (verificationLinkRequest.success) {
-      setlinkResendIsLoading(false);
-      showToast();
-    }
+    resendEmailVerificationLink(email as string, {
+      onSuccess: () => {
+        showToast(true);
+      },
+      onError: () => {
+        showToast(false);
+      },
+    });
   };
 
-  const showToast = () => {
-    return toast.success("Email Verification Mail Sent.", {
-      icon: <MailsIcon className="size-4 mr-1" />,
+  const showToast = (status: boolean) => {
+    if (status) {
+      return toast.success("Email verification mail sent.", {
+        icon: <MailsIcon className="size-4 mr-1" />,
+        className: "text-green-600!",
+        duration: 2000,
+      });
+    }
+
+    return toast.error("Unable to send email verification mail.", {
+      className: "text-destructive!",
       duration: 2000,
     });
   };
@@ -56,8 +63,8 @@ export const EmailVerificationLinkSent = () => {
         <span className="mt-4 text-xs md:text-sm">If you didn't receive the verification link or it has expired, click the button below</span>
       </section>
 
-      <Button variant={"ghost"} onClick={() => resendVerificationLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground" disabled={linkResendIsLoading && true}>
-        {linkResendIsLoading ? <SpinnerWheel /> : <Send />}
+      <Button variant={"ghost"} onClick={() => resendVerificationLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground" disabled={isPending && true}>
+        {isPending ? <SpinnerWheel /> : <Send />}
         Resend Verification Mail
       </Button>
     </div>

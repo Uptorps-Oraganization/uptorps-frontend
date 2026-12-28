@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { SpinnerWheel } from "@/components/ui/spinner";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { signInDataSchema, type SignInDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import type { UserRoles } from "@/typesnschemas/types/DataTypes";
 import { MailIcon } from "@animateicons/react/lucide";
@@ -18,6 +19,8 @@ import { Link, useNavigate } from "react-router";
 import { toast } from "sonner";
 
 export const SignIn = () => {
+  const { setAuthData } = useAuthState();
+
   const navigate = useNavigate();
   const { mutate: signInUser, isPending } = useSignInUser();
 
@@ -36,15 +39,19 @@ export const SignIn = () => {
   const handleSignInSubmit: SubmitHandler<SignInDataType> = async (data) => {
     signInUser(data, {
       onSuccess: (response) => {
-        showToast({ state: true, role: response.user.role });
+        showToast(true, response.user.role);
+        setAuthData({
+          user: response.user,
+          accessToken: response.accessToken,
+        });
       },
-      onError: (error) => {
-        showToast({ state: false, errorMessage: error?.message });
+      onError: () => {
+        showToast(false);
       },
     });
   };
 
-  const showToast = ({ state, role, errorMessage }: { state: boolean; role?: UserRoles; errorMessage?: string }) => {
+  const showToast = (state: boolean, role?: UserRoles) => {
     if (state) {
       return toast.success("Signed In Successfully.", {
         className: "text-green-600!",
@@ -61,7 +68,7 @@ export const SignIn = () => {
       });
     }
 
-    return toast.error(errorMessage, {
+    return toast.error("Account not found. Sign In Unsuccessful", {
       className: "text-destructive!",
       duration: 2000,
     });

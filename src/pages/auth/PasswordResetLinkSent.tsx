@@ -1,11 +1,10 @@
-import { passwordResetRequest } from "@/api/requests/authqueries";
+import { usePasswordResetRequest } from "@/api/requests/authqueries";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { maildelivery } from "@/lib/assets";
 import { ClockIcon } from "@animateicons/react/lucide";
 import { Info, MailsIcon, Send } from "lucide-react";
-import { useState } from "react";
 import { Navigate, useSearchParams } from "react-router";
 import { toast } from "sonner";
 
@@ -13,22 +12,31 @@ export const PasswordResetLinkSent = () => {
   const [searchParams] = useSearchParams();
   const email = searchParams.get("email");
 
-  const [resendMailLoading, setResendMailLoading] = useState(false);
+  const { mutate: passwordResetRequest, isPending } = usePasswordResetRequest();
 
   const resendResetLink = async () => {
-    setResendMailLoading(true);
+    const accountemail = email as string;
 
-    const resetRequest = await passwordResetRequest(email as string);
-
-    if (resetRequest.success) {
-      setResendMailLoading(false);
-      showToast();
-    }
+    passwordResetRequest(accountemail, {
+      onSuccess: () => {
+        showToast(true);
+      },
+      onError: () => {
+        showToast(false);
+      },
+    });
   };
 
-  const showToast = () => {
-    return toast.success("Password Reset Mail Resent.", {
-      icon: <MailsIcon className="size-4 mr-1" />,
+  const showToast = (status: boolean) => {
+    if (status) {
+      return toast.success("Password reset mail resent.", {
+        icon: <MailsIcon className="size-4 mr-1" />,
+        duration: 2000,
+      });
+    }
+
+    return toast.error("Unable to send reset mail", {
+      className: "text-destructive!",
       duration: 2000,
     });
   };
@@ -57,8 +65,8 @@ export const PasswordResetLinkSent = () => {
         <span className="text-xs md:text-sm">If you didn't receive the reset link or it has expired, click the button below</span>
       </section>
 
-      <Button onClick={() => resendResetLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={resendMailLoading && true}>
-        {resendMailLoading ? <SpinnerWheel /> : <Send />}
+      <Button onClick={() => resendResetLink()} className="w-80 h-10 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={isPending && true}>
+        {isPending ? <SpinnerWheel /> : <Send />}
         Resend Reset Mail
       </Button>
     </div>

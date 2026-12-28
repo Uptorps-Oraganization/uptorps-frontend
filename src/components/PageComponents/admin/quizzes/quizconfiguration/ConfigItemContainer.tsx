@@ -92,7 +92,9 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         >
           <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
             {quizConfigItemData?.map((item, index) =>
-              typeof item === "object" && "difficulty" in item ? <ConfigItem key={index} name={item.difficulty} description={item.description} type="difficulty" /> : null,
+              typeof item === "object" && "difficulty" in item ? (
+                <ConfigItem key={index} itemKey={item.pk} name={item.difficulty} description={item.description} type="difficulty" />
+              ) : null,
             )}
           </section>
         </motion.div>

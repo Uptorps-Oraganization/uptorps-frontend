@@ -159,6 +159,7 @@ export type QuizConfigSelectionProviderType = {
 };
 
 export type QuizConfigDataType = {
+  pk: number;
   difficulty: string;
   description: string;
   levels: {

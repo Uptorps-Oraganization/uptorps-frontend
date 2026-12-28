@@ -1,6 +1,7 @@
 import { useLogOutUser } from "@/api/requests/authqueries";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { SpinnerWheel } from "@/components/ui/spinner";
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import { useIconHover } from "@animateicons/react";
 import { LogOut } from "@animateicons/react/lucide";
 import { useNavigate } from "react-router";
@@ -8,6 +9,7 @@ import { toast } from "sonner";
 
 export const SidebarLogOutButton = () => {
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+  const { setAuthData } = useAuthState();
 
   const navigate = useNavigate();
 
@@ -16,17 +18,18 @@ export const SidebarLogOutButton = () => {
   const logOutAdmin = () => {
     logoutUser(undefined, {
       onSuccess: () => {
-        showToast({ state: true });
+        showToast(true);
+        setAuthData(null);
       },
-      onError: (error) => {
-        showToast({ state: false, errorMessage: error.message });
+      onError: () => {
+        showToast(false);
       },
     });
   };
 
-  const showToast = ({ state, errorMessage }: { state: boolean; errorMessage?: string }) => {
+  const showToast = (state: boolean) => {
     if (state) {
-      return toast.success("Logged Out Successfully.", {
+      return toast.success("Logged out successfully.", {
         className: "text-green-600!",
         onAutoClose: () => {
           navigate("/auth/signin", { replace: true });
@@ -35,7 +38,7 @@ export const SidebarLogOutButton = () => {
       });
     }
 
-    return toast.error(errorMessage, {
+    return toast.error("Unable to log out.", {
       className: "text-destructive!",
       duration: 2000,
     });

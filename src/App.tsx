@@ -59,7 +59,7 @@ function App() {
 
               <Route path="forgotaccountpassword" element={<ForgotAccountPassword />} />
               <Route path="passwordresetlinksent" element={<PasswordResetLinkSent />} />
-              <Route path="resetaccountpassword/:token" element={<ResetAccountPassword />} />
+              <Route path="resetaccountpassword" element={<ResetAccountPassword />} />
             </Route>
 
             <Route path="adminpage" element={<AdminActionLayout />}>
