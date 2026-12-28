@@ -52,10 +52,50 @@ export const useAddProgramme = () => {
   });
 };
 
+export const useEditProgramme = () => {
+  return useMutation({
+    mutationFn: async (requestData: { pk: number; name: string; difficulty: string; level: string }) => {
+      const { data } = await api.put("/quizz/programme/", requestData);
+      return data;
+    },
+  });
+};
+
+export const useDeleteProgramme = () => {
+  return useMutation({
+    mutationFn: async (requestData: { difficulty: string; level: string; programme: string }) => {
+      const { data } = await api.delete("/quizz/programme/", {
+        params: { difficulty: requestData.difficulty, level: requestData.level, programme: requestData.programme },
+      });
+      return data;
+    },
+  });
+};
+
 export const useAddCourse = () => {
   return useMutation({
     mutationFn: async (requestData: { name: string; difficulty: string; level: string; programme: string }) => {
       const { data } = await api.post("/quizz/course/", requestData);
+      return data;
+    },
+  });
+};
+
+export const useEditCourse = () => {
+  return useMutation({
+    mutationFn: async (requestData: { pk: number; name: string; difficulty: string; level: string; programme: string }) => {
+      const { data } = await api.put("/quizz/course/", requestData);
+      return data;
+    },
+  });
+};
+
+export const useDeleteCourse = () => {
+  return useMutation({
+    mutationFn: async (requestData: { difficulty: string; level: string; programme: string; course: string }) => {
+      const { data } = await api.delete("/quizz/course/", {
+        params: { difficulty: requestData.difficulty, level: requestData.level, programme: requestData.programme, course: requestData.course },
+      });
       return data;
     },
   });
