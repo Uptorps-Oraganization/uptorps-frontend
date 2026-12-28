@@ -37,19 +37,16 @@ export const ConfigItemDeleteDialog = (props: ConfigItemDialogType) => {
       },
     };
 
-    if (props.type === "level") {
-      const itemData = { difficulty, level: props.name };
-      deleteLevel(itemData, options);
-    }
-
-    if (props.type === "programme") {
-      const itemData = { difficulty, level, programme: props.name };
-      deleteProgramme(itemData, options);
-    }
-
-    if (props.type === "course") {
-      const itemData = { difficulty, level, programme, course: props.name };
-      deleteCourse(itemData, options);
+    switch (props.type) {
+      case "level":
+        deleteLevel({ difficulty, level: props.name }, options);
+        break;
+      case "programme":
+        deleteProgramme({ difficulty, level, programme: props.name }, options);
+        break;
+      case "course":
+        deleteCourse({ difficulty, level, programme, course: props.name }, options);
+        break;
     }
   };
 
