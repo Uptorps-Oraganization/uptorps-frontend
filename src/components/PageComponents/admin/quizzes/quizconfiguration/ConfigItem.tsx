@@ -45,8 +45,8 @@ export const ConfigItem = (props: ConfigItemType) => {
         )}
       </Card>
 
-      {configItemEditDialogOpen && <ConfigItemEditDialog type={props.type} name={props.name} setConfigItemEditDialogOpen={setConfigItemEditDialogOpen} />}
-      {configItemDeleteDialogOpen && <ConfigItemDeleteDialog type={props.type} name={props.name} setConfigItemDeleteDialogOpen={setConfigItemDeleteDialogOpen} />}
+      {configItemEditDialogOpen && <ConfigItemEditDialog type={props.type} name={props.name} setDialogState={setConfigItemEditDialogOpen} />}
+      {configItemDeleteDialogOpen && <ConfigItemDeleteDialog type={props.type} name={props.name} setDialogState={setConfigItemDeleteDialogOpen} />}
     </>
   );
 };

@@ -11,6 +11,7 @@ export const useQuizConfigData = () =>
     },
     staleTime: Infinity,
     retry: false,
+    refetchOnWindowFocus: false,
   });
 
 export const useAddLevel = () => {
@@ -22,10 +23,21 @@ export const useAddLevel = () => {
   });
 };
 
+export const useEditLevel = () => {
+  return useMutation({
+    mutationFn: async (requestData: { pk: number; name: string; difficulty: string }) => {
+      const { data } = await api.put(`/quizz/level/`, requestData);
+      return data;
+    },
+  });
+};
+
 export const useDeleteLevel = () => {
   return useMutation({
-    mutationFn: async (difficulty: string) => {
-      const { data } = await api.delete(`/quizz/level/`, { params: { difficulty } });
+    mutationFn: async (requestData: { difficulty: string; level: string }) => {
+      const { data } = await api.delete(`/quizz/level/`, {
+        params: { difficulty: requestData.difficulty, level: requestData.level },
+      });
       return data;
     },
   });

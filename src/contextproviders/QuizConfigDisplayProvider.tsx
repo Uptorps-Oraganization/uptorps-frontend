@@ -1,13 +1,5 @@
+import type { QuizConfigDisplayProviderType } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, useState, type ReactNode } from "react";
-
-type QuizConfigDisplayProviderType = {
-  selectedConfiguration: number;
-  setselectedConfiguration: (selectedConfig: number) => void;
-
-  configQueryData: Record<string, string>;
-  setconfigQueryData: (data: Record<string, string>) => void;
-  clearConfigQueryData: () => void;
-};
 
 const QuizConfigDisplayContext = createContext<QuizConfigDisplayProviderType | null>(null);
 

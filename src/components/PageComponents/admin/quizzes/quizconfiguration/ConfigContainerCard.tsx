@@ -11,7 +11,7 @@ import { ConfigItemContainer } from "./ConfigItemContainer";
 export const ConfigContainerCard = () => {
   const { selectedConfiguration } = useQuizConfigDisplayContext();
 
-  const { data, error, refetch, isFetching } = useQuizConfigData();
+  const { data, isLoading, error, refetch, isFetching } = useQuizConfigData();
 
   return (
     <>
@@ -42,7 +42,7 @@ export const ConfigContainerCard = () => {
             </CardDescription>
           </CardHeader>
 
-          {isFetching && (
+          {(isLoading || isFetching) && (
             <CardContent className="flex flex-col justify-center items-center px-2 py-4 space-y-4">
               <SpinnerCircle className="size-6" />
               <span className="text-sm">fetching quiz configuration data...</span>

@@ -5,7 +5,7 @@ import { quizConfigData } from "@/lib/data";
 import type { QuizConfigType } from "@/typesnschemas/types/DataTypes";
 
 export const useConfigItemChoiceData = () => {
-  const { configQueryData, setselectedConfiguration, clearConfigQueryData } = useQuizConfigDisplayContext();
+  const { configQueryData } = useQuizConfigDisplayContext();
 
   const { data: quizConfigData } = useQuizConfigData();
 
@@ -35,7 +35,7 @@ export const useConfigItemChoiceData = () => {
     return quizConfigData;
   })();
 
-  return { quizConfigItemData, configQueryData, clearConfigQueryData, setselectedConfiguration };
+  return { quizConfigItemData, configQueryData };
 };
 
 export const useConfigSelectChoiceData = (configType: QuizConfigType) => {

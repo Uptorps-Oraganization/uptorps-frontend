@@ -8,7 +8,7 @@ export const RememberAuthState = () => {
   const { isLoading, getAuthData } = useAuthState();
 
   if (isLoading) {
-    return <AuthStateCheckLoader showText={false} />;
+    return <AuthStateCheckLoader showText={true} />;
   }
 
   const authData = getAuthData;

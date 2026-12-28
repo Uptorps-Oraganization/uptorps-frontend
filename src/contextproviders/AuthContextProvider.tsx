@@ -1,10 +1,10 @@
 import { setAccessToken } from "@/api/mainapisetup";
 import { CURRENT_USER_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/authqueries";
-import type { AuthContextType, AuthResponse } from "@/typesnschemas/types/DataTypes";
+import type { AuthContextProviderType, AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { queryClient } from "./QueryProvider";
 
-const AuthContext = createContext<AuthContextType | null>(null);
+const AuthContext = createContext<AuthContextProviderType | null>(null);
 
 export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
   const { data, isLoading, isSuccess } = useAuthRefreshQuery();
@@ -22,7 +22,7 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
     }
   }, [isSuccess]);
 
-  const authStateValue: AuthContextType = {
+  const authStateValue: AuthContextProviderType = {
     isLoading,
     setAuthData,
     getAuthData,

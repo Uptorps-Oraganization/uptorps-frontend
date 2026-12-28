@@ -19,9 +19,9 @@ import { ConfigItem } from "./ConfigItem";
 export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
   const { quizConfigItemData, configQueryData } = useConfigItemChoiceData();
 
-  const { mutate: addLevel, isPending: levelPending } = useAddLevel();
-  const { mutate: addProgramme, isPending: programmePending } = useAddProgramme();
-  const { mutate: addCourse, isPending: coursePending } = useAddCourse();
+  const { mutate: addLevel, isPending: addlevelPending } = useAddLevel();
+  const { mutate: addProgramme, isPending: addprogrammePending } = useAddProgramme();
+  const { mutate: addCourse, isPending: addcoursePending } = useAddCourse();
 
   const { ref: addRef, triggerProps } = useIconHover({ trigger: "hover" });
 
@@ -42,16 +42,14 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
     const { difficulty, level, programme } = configQueryData;
 
     const options = {
-      onSuccess: () => {
+      onSuccess: async () => {
         showUploadStatusBadge("success");
-        queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
+
+        setTimeout(() => {
+          queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
+        }, 2000);
       },
-      onError: (error: Error) => {
-        showUploadStatusBadge("failure");
-        if (error.name === "TimeoutError" || error.name === "AbortError") {
-          console.error("Mutation stopped due to poor internet connection.");
-        }
-      },
+      onError: () => showUploadStatusBadge("failure"),
     };
 
     if (props.configType === "level") {
@@ -130,7 +128,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
             }}
             className="flex flex-col"
           >
-            <section className="w-full flex flex-col md:flex-row items-center md:items-start gap-2">
+            <section className="w-full flex flex-col md:flex-row items-center gap-2">
               <form className="w-full md:max-w-60 " id="config-input-form" onSubmit={handleSubmit(handleConfigUpload)}>
                 <Input
                   {...register("name")}
@@ -144,11 +142,9 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
               </form>
 
               <div className="w-fit flex flex-row items-center gap-2">
-                {((props.configType === "level" && levelPending) || (props.configType === "programme" && programmePending) || (props.configType === "course" && coursePending)) && (
-                  <SpinnerWheel className="mr-0! size-3! md:size-4!" />
-                )}
+                {(addlevelPending || addprogrammePending || addcoursePending) && <SpinnerWheel className="mr-0! size-3! md:size-4!" />}
 
-                <Button type="submit" form="config-input-form" className="size-8 bg-green-600 rounded-full hover:text-green-600" variant="ghost">
+                <Button type="submit" form="config-input-form" className="size-6 bg-green-600 hover:text-green-600" variant="ghost">
                   <CircleCheckIcon />
                 </Button>
 
@@ -157,24 +153,18 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
                     setShowInput(false);
                     formReset();
                   }}
-                  className="size-8 bg-destructive rounded-full hover:text-destructive"
+                  className="size-6 bg-destructive hover:text-destructive"
                   variant="ghost"
                 >
                   <CircleXIcon />
                 </Button>
               </div>
 
-              {uploadStatus == "success" && (
-                <Badge className="md:self-center badge_in_table text-green-600 bg-green-600/10">
-                  <LayersIcon className="size-3" />
-                  {props.configType[0].toUpperCase() + props.configType.slice(1)} Added
-                </Badge>
-              )}
-
-              {uploadStatus == "failure" && (
-                <Badge className="md:self-center badge_in_table text-destructive bg-destructive/10">
-                  <XIcon className="size-3" />
-                  {props.configType[0].toUpperCase() + props.configType.slice(1)} Not Added
+              {uploadStatus && (
+                <Badge className={`md:self-center badge_in_table ${uploadStatus === "success" ? "text-green-600 bg-green-600/10" : "text-destructive bg-destructive/10"}`}>
+                  {uploadStatus === "success" ? <LayersIcon className="size-3" /> : <XIcon className="size-3" />}
+                  {props.configType[0].toUpperCase() + props.configType.slice(1)}
+                  {uploadStatus === "success" ? "Added" : "Not Added"}
                 </Badge>
               )}
             </section>
@@ -197,15 +187,15 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         <section className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-3">
           {quizConfigItemData?.map((item, index) => {
             if (props.configType === "level" && typeof item === "object" && "level" in item) {
-              return <ConfigItem key={index} name={item.level} type="level" />;
+              return <ConfigItem key={index} itemKey={item.pk} name={item.level} type="level" />;
             }
 
             if (props.configType === "programme" && typeof item === "object" && "programme" in item) {
-              return <ConfigItem key={index} name={item.programme} type="programme" />;
+              return <ConfigItem key={index} itemKey={item.pk} name={item.programme} type="programme" />;
             }
 
             if (props.configType === "course" && typeof item === "object" && "course" in item) {
-              return <ConfigItem key={index} name={item.course} type="course" />;
+              return <ConfigItem key={index} itemKey={item.pk} name={item.course} type="course" />;
             }
           })}
         </section>

@@ -15,7 +15,7 @@ export type ThemeProviderStateType = {
   setTheme: (theme: Theme) => void;
 };
 
-export type AuthContextType = {
+export type AuthContextProviderType = {
   isLoading: boolean;
   setAuthData: (authData: AuthResponse | null) => void;
   getAuthData: AuthResponse | null;
@@ -139,6 +139,15 @@ export type QuizConfigSelectionType = {
   control: any;
 };
 
+export type QuizConfigDisplayProviderType = {
+  selectedConfiguration: number;
+  setselectedConfiguration: (selectedConfig: number) => void;
+
+  configQueryData: Record<string, string>;
+  setconfigQueryData: (data: Record<string, string>) => void;
+  clearConfigQueryData: () => void;
+};
+
 export type QuizConfigSelectionProviderType = {
   selectedDifficulty: string;
   selectedLevel: string;
@@ -167,9 +176,17 @@ export type QuizConfigDataType = {
 };
 
 export type ConfigItemType = {
+  itemKey?: number;
   name: string;
   type: QuizConfigType;
   description?: string;
+};
+
+export type ConfigItemDialogType = {
+  type: QuizConfigType;
+  itemKey?: number;
+  name: string;
+  setDialogState: (configItemEditDialogOpen: boolean) => void;
 };
 
 export type QuizNCourseDialogType = {
