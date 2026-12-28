@@ -176,7 +176,7 @@ export type QuizConfigDataType = {
 };
 
 export type ConfigItemType = {
-  itemKey?: number;
+  itemKey: number;
   name: string;
   type: QuizConfigType;
   description?: string;
@@ -184,7 +184,7 @@ export type ConfigItemType = {
 
 export type ConfigItemDialogType = {
   type: QuizConfigType;
-  itemKey?: number;
+  itemKey: number;
   name: string;
   setDialogState: (configItemEditDialogOpen: boolean) => void;
 };

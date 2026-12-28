@@ -3,7 +3,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
@@ -51,7 +50,7 @@ export const SendEmailDialog = () => {
               <DialogDescription>Send a message through mail to user</DialogDescription>
             </DialogHeader>
 
-            <ScrollArea className="max-h-[80vh]">
+            <div className="-mx-4 no-scrollbar max-h-[70vh] overflow-y-auto px-4">
               <FieldGroup className="gap-2!">
                 <Field>
                   <Label htmlFor="title" className="after:content-['_*'] after:text-destructive after:font-bold">
@@ -69,7 +68,7 @@ export const SendEmailDialog = () => {
                   {errors && <p className="text-[12px] font-medium text-destructive">{errors.message?.message}</p>}
                 </Field>
               </FieldGroup>
-            </ScrollArea>
+            </div>
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="send-email-form" className="px-6 h-10 min-w-50">

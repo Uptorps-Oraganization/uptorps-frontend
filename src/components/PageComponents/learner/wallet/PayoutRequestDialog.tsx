@@ -3,7 +3,6 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { useLearnerWalletStore } from "@/statemanagers/learnerpagestore/LearnerWalletStore";
 import { payoutSchema, type PayoutRequestType } from "@/typesnschemas/schemas/PayoutSchema";
@@ -52,7 +51,7 @@ export const PayoutRequestDialog = () => {
               <DialogDescription>Request a payout based on your account balance</DialogDescription>
             </DialogHeader>
 
-            <ScrollArea className="max-h-[80vh]">
+            <div className="-mx-4 no-scrollbar max-h-[70vh] overflow-y-auto px-4">
               <FieldGroup className="gap-2!">
                 <Field>
                   <Label htmlFor="amount" className="after:content-['_*'] after:text-destructive after:font-bold">
@@ -64,7 +63,7 @@ export const PayoutRequestDialog = () => {
 
                 <PayoutRequestMethodSelection control={control} />
               </FieldGroup>
-            </ScrollArea>
+            </div>
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="payout-request-form" className="px-6 h-10 min-w-50">

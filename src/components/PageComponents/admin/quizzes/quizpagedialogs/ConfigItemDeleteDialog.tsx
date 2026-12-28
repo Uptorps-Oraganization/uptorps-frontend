@@ -39,13 +39,11 @@ export const ConfigItemDeleteDialog = (props: ConfigItemDialogType) => {
 
     if (props.type === "level") {
       const itemData = { difficulty, level: props.name };
-
       deleteLevel(itemData, options);
     }
 
     if (props.type === "programme") {
       const itemData = { difficulty, level, programme: props.name };
-      
       deleteProgramme(itemData, options);
     }
 

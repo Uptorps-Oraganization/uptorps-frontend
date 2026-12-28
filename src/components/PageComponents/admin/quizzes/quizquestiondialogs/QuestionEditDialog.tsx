@@ -2,7 +2,6 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
@@ -55,7 +54,7 @@ export const QuestionEditDialog = () => {
               <DialogDescription>Make changes to question</DialogDescription>
             </DialogHeader>
 
-            <ScrollArea className="max-h-[80vh]">
+            <div className="-mx-4 no-scrollbar max-h-[70vh] overflow-y-auto px-4">
               <FieldGroup className="gap-2!">
                 <Field>
                   <Label htmlFor="question" className="after:content-['_*'] after:text-destructive after:font-bold">
@@ -67,7 +66,7 @@ export const QuestionEditDialog = () => {
 
                 <QuestionTypeSelection label={"Question Type"} name={"question_type"} control={control} />
               </FieldGroup>
-            </ScrollArea>
+            </div>
 
             <DialogFooter className="justify-center!">
               <Button type="submit" form="question-edit-form" className="px-6 h-10 min-w-50">
