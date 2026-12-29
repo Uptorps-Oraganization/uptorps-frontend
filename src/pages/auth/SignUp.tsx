@@ -1,5 +1,5 @@
 import { AuthInterceptorProvider } from "@/api/AuthInterceptorProvider";
-import { signUpUser } from "@/api/requests/authqueries";
+import { useSignUpUser } from "@/api/requests/authqueries";
 import { AccountSelect } from "@/components/PageComponents/auth/AccountSelect";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
@@ -10,7 +10,6 @@ import { signUpDataSchema, type SignUpDataType } from "@/typesnschemas/schemas/A
 import { ChevronsLeftRightEllipsisIcon, MailIcon, UserIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MailWarning, UserPlus } from "lucide-react";
-import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { useNavigate } from "react-router";
@@ -18,7 +17,8 @@ import { toast } from "sonner";
 
 export const SignUp = () => {
   const navigate = useNavigate();
-  const [signUpIsLoading, setsignUpIsLoading] = useState(false);
+
+  const { mutate: signUpUser, isPending } = useSignUpUser();
 
   const {
     register,
@@ -34,28 +34,26 @@ export const SignUp = () => {
   });
 
   const handleSignUpSubmit: SubmitHandler<SignUpDataType> = async (data) => {
-    setsignUpIsLoading(true);
+    signUpUser(data, {
+      onSuccess: (response) => {
+        if (response.success || response.message?.code === "email_verification_required") {
+          showToast(true, data.email);
+        }
+      },
+      onError: (error: any) => {
+        (["username", "email"] as const).forEach((field) => {
+          const message = error.response.data?.[field]?.[0];
+          if (message) setError(field, { type: "server", message }, { shouldFocus: true });
+        });
 
-    const signUpUserResponse = await signUpUser(data);
-
-    if (signUpUserResponse.success || signUpUserResponse.message?.code === "email_verification_required") {
-      setsignUpIsLoading(false);
-      showToast(true, data.email);
-    } else {
-      setsignUpIsLoading(false);
-
-      (["username", "email"] as const).forEach((field) => {
-        const message = signUpUserResponse.message?.[field]?.[0];
-        if (message) setError(field, { type: "server", message }, { shouldFocus: true });
-      });
-
-      showToast(false);
-    }
+        showToast(false);
+      },
+    });
   };
 
   const showToast = (state: boolean, email?: string) => {
     if (state) {
-      return toast.message("Email Verification Required.", {
+      return toast.message("Email verification required.", {
         icon: <MailWarning className="size-4 mr-1" />,
         onAutoClose: () => {
           const encodedEmailAddress = encodeURIComponent(email as string);
@@ -65,7 +63,7 @@ export const SignUp = () => {
       });
     }
 
-    return toast.error("Account Creation Unsuccessful", {
+    return toast.error("Account creation unsuccessful", {
       className: "text-destructive!",
       duration: 2000,
     });
@@ -122,8 +120,8 @@ export const SignUp = () => {
               errors={errors}
             />
 
-            <Button type="submit" className="w-70 md:w-80 h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={signUpIsLoading && true}>
-              {signUpIsLoading ? <SpinnerWheel /> : <UserPlus />}
+            <Button type="submit" className="w-70 md:w-80 h-10 mt-4 text-sm bg-green-600 text-primary-foreground hover:text-secondary" disabled={isPending && true}>
+              {isPending ? <SpinnerWheel /> : <UserPlus />}
               Create Account
             </Button>
           </form>

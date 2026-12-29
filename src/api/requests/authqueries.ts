@@ -26,14 +26,13 @@ export const useSignInUser = () => {
   });
 };
 
-export const signUpUser = async (data: SignUpDataType) => {
-  try {
-    const response = await api.post("/accounts/register/", data);
-    return { success: true, message: response.data?.message };
-  } catch (error: any) {
-    const errorMessage = error.response?.data;
-    return { success: false, message: errorMessage };
-  }
+export const useSignUpUser = () => {
+  return useMutation({
+    mutationFn: async (data: SignUpDataType) => {
+      const response = await api.post("/accounts/register/", data);
+      return { success: true, message: response.data?.message };
+    },
+  });
 };
 
 export const useResendEmailVerificationLink = () => {
@@ -45,14 +44,13 @@ export const useResendEmailVerificationLink = () => {
   });
 };
 
-export const verifyUserEmail = async (token: string) => {
-  try {
-    const response = await api.post("/accounts/verify-email/", { token });
-    return { success: true, message: response.data };
-  } catch (error: any) {
-    const errorMessage = error.response?.data?.detail;
-    return { success: false, message: errorMessage };
-  }
+export const useVerifyUserEmail = () => {
+  return useMutation({
+    mutationFn: async (token: string) => {
+      const { data } = await api.post("/accounts/verify-email/", { token });
+      return data;
+    },
+  });
 };
 
 export const usePasswordResetRequest = () => {

@@ -1,8 +1,8 @@
-import { verifyUserEmail } from "@/api/requests/authqueries";
+import { useVerifyUserEmail } from "@/api/requests/authqueries";
 import { Button } from "@/components/ui/button";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { CheckmarkCircle01Icon, type CheckmarkCircle01IconHandle } from "@animateicons/react/huge";
-import { CircleXIcon } from "@animateicons/react/lucide";
+import { CircleXIcon, type CircleXIconHandle } from "@animateicons/react/lucide";
 import { Link, SquareArrowUpRight } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
@@ -13,10 +13,11 @@ export const EmailVerificationConfirm = () => {
 
   const navigate = useNavigate();
 
-  const [verificationCheckLoading, setVerificationCheckLoading] = useState(true);
+  const { mutate: verifyUserEmail, isPending } = useVerifyUserEmail();
+
   const [verificationStatus, setVericationStatus] = useState<"verified" | "expired" | null>(null);
 
-  const checkmarkRef = useRef<CheckmarkCircle01IconHandle>(null);
+  const checkmarkRef = useRef<CheckmarkCircle01IconHandle | CircleXIconHandle>(null);
 
   useEffect(() => {
     if (!token) {
@@ -25,30 +26,29 @@ export const EmailVerificationConfirm = () => {
     }
 
     const confirmVerification = async () => {
-      const emailverificationRequest = await verifyUserEmail(token as string);
-
-      if (emailverificationRequest.success) {
-        setVerificationCheckLoading(false);
-        setVericationStatus("verified");
-      } else {
-        setVerificationCheckLoading(false);
-        setVericationStatus("expired");
-      }
+      verifyUserEmail(token, {
+        onSuccess: () => {
+          setVericationStatus("verified");
+        },
+        onError: () => {
+          setVericationStatus("expired");
+        },
+      });
     };
 
     confirmVerification();
   }, [token]);
 
   useEffect(() => {
-    if (!verificationCheckLoading && checkmarkRef.current) {
+    if (!isPending && checkmarkRef.current) {
       checkmarkRef.current?.startAnimation();
     }
-  }, [verificationCheckLoading]);
+  }, [isPending]);
 
   return (
     <>
       <div className="flex flex-col justify-center items-center text-primary text-pretty">
-        {verificationCheckLoading && (
+        {isPending && (
           <>
             <section className="py-4">
               <SpinnerWheel className="size-6 md:size-8 lg:size-10" />
