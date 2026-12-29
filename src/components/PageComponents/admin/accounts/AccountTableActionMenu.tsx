@@ -1,62 +1,26 @@
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { useIconHover } from "@animateicons/react";
-import { ActivityIcon } from "@animateicons/react/huge";
-import { BanIcon, EllipsisIcon, Trash2Icon } from "@animateicons/react/lucide";
+import { ArrowUpRight } from "@animateicons/react/lucide";
+import { useState } from "react";
 import { useNavigate } from "react-router";
-
-const trig = [
-  { icon: "activity", trigger: "hover" },
-  { icon: "configure", trigger: "hover" },
-  { icon: "trashIco", trigger: "hover" },
-] as const;
+import { DeleteAccountDialog } from "./accountdialogs/DeleteAccountDialog";
+import { SuspendAccountDialog } from "./accountdialogs/SuspendAccountDialog";
 
 export const AccountTableActionMenu = () => {
   const navigate = useNavigate();
-  const {
-    icon: { activity, configure, trashIco },
-    trigger,
-  } = useIconHover({ trigger: trig });
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
 
-  const { setSuspendAccountOpen, setDeleteAccoutOpen } = useAccountStore();
+  const [suspendAccountOpen, setSuspendAccountOpen] = useState(false);
+  const [deleteAccoutOpen, setDeleteAccoutOpen] = useState(false);
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger
-        render={
-          <Button size="icon" variant="outline">
-            <EllipsisIcon />
-          </Button>
-        }
-      />
-      <DropdownMenuContent className="w-fit">
-        <DropdownMenuGroup>
-          <DropdownMenuLabel>Account Action</DropdownMenuLabel>
+    <>
+      <Button onClick={() => navigate("/adminpage/extras/activity/ebd55528-7467-4cc7-815b-7de54c9cf1ff")} size="icon" variant="outline" {...triggerProps}>
+        <ArrowUpRight className="size-4!" ref={ref} />
+      </Button>
 
-          <DropdownMenuItem onClick={() => navigate("/adminpage/extras/activity/ebd55528-7467-4cc7-815b-7de54c9cf1ff")} {...trigger}>
-            <ActivityIcon className="size-4!" {...activity} /> Account Activity
-          </DropdownMenuItem>
-        </DropdownMenuGroup>
-
-        <DropdownMenuSeparator />
-
-        <DropdownMenuItem onClick={setSuspendAccountOpen} className="text-amber-300" {...trigger}>
-          <BanIcon className="size-4!" {...configure} /> Suspend Account
-        </DropdownMenuItem>
-
-        <DropdownMenuItem onClick={setDeleteAccoutOpen} variant="destructive" {...trigger}>
-          <Trash2Icon {...trashIco} /> Delete Account
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+      {suspendAccountOpen && <SuspendAccountDialog setState={setSuspendAccountOpen} />}
+      {deleteAccoutOpen && <DeleteAccountDialog setState={setDeleteAccoutOpen} />}
+    </>
   );
 };

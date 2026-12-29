@@ -6,14 +6,17 @@ import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/Re
 import { UserProfileImg } from "@/components/PageComponents/sharedcomponents/UserProfileImg";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { Button } from "@/components/ui/button";
-import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { SendIcon } from "@animateicons/react/huge";
 import { BanIcon, BrainIcon, CircleDotIcon, GraduationCapIcon, Trash2Icon, UserGroupIcon } from "@animateicons/react/lucide";
+import { useState } from "react";
 import { useParams } from "react-router";
 
 export const UserAccountActivity = () => {
   const { userID } = useParams();
-  const { sendEmailOpen, setSendEmailOpen, suspendAccountOpen, setSuspendAccountOpen, deleteAccoutOpen, setDeleteAccoutOpen } = useAccountStore();
+
+  const [sendEmailOpen, setSendEmailOpen] = useState(false);
+  const [suspendAccountOpen, setSuspendAccountOpen] = useState(false);
+  const [deleteAccoutOpen, setDeleteAccoutOpen] = useState(false);
 
   return (
     <>
@@ -40,17 +43,17 @@ export const UserAccountActivity = () => {
             </section>
 
             <section className="flex flex-col md:flex-row gap-2 pt-3">
-              <Button onClick={setSendEmailOpen} variant="outline">
+              <Button onClick={() => setSendEmailOpen(true)} variant="outline">
                 <SendIcon />
                 Send Email
               </Button>
 
-              <Button onClick={setSuspendAccountOpen} className="text-amber-500" variant="outline">
+              <Button onClick={() => setSuspendAccountOpen(true)} className="text-amber-500" variant="outline">
                 <BanIcon />
                 Suspend Account
               </Button>
 
-              <Button onClick={setDeleteAccoutOpen} className="text-destructive" variant="outline">
+              <Button onClick={() => setDeleteAccoutOpen(true)} className="text-destructive" variant="outline">
                 <Trash2Icon />
                 Delete Account
               </Button>
@@ -87,9 +90,9 @@ export const UserAccountActivity = () => {
         </section>
       </div>
 
-      {sendEmailOpen && <SendEmailDialog />}
-      {suspendAccountOpen && <SuspendAccountDialog />}
-      {deleteAccoutOpen && <DeleteAccountDialog />}
+      {sendEmailOpen && <SendEmailDialog setState={setSendEmailOpen} />}
+      {suspendAccountOpen && <SuspendAccountDialog setState={setSuspendAccountOpen} />}
+      {deleteAccoutOpen && <DeleteAccountDialog setState={setDeleteAccoutOpen} />}
     </>
   );
 };

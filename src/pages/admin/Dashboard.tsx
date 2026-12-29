@@ -1,34 +1,47 @@
+import { useGetUsersStats } from "@/api/requests/authqueries";
 import { ActiveAccountStatCard } from "@/components/PageComponents/admin/dashboard/ActiveAccountStatCard";
 import { RevenueChartCard } from "@/components/PageComponents/admin/dashboard/RevenueChartCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
-import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
+import { UserStatCard, UserStatCardSkeleton } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { BanknoteArrowDownIcon, CircleUserRoundIcon, DollarSignIcon, SquareUserRoundIcon, UsersIcon } from "@animateicons/react/lucide";
 
 export const AdminDashboard = () => {
+  const { data, isLoading } = useGetUsersStats();
+
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
         <section className="px-2 md:px-4">
           <p className="font-semibold">Account Statistics</p>
 
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <UserStatCard title={"Total Users"} figure={10345} trendicon={UsersIcon} overallcomment={"Total for the last 6 months: 3,345 (3k)"} />
+          {isLoading && (
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <UserStatCardSkeleton key={index} />
+              ))}
+            </div>
+          )}
 
-            <UserStatCard title={"Total Learners"} figure={10000} trendicon={CircleUserRoundIcon} overallcomment={"Learners for the last 6 months: 1,453"} />
+          {data && (
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
+              <UserStatCard title={"Total Accounts"} figure={data.stats["total_users"]} trendicon={UsersIcon} />
 
-            <UserStatCard title={"Total Tutors"} figure={345} trendicon={SquareUserRoundIcon} overallcomment={"Tutors for the last 6 months: 45"} />
-          </div>
+              <UserStatCard title={"Total Students"} figure={data.stats["total_students"]} trendicon={CircleUserRoundIcon} />
+
+              <UserStatCard title={"Total Teachers"} figure={data.stats["total_teachers"]} trendicon={SquareUserRoundIcon} />
+            </div>
+          )}
         </section>
 
         <section className="px-2 md:px-4">
           <p className="font-semibold">Revenue Statistics</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={DollarSignIcon} overallcomment={"All time revenue generated"} />
+            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={DollarSignIcon} />
 
-            <RevenueStatCard title={"Recent Revenue"} amount={20265} trendicon={DollarSignIcon} overallcomment={"Revenue for the last 6 months"} />
+            <RevenueStatCard title={"Recent Revenue"} amount={20265} trendicon={DollarSignIcon} />
 
-            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={BanknoteArrowDownIcon} overallcomment={"All time successful payouts"} />
+            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={BanknoteArrowDownIcon} />
           </div>
         </section>
 

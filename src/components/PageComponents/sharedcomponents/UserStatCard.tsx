@@ -1,13 +1,8 @@
 import { Badge } from "@/components/ui/badge";
-import { Card, CardAction, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Skeleton } from "@/components/ui/skeleton";
 import { formatFigureAsRaw } from "@/lib/utils";
-
-export type StatType = {
-  title: string;
-  figure: number;
-  trendicon?: any;
-  overallcomment?: string;
-};
+import type { StatType } from "@/typesnschemas/types/DataTypes";
 
 export const UserStatCard = (props: StatType) => {
   const FieldIcon = props.trendicon;
@@ -17,19 +12,33 @@ export const UserStatCard = (props: StatType) => {
       <Card>
         <CardHeader>
           <CardDescription>{props.title}</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums">{formatFigureAsRaw(props.figure)}</CardTitle>
+          <CardTitle className="text-2xl font-semibold tabular-nums">{formatFigureAsRaw(props.figure as number)}</CardTitle>
           <CardAction>
             <Badge variant="secondary" className="font-semibold py-3">
               <FieldIcon className="size-4" />
             </Badge>
           </CardAction>
         </CardHeader>
+      </Card>
+    </>
+  );
+};
 
-        {props.overallcomment && (
-          <CardFooter className="flex-col items-start gap-1.5 text-sm">
-            <div className="text-green-600">{props.overallcomment}</div>
-          </CardFooter>
-        )}
+export const UserStatCardSkeleton = () => {
+  return (
+    <>
+      <Card className="w-full max-w-xs">
+        <CardHeader>
+          <CardDescription>
+            <Skeleton className="h-4 w-2/3" />
+          </CardDescription>
+          <CardTitle className="text-2xl font-semibold tabular-nums">
+            <Skeleton className="h-8 w-2/3" />
+          </CardTitle>
+          <CardAction>
+            <Skeleton className="h-8 w-8" />
+          </CardAction>
+        </CardHeader>
       </Card>
     </>
   );

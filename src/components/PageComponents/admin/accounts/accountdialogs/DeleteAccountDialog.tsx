@@ -1,14 +1,11 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { XIcon } from "@animateicons/react/lucide";
 
 import { useState } from "react";
 
-export const DeleteAccountDialog = () => {
-  const { setDeleteAccoutOpen } = useAccountStore();
-
+export const DeleteAccountDialog = ({ setState }: { setState: (state: boolean) => void }) => {
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const handleAccountDeletion = () => {
@@ -25,7 +22,7 @@ export const DeleteAccountDialog = () => {
     <>
       <Dialog open>
         <DialogContent className="max-w-110!" showCloseButton={false}>
-          <Button onClick={setDeleteAccoutOpen} className="absolute top-1 right-1" variant="ghost">
+          <Button onClick={() => setState(false)} className="absolute top-1 right-1" variant="ghost">
             <XIcon />
           </Button>
 
@@ -39,7 +36,7 @@ export const DeleteAccountDialog = () => {
           </div>
 
           <DialogFooter>
-            <Button onClick={setDeleteAccoutOpen} variant="outline">
+            <Button onClick={() => setState(false)} variant="outline">
               Cancel
             </Button>
 

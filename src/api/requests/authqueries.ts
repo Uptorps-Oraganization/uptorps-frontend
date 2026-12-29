@@ -3,7 +3,8 @@ import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "../mainapisetup";
 
-export const CURRENT_USER_QUERY_KEY = ["currentuser"] as const;
+export const CURRENT_USER_QUERY_KEY = ["current_user"] as const;
+export const USERS_STATS = ["users_stats"] as const;
 
 export const useAuthRefreshQuery = () =>
   useQuery({
@@ -79,3 +80,15 @@ export const useLogOutUser = () => {
     },
   });
 };
+
+export const useGetUsersStats = () =>
+  useQuery({
+    queryKey: USERS_STATS,
+    queryFn: async () => {
+      const { data } = await api.get("/accounts/stats/users/");
+      return data;
+    },
+    retry: false,
+    staleTime: Infinity,
+    refetchOnWindowFocus: true,
+  });

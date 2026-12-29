@@ -92,6 +92,13 @@ export type PageAccountHeaderType = {
   notificationToggle?: (state: boolean) => void;
 };
 
+export type StatType = {
+  title: string;
+  figure?: number;
+  amount?: number;
+  trendicon?: any;
+};
+
 export type UserDetailTableRowType = {
   username: string;
   email: string;

@@ -1,13 +1,10 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
 
-export const SuspendAccountDialog = () => {
-  const { setSuspendAccountOpen } = useAccountStore();
-
+export const SuspendAccountDialog = ({ setState }: { setState: (state: boolean) => void }) => {
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const handleAccountSuspension = () => {
@@ -24,7 +21,7 @@ export const SuspendAccountDialog = () => {
     <>
       <Dialog open>
         <DialogContent className="max-w-110!" showCloseButton={false}>
-          <Button onClick={setSuspendAccountOpen} className="absolute top-1 right-1" variant="ghost">
+          <Button onClick={() => setState(false)} className="absolute top-1 right-1" variant="ghost">
             <XIcon />
           </Button>
 
@@ -38,7 +35,7 @@ export const SuspendAccountDialog = () => {
           </div>
 
           <DialogFooter>
-            <Button onClick={setSuspendAccountOpen} variant="outline">
+            <Button onClick={() => setState(false)} variant="outline">
               Cancel
             </Button>
 

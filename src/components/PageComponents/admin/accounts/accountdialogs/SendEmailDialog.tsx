@@ -5,7 +5,6 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
-import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 import { sendEmailSchema, type SendEmailType } from "@/typesnschemas/schemas/EmailSchema";
 
 import { XIcon } from "@animateicons/react/lucide";
@@ -13,9 +12,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 
-export const SendEmailDialog = () => {
-  const { setSendEmailOpen } = useAccountStore();
-
+export const SendEmailDialog = ({ setState }: { setState: (state: boolean) => void }) => {
   const [submitLoading, setSubmitLoading] = useState(false);
 
   const {
@@ -41,7 +38,7 @@ export const SendEmailDialog = () => {
       <Dialog open>
         <form id="send-email-form" onSubmit={handleSubmit(handleQuestionCreation)}>
           <DialogContent className="max-w-110!" showCloseButton={false}>
-            <Button onClick={setSendEmailOpen} className="absolute top-1 right-1" variant="ghost">
+            <Button onClick={() => setState(false)} className="absolute top-1 right-1" variant="ghost">
               <XIcon />
             </Button>
 

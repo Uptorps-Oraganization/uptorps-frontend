@@ -1,20 +1,10 @@
-import { DeleteAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/DeleteAccountDialog";
-import { SuspendAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/SuspendAccountDialog";
 import { AccountDisplayCard } from "@/components/PageComponents/admin/accounts/AccountDisplayCard";
 import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { Separator } from "@/components/ui/separator";
-import { useAccountStore } from "@/statemanagers/adminpagestore/AccountStore";
 
 import { CircleUserRoundIcon, SquareUserRoundIcon, UserCheckIcon, UserLock, UserMinusIcon, UsersIcon } from "@animateicons/react/lucide";
-import { useEffect } from "react";
 
 export const AdminUserAccounts = () => {
-  const { suspendAccountOpen, deleteAccoutOpen, resetAccountStoreState } = useAccountStore();
-
-  useEffect(() => {
-    return () => resetAccountStoreState();
-  }, [resetAccountStoreState]);
-
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
@@ -48,9 +38,6 @@ export const AdminUserAccounts = () => {
           </div>
         </section>
       </div>
-
-      {suspendAccountOpen && <SuspendAccountDialog />}
-      {deleteAccoutOpen && <DeleteAccountDialog />}
     </>
   );
 };
