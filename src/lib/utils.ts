@@ -5,8 +5,8 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
-export const formatFigureAsRaw = (amount: number) => {
-  const outputfigure = amount.toLocaleString("en-US");
+export const formatFigureAsRaw = (figure: number) => {
+  const outputfigure = figure.toLocaleString("en-US");
   return outputfigure;
 };
 

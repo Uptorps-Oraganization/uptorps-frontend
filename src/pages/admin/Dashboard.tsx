@@ -2,8 +2,8 @@ import { useGetUsersStats } from "@/api/requests/authqueries";
 import { ActiveAccountStatCard } from "@/components/PageComponents/admin/dashboard/ActiveAccountStatCard";
 import { RevenueChartCard } from "@/components/PageComponents/admin/dashboard/RevenueChartCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
+import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/StatsCardSkeleton";
-import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { BanknoteArrowDownIcon, CircleUserRoundIcon, DollarSignIcon, SquareUserRoundIcon, UsersIcon } from "@animateicons/react/lucide";
 
 export const AdminDashboard = () => {
@@ -25,11 +25,11 @@ export const AdminDashboard = () => {
 
           {data && (
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-              <UserStatCard title={"Total Accounts"} figure={data.stats["total_users"]} trendicon={UsersIcon} />
+              <StatsCard title={"Total Accounts"} figure={data.stats["total_users"]} trendicon={UsersIcon} />
 
-              <UserStatCard title={"Total Students"} figure={data.stats["total_students"]} trendicon={CircleUserRoundIcon} />
+              <StatsCard title={"Total Students"} figure={data.stats["total_students"]} trendicon={CircleUserRoundIcon} />
 
-              <UserStatCard title={"Total Teachers"} figure={data.stats["total_teachers"]} trendicon={SquareUserRoundIcon} />
+              <StatsCard title={"Total Teachers"} figure={data.stats["total_teachers"]} trendicon={SquareUserRoundIcon} />
             </div>
           )}
         </section>

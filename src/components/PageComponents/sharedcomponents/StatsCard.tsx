@@ -3,7 +3,7 @@ import { Card, CardAction, CardDescription, CardHeader, CardTitle } from "@/comp
 import { formatFigureAsRaw } from "@/lib/utils";
 import type { StatType } from "@/typesnschemas/types/DataTypes";
 
-export const UserStatCard = (props: StatType) => {
+export const StatsCard = (props: StatType) => {
   const FieldIcon = props.trendicon;
 
   return (
@@ -11,7 +11,8 @@ export const UserStatCard = (props: StatType) => {
       <Card>
         <CardHeader>
           <CardDescription>{props.title}</CardDescription>
-          <CardTitle className="text-2xl font-semibold tabular-nums">{formatFigureAsRaw(props.figure as number)}</CardTitle>
+          <CardTitle className="text-3xl font-semibold tabular-nums">{formatFigureAsRaw(props.figure as number)}</CardTitle>
+
           <CardAction>
             <Badge variant="secondary" className="font-semibold py-3">
               <FieldIcon className="size-4" />

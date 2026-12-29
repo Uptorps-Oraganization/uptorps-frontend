@@ -2,7 +2,7 @@ import { AvailableQuizzesPanel } from "@/components/PageComponents/learner/quizz
 import { RandomQuizDialog } from "@/components/PageComponents/learner/quizzes/dialogs/RandomQuizDialog";
 import { PendingQuizzesContainer } from "@/components/PageComponents/learner/quizzes/PendingQuizzesContainer";
 import { QuizzesResultDisplayCard } from "@/components/PageComponents/learner/quizzes/quizresultdisplaytable/QuizzesResultDisplayCard";
-import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
+import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { Button } from "@/components/ui/button";
 import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
 import { useIconHover } from "@animateicons/react";
@@ -26,9 +26,9 @@ export const LearnerQuizzes = () => {
           <p className="font-semibold">Quiz Statistcs</p>
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
+            <StatsCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
 
-            <UserStatCard title={"Pending Quizzes"} figure={3} trendicon={BrainIcon} />
+            <StatsCard title={"Pending Quizzes"} figure={3} trendicon={BrainIcon} />
           </div>
         </section>
 

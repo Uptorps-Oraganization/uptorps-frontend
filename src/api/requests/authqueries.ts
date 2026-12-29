@@ -1,3 +1,4 @@
+import { useAuthState } from "@/contextproviders/AuthContextProvider";
 import type { SignInDataType, SignUpDataType } from "@/typesnschemas/schemas/AuthSchemas";
 import type { AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -11,12 +12,26 @@ export const useAuthRefreshQuery = () =>
     queryKey: CURRENT_USER_QUERY_KEY,
     queryFn: async () => {
       const { data } = await api.post("/accounts/refresh/");
+      return { user: data.user, accessToken: data.access };
+    },
+    retry: false,
+    staleTime: Infinity,
+  });
+
+export const useGetUsersStats = () => {
+  const { getAuthData } = useAuthState();
+
+  return useQuery({
+    queryKey: USERS_STATS,
+    queryFn: async () => {
+      const { data } = await api.get("/accounts/stats/users/");
       return data;
     },
     retry: false,
     staleTime: Infinity,
-    refetchOnWindowFocus: false,
+    enabled: Boolean(getAuthData?.accessToken),
   });
+};
 
 export const useSignInUser = () => {
   return useMutation({
@@ -80,15 +95,3 @@ export const useLogOutUser = () => {
     },
   });
 };
-
-export const useGetUsersStats = () =>
-  useQuery({
-    queryKey: USERS_STATS,
-    queryFn: async () => {
-      const { data } = await api.get("/accounts/stats/users/");
-      return data;
-    },
-    retry: false,
-    staleTime: Infinity,
-    refetchOnWindowFocus: true,
-  });

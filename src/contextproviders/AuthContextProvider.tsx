@@ -17,8 +17,8 @@ export const AuthContextProvider = ({ children }: { children: ReactNode }) => {
 
   useEffect(() => {
     if (isSuccess && data) {
-      setAuthData({ user: data.user, accessToken: data.access });
-      setAccessToken(data.access);
+      setAuthData(data);
+      setAccessToken(data.accessToken);
     }
   }, [isSuccess]);
 

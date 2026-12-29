@@ -3,7 +3,7 @@ import { RecentActivityCard } from "@/components/PageComponents/learner/dashboar
 import { ReferralNetworkCard } from "@/components/PageComponents/learner/dashboard/ReferralNetworkCard";
 import { PendingQuizCard } from "@/components/PageComponents/learner/quizzes/PendingQuizCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
-import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
+import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { pendingQuizzes } from "@/lib/data";
@@ -41,11 +41,11 @@ export const LearnerDashboard = () => {
           <Separator className="h-10" orientation="horizontal" />
 
           <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
-            <UserStatCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
+            <StatsCard title={"Completed Quizzes"} figure={15} trendicon={BrainIcon} />
 
-            <UserStatCard title={"Enrolled Courses"} figure={10} trendicon={GraduationCapIcon} />
+            <StatsCard title={"Enrolled Courses"} figure={10} trendicon={GraduationCapIcon} />
 
-            <UserStatCard title={"Referrals Count"} figure={35} trendicon={UserGroupIcon} />
+            <StatsCard title={"Referrals Count"} figure={35} trendicon={UserGroupIcon} />
           </div>
         </section>
 

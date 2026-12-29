@@ -2,6 +2,7 @@ import { useLogOutUser } from "@/api/requests/authqueries";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { useAuthState } from "@/contextproviders/AuthContextProvider";
+import { queryClient } from "@/contextproviders/QueryProvider";
 import { useIconHover } from "@animateicons/react";
 import { LogOut } from "@animateicons/react/lucide";
 import { useNavigate } from "react-router";
@@ -17,9 +18,14 @@ export const SidebarLogOutButton = () => {
 
   const logOutAdmin = () => {
     logoutUser(undefined, {
-      onSuccess: () => {
-        showToast(true);
+      onSuccess: async () => {
+        await queryClient.cancelQueries();
+
         setAuthData(null);
+
+        queryClient.clear();
+
+        showToast(true);
       },
       onError: () => {
         showToast(false);

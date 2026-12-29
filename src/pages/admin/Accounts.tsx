@@ -1,7 +1,8 @@
 import { useGetUsersStats } from "@/api/requests/authqueries";
 import { AccountDisplayCard } from "@/components/PageComponents/admin/accounts/AccountDisplayCard";
+import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/StatsCardSkeleton";
-import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
+
 import { Separator } from "@/components/ui/separator";
 
 import { CircleUserRoundIcon, SquareUserRoundIcon, UserCheckIcon, UserLock, UserMinusIcon, UsersIcon } from "@animateicons/react/lucide";
@@ -25,11 +26,11 @@ export const AdminUserAccounts = () => {
 
           {data && (
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-              <UserStatCard title={"Total Accounts"} figure={data.stats["total_users"]} trendicon={UsersIcon} />
+              <StatsCard title={"Total Accounts"} figure={data.stats["total_users"]} trendicon={UsersIcon} />
 
-              <UserStatCard title={"Total Students"} figure={data.stats["total_students"]} trendicon={CircleUserRoundIcon} />
+              <StatsCard title={"Total Students"} figure={data.stats["total_students"]} trendicon={CircleUserRoundIcon} />
 
-              <UserStatCard title={"Total Teachers"} figure={data.stats["total_teachers"]} trendicon={SquareUserRoundIcon} />
+              <StatsCard title={"Total Teachers"} figure={data.stats["total_teachers"]} trendicon={SquareUserRoundIcon} />
             </div>
           )}
 
@@ -45,11 +46,11 @@ export const AdminUserAccounts = () => {
 
           {data && (
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4">
-              <UserStatCard title={"Premium Accounts"} figure={data.stats["premium_accounts"]} trendicon={UserCheckIcon} />
+              <StatsCard title={"Premium Accounts"} figure={data.stats["premium_accounts"]} trendicon={UserCheckIcon} />
 
-              <UserStatCard title={"Free Accounts"} figure={data.stats["free_accounts"]} trendicon={UserLock} />
+              <StatsCard title={"Free Accounts"} figure={data.stats["free_accounts"]} trendicon={UserLock} />
 
-              <UserStatCard title={"Suspended Accounts"} figure={data.stats["suspended_accounts"]} trendicon={UserMinusIcon} />
+              <StatsCard title={"Suspended Accounts"} figure={data.stats["suspended_accounts"]} trendicon={UserMinusIcon} />
             </div>
           )}
         </section>

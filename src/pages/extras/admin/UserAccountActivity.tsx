@@ -3,8 +3,8 @@ import { SendEmailDialog } from "@/components/PageComponents/admin/accounts/acco
 import { SuspendAccountDialog } from "@/components/PageComponents/admin/accounts/accountdialogs/SuspendAccountDialog";
 import { AccountTransactionDisplayCard } from "@/components/PageComponents/extras/admin/usertransactiontable/AccountTransactionDisplayCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
+import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { UserProfileImg } from "@/components/PageComponents/sharedcomponents/UserProfileImg";
-import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { Button } from "@/components/ui/button";
 import { SendIcon } from "@animateicons/react/huge";
 import { BanIcon, BrainIcon, CircleDotIcon, GraduationCapIcon, Trash2Icon, UserGroupIcon } from "@animateicons/react/lucide";
@@ -65,9 +65,9 @@ export const UserAccountActivity = () => {
           <p className="font-semibold">Activity Summary</p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
-            <UserStatCard title={"Quizzes Completed"} figure={23} trendicon={BrainIcon} />
-            <UserStatCard title={"Courses Completed"} figure={10} trendicon={GraduationCapIcon} />
-            <UserStatCard title={"Referrals Achieved"} figure={22} trendicon={UserGroupIcon} />
+            <StatsCard title={"Quizzes Completed"} figure={23} trendicon={BrainIcon} />
+            <StatsCard title={"Courses Completed"} figure={10} trendicon={GraduationCapIcon} />
+            <StatsCard title={"Referrals Achieved"} figure={22} trendicon={UserGroupIcon} />
           </div>
         </section>
 
