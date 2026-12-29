@@ -2,7 +2,8 @@ import { useGetUsersStats } from "@/api/requests/authqueries";
 import { ActiveAccountStatCard } from "@/components/PageComponents/admin/dashboard/ActiveAccountStatCard";
 import { RevenueChartCard } from "@/components/PageComponents/admin/dashboard/RevenueChartCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
-import { UserStatCard, UserStatCardSkeleton } from "@/components/PageComponents/sharedcomponents/UserStatCard";
+import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/StatsCardSkeleton";
+import { UserStatCard } from "@/components/PageComponents/sharedcomponents/UserStatCard";
 import { BanknoteArrowDownIcon, CircleUserRoundIcon, DollarSignIcon, SquareUserRoundIcon, UsersIcon } from "@animateicons/react/lucide";
 
 export const AdminDashboard = () => {
@@ -17,7 +18,7 @@ export const AdminDashboard = () => {
           {isLoading && (
             <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
               {Array.from({ length: 3 }).map((_, index) => (
-                <UserStatCardSkeleton key={index} />
+                <StatsCardSkeleton key={index} />
               ))}
             </div>
           )}
@@ -36,13 +37,23 @@ export const AdminDashboard = () => {
         <section className="px-2 md:px-4">
           <p className="font-semibold">Revenue Statistics</p>
 
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <RevenueStatCard title={"Overall Revenue"} amount={100200} trendicon={DollarSignIcon} />
+          {isLoading && (
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <StatsCardSkeleton key={index} />
+              ))}
+            </div>
+          )}
 
-            <RevenueStatCard title={"Recent Revenue"} amount={20265} trendicon={DollarSignIcon} />
+          {data && (
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
+              <RevenueStatCard title={"Overall Revenue"} amount={data.stats["premium_accounts"]} trendicon={DollarSignIcon} />
 
-            <RevenueStatCard title={"Total Payouts"} amount={40200} trendicon={BanknoteArrowDownIcon} />
-          </div>
+              <RevenueStatCard title={"Recent Revenue"} amount={data.stats["free_accounts"]} trendicon={DollarSignIcon} />
+
+              <RevenueStatCard title={"Total Payouts"} amount={data.stats["suspended_accounts"]} trendicon={BanknoteArrowDownIcon} />
+            </div>
+          )}
         </section>
 
         <section className="grid grid-cols-1 md:grid-cols-2 gap-4 px-2 md:px-4">
