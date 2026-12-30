@@ -7,14 +7,14 @@ export const quizConfigNameSchema = z.object({
 export type QuizConfigNameType = z.infer<typeof quizConfigNameSchema>;
 
 export const quizCreationSchema = z.object({
-  title: z.string().nonempty("Quiz title cannot be empty"),
-  description: z.string().nonempty("Quiz description cannot be empty"),
   difficulty: z.string("Quiz difficulty is required"),
   level: z.string("Quiz level is required"),
   programme: z.string("Quiz programme is required"),
   course: z.string("Quiz course is required"),
-  timing: z.number("Quiz timing is required"),
-  cost_type: z.boolean("Cost type cannot be null"),
+  title: z.string().nonempty("Quiz title cannot be empty"),
+  description: z.string().nonempty("Quiz description cannot be empty"),
+  is_paid: z.boolean("Cost type must be selected"),
+  duration_minutes: z.number("Quiz timing is required"),
 });
 
 export type QuizCreationType = z.infer<typeof quizCreationSchema>;

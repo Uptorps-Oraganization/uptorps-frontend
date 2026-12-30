@@ -24,12 +24,6 @@ export const QuizEditDialog = () => {
     formState: { errors },
   } = useForm<QuizCreationType>({
     resolver: zodResolver(quizCreationSchema),
-    defaultValues: {
-      title: "Lucky Quiz",
-      description: "A lucky quiz",
-      timing: 10,
-      cost_type: false,
-    },
   });
 
   const handleQuizEditSubmit: SubmitHandler<QuizCreationType> = (data) => {
@@ -42,14 +36,10 @@ export const QuizEditDialog = () => {
     }, 1000);
   };
 
-  const onSubmitError = (errors: any) => {
-    console.log("Form Validation Errors on Submit:", errors);
-  };
-
   return (
     <>
       <Dialog open>
-        <form id="quiz-edit-form" onSubmit={handleSubmit(handleQuizEditSubmit, onSubmitError)} hidden>
+        <form id="quiz-edit-form" onSubmit={handleSubmit(handleQuizEditSubmit)} hidden>
           <DialogContent className="max-w-110!" showCloseButton={false}>
             <Button onClick={setQuizEditDialogOpen} className="absolute top-1 right-1" variant="ghost">
               <XIcon />
@@ -78,7 +68,7 @@ export const QuizEditDialog = () => {
                   {errors && <p className="text-[12px] font-medium text-destructive">{errors.description?.message}</p>}
                 </Field>
 
-                <QuizCostSelection label=" Quiz Cost Type" name={"cost_type"} control={control} />
+                <QuizCostSelection label=" Quiz Cost Type" name={"is_paid"} control={control} />
 
                 <QuizConfigSelectionProvider>
                   <QuizConfigSelection label="Quiz Difficulty" name={"difficulty"} control={control} />
@@ -90,7 +80,7 @@ export const QuizEditDialog = () => {
                   <QuizConfigSelection label="Quiz Course" name={"course"} control={control} />
                 </QuizConfigSelectionProvider>
 
-                <QuizTimingSelection label="Quiz Timing" name={"timing"} control={control} />
+                <QuizTimingSelection label="Quiz Timing" name={"duration_minutes"} control={control} />
               </FieldGroup>
             </div>
 

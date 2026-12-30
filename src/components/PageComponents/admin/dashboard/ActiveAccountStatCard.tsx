@@ -1,9 +1,8 @@
-import { Label, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts";
-
 import { useGetUsersStats } from "@/api/requests/auth";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartContainer, ChartTooltip, ChartTooltipContent, type ChartConfig } from "@/components/ui/chart";
 import { SpinnerWheel } from "@/components/ui/spinner";
+import { Label, PolarRadiusAxis, RadialBar, RadialBarChart } from "recharts";
 import { BadgeLink } from "../../sharedcomponents/BadgeLink";
 
 const chartConfig = {

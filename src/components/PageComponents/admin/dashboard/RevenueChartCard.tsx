@@ -12,18 +12,18 @@ const chartConfig = {
   },
 } satisfies ChartConfig;
 
+const revenueColors = ["var(--color-green-900)", "var(--color-green-800)", "var(--color-green-700)", "var(--color-green-600)", "var(--color-green-500)", "var(--color-green-400)"];
+
 export function RevenueChartCard() {
   const { data, isLoading } = useRevenueMetrics();
 
   const chartData =
     data?.["metrics"] &&
     (data["metrics"] as Array<{ month: string; revenue: number | string }>).map((metric, index) => {
-      const grade = [900, 800, 700, 600, 500, 400][index % 6];
-
       return {
         month: metric.month,
         revenue: Number(metric.revenue),
-        fill: `var(--color-green-${grade})`,
+        fill: revenueColors[index],
       };
     });
 

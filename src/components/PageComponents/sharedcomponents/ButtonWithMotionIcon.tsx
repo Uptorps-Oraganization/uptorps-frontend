@@ -5,6 +5,7 @@ type ButtonWithMotionIconType = {
   title: string;
   icon: any;
   onClick: () => void;
+  disabled?: boolean;
 };
 
 export const ButtonWithMotionIcon = (props: ButtonWithMotionIconType) => {
@@ -14,7 +15,7 @@ export const ButtonWithMotionIcon = (props: ButtonWithMotionIconType) => {
 
   return (
     <>
-      <Button className="w-full h-12 md:max-w-fit md:h-10 md:px-10 text-sm" onClick={props.onClick} {...triggerProps}>
+      <Button className="w-full h-12 md:max-w-fit md:h-10 md:px-10 text-sm" onClick={props.onClick} {...triggerProps} disabled={props.disabled}>
         <ButtonIcon ref={ref} />
         {props.title}
       </Button>

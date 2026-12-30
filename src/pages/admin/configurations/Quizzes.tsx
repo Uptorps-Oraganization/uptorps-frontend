@@ -1,4 +1,4 @@
-import { useQuizStats } from "@/api/requests/quiz";
+import { useQuizConfigData, useQuizStats } from "@/api/requests/quiz";
 import { ConfigContainerCard } from "@/components/PageComponents/admin/quizzes/quizconfiguration/ConfigContainerCard";
 import { QuizDisplayCard } from "@/components/PageComponents/admin/quizzes/quizdisplayparts/QuizDisplayCard";
 import { QuizCreationDialog } from "@/components/PageComponents/admin/quizzes/quizpagedialogs/QuizCreationDialog";
@@ -11,13 +11,15 @@ import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/
 import { Separator } from "@/components/ui/separator";
 import { QuizConfigDisplayProvider } from "@/contextproviders/QuizConfigDisplayProvider";
 import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
-import { BrainIcon, CircleDotIcon } from "@animateicons/react/lucide";
+import { CircleDotIcon, PlusIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 
 export const AdminQuizzes = () => {
   const { data, isLoading } = useQuizStats();
 
   const { quizCreationDialogOpen, quizDetailDialogOpen, quizEditDialogOpen, quizDeletionDialogOpen, setQuizCreationDialogOpen, resetQuizPageStoreState } = useAdminQuizStore();
+
+  const { isFetching: quizConfigLoading } = useQuizConfigData();
 
   useEffect(() => {
     return () => resetQuizPageStoreState();
@@ -60,7 +62,7 @@ export const AdminQuizzes = () => {
           <p className="font-semibold">Quizzes Uploads & Details</p>
 
           <div className="flex flex-row items-center">
-            <ButtonWithMotionIcon title={"Create New Quiz"} icon={BrainIcon} onClick={setQuizCreationDialogOpen} />
+            <ButtonWithMotionIcon title={"Create New Quiz"} icon={PlusIcon} onClick={setQuizCreationDialogOpen} disabled={quizConfigLoading} />
           </div>
 
           <Separator />

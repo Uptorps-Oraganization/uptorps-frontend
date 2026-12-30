@@ -51,9 +51,12 @@ export const QuizConfigSelection = (props: QuizConfigSelectionType) => {
 };
 
 const timingSet = [
+  { label: "5 Minutes", value: 5 },
   { label: "10 Minutes", value: 10 },
+  { label: "15 Minutes", value: 15 },
   { label: "20 Minutes", value: 20 },
   { label: "30 Minutes", value: 30 },
+  { label: "45 Minutes", value: 45 },
   { label: "60 Munites", value: 60 },
 ];
 
@@ -72,7 +75,7 @@ export const QuizTimingSelection = (props: QuizConfigSelectionType) => {
         <Label htmlFor={props.name} className="after:content-['*'] after:text-destructive after:font-bold">
           {props.label}
         </Label>
-        <Select id={props.name} value={value as number} onValueChange={onChange} items={timingSet}>
+        <Select id={props.name} value={value ?? null} onValueChange={onChange} items={timingSet}>
           <SelectTrigger>
             <SelectValue className="text-[13px]! font-semibold" />
           </SelectTrigger>
@@ -108,7 +111,7 @@ export const QuizCostSelection = (props: QuizConfigSelectionType) => {
         <Label htmlFor={props.name} className="after:content-['*'] after:text-destructive after:font-bold">
           {props.label}
         </Label>
-        <RadioGroup id={props.name} value={value as boolean} onValueChange={onChange} className="flex flex-row justify-center items-center gap-10">
+        <RadioGroup id={props.name} value={value ?? null} onValueChange={onChange} className="flex flex-row justify-center items-center gap-10">
           <div className="flex items-center gap-3">
             <RadioGroupItem value={false} id="free" />
             <Label htmlFor="free">Free Quiz</Label>

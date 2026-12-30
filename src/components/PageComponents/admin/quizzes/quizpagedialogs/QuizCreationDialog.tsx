@@ -24,10 +24,6 @@ export const QuizCreationDialog = () => {
     formState: { errors },
   } = useForm<QuizCreationType>({
     resolver: zodResolver(quizCreationSchema),
-    defaultValues: {
-      cost_type: false,
-      timing: 10,
-    },
   });
 
   const handleQuizCreationSubmit: SubmitHandler<QuizCreationType> = (data) => {
@@ -72,7 +68,7 @@ export const QuizCreationDialog = () => {
                   {errors && <p className="text-[12px] font-medium text-destructive">{errors.description?.message}</p>}
                 </Field>
 
-                <QuizCostSelection label=" Quiz Cost Type" name={"cost_type"} control={control} />
+                <QuizCostSelection label=" Quiz Cost Type" name={"is_paid"} control={control} />
 
                 <QuizConfigSelectionProvider>
                   <QuizConfigSelection label="Quiz Difficulty" name={"difficulty"} control={control} />
@@ -84,7 +80,7 @@ export const QuizCreationDialog = () => {
                   <QuizConfigSelection label="Quiz Course" name={"course"} control={control} />
                 </QuizConfigSelectionProvider>
 
-                <QuizTimingSelection label="Quiz Timing" name={"timing"} control={control} />
+                <QuizTimingSelection label="Quiz Timing" name={"duration_minutes"} control={control} />
               </FieldGroup>
             </div>
 

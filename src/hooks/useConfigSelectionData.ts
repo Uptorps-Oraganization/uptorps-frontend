@@ -1,7 +1,6 @@
 import { useQuizConfigData } from "@/api/requests/quiz";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { useQuizConfigSelectionContext } from "@/contextproviders/QuizConfigSelectionProvider";
-import { quizConfigData } from "@/lib/data";
 import type { QuizConfigType } from "@/typesnschemas/types/DataTypes";
 
 export const useConfigItemChoiceData = () => {
@@ -41,14 +40,16 @@ export const useConfigItemChoiceData = () => {
 export const useConfigSelectChoiceData = (configType: QuizConfigType) => {
   const { selectedDifficulty, selectedLevel, selectedProgramme, setSelectedDifficulty, setSelectedLevel, setSelectedProgramme } = useQuizConfigSelectionContext();
 
+  const { data: quizConfigData } = useQuizConfigData();
+
   const selectionData = (() => {
     const refinedData = (value: string) => ({ label: value, value });
 
     if (configType === "difficulty") {
-      return quizConfigData.map(({ difficulty }) => refinedData(difficulty));
+      return quizConfigData?.map(({ difficulty }) => refinedData(difficulty));
     }
 
-    const levelData = quizConfigData.find(({ difficulty }) => difficulty === selectedDifficulty)?.levels;
+    const levelData = quizConfigData?.find(({ difficulty }) => difficulty === selectedDifficulty)?.levels;
     const programmeData = levelData?.find(({ level }) => level === selectedLevel)?.programmes;
     const courseData = programmeData?.find(({ programme }) => programme === selectedProgramme)?.courses;
 
@@ -61,7 +62,7 @@ export const useConfigSelectChoiceData = (configType: QuizConfigType) => {
     }
 
     if (configType === "course") {
-      return courseData?.map((course) => refinedData(course)) ?? [];
+      return courseData?.map(({ course }) => refinedData(course)) ?? [];
     }
   })();
 

@@ -151,7 +151,7 @@ export type QuizConfigUpdateStatusType = "success" | "failure" | null;
 
 export type QuizConfigSelectionType = {
   label: string;
-  name: QuizConfigType | "timing" | "cost_type";
+  name: QuizConfigType | "duration_minutes" | "is_paid";
   control: any;
 };
 
