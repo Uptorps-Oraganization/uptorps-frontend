@@ -99,7 +99,7 @@ export type StatType = {
   trendicon?: any;
 };
 
-export type UserDetailTableRowType = {
+export type AccountDetailTableRowType = {
   username: string;
   email: string;
   profileImgUrl: string;
@@ -107,6 +107,15 @@ export type UserDetailTableRowType = {
   activeStatus: "active" | "inactive";
   dateJoined: string;
   lastDateActive: string;
+};
+
+export type AccountTransactionTableRowType = {
+  type: string;
+  direction: string;
+  amount: string;
+  status: string;
+  reference: string;
+  date_created: string;
 };
 
 export type QuizDetailTableRowType = {

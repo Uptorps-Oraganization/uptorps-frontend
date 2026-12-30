@@ -1,5 +1,12 @@
-import { Table, TableBody, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { AccountUserDetailRow } from "./AccountUserDetailRow";
+import { Button } from "@/components/ui/button";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { useIconHover } from "@animateicons/react";
+import { ArrowUpRight } from "@animateicons/react/lucide";
+import { useNavigate } from "react-router";
+
+import { Badge } from "@/components/ui/badge";
+import type { AccountDetailTableRowType } from "@/typesnschemas/types/DataTypes";
+import { UserProfileImg } from "../../sharedcomponents/UserProfileImg";
 
 export const AccountDetailTable = () => {
   return (
@@ -48,6 +55,47 @@ export const AccountDetailTable = () => {
           />
         </TableBody>
       </Table>
+    </>
+  );
+};
+
+export const AccountUserDetailRow = (props: AccountDetailTableRowType) => {
+  const navigate = useNavigate();
+  const { ref, triggerProps } = useIconHover({ trigger: "hover" });
+
+  return (
+    <>
+      <TableRow>
+        <TableCell className="table_cell_centered">
+          <section className="flex flex-row items-center pl-2 space-x-2">
+            <UserProfileImg size="size-10" borderStyle="border-4" headerImgUrl={props.profileImgUrl} altText={"UserImg"} />
+            <article className="w-fit flex flex-col text-start">
+              <span className="font-semibold text-sm">{props.username}</span>
+              <span>{props.email}</span>
+            </article>
+          </section>
+        </TableCell>
+
+        <TableCell className="table_cell_centered">
+          {props.role == "STUDENT" && <Badge className="role_badge_in_table text-purple-600 bg-purple-600/10">Student</Badge>}
+          {props.role == "TEACHER" && <Badge className="role_badge_in_table text-teal-600 bg-teal-600/10">Teacher</Badge>}
+          {props.role == "ADMIN" && <Badge className="role_badge_in_table text-amber-600 bg-amber-600/10">Admin</Badge>}
+        </TableCell>
+        <TableCell className="table_cell_centered">
+          {props.activeStatus == "active" ? (
+            <Badge className="badge_in_table text-green-600 bg-green-600/10">ACTIVE</Badge>
+          ) : (
+            <Badge className="badge_in_table text-destructive bg-destructive/10">INACTIVE</Badge>
+          )}
+        </TableCell>
+        <TableCell className="table_cell_centered">{props.dateJoined}</TableCell>
+        <TableCell className="table_cell_centered">{props.lastDateActive}</TableCell>
+        <TableCell className="table_cell_centered">
+          <Button onClick={() => navigate("/adminpage/extras/activity/ebd55528-7467-4cc7-815b-7de54c9cf1ff")} size="icon" variant="outline" {...triggerProps}>
+            <ArrowUpRight className="size-4!" ref={ref} />
+          </Button>
+        </TableCell>
+      </TableRow>
     </>
   );
 };
