@@ -7,7 +7,6 @@ import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/Re
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { Separator } from "@/components/ui/separator";
 import { pendingQuizzes } from "@/lib/data";
-import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { BrainIcon, CoinsIcon, GraduationCapIcon, UserGroupIcon, WalletIcon } from "@animateicons/react/lucide";
 
 export const LearnerDashboard = () => {
@@ -60,7 +59,7 @@ export const LearnerDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <BadgeLink title={"Go to Quizzes"} icon={ArrowRight02Icon} iconSize={18} link={"/userpage/learneractionpage/quizzes"} style={"p-0"} />
+            <BadgeLink title={"Go to Quizzes"} iconSize={18} link={"/userpage/learneractionpage/quizzes"} style={"p-0"} />
           </div>
         </section>
 
@@ -75,7 +74,7 @@ export const LearnerDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <BadgeLink title={"Go to Courses"} icon={ArrowRight02Icon} iconSize={18} link={"/userpage/learneractionpage/courses"} style={"p-0"} />
+            <BadgeLink title={"Go to Courses"} iconSize={18} link={"/userpage/learneractionpage/courses"} style={"p-0"} />
           </div>
         </section>
 
