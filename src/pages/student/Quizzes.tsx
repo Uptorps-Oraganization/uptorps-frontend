@@ -9,7 +9,7 @@ import { useIconHover } from "@animateicons/react";
 import { BrainIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 
-export const LearnerQuizzes = () => {
+export const StudentQuizzes = () => {
   const { ref: BrainIconRef, triggerProps } = useIconHover({ trigger: "hover" });
   const { randomquizDialogShow, setRandomQuizDialogShow, resetLearnerQuizStore } = useLearnerQuizStore();
 

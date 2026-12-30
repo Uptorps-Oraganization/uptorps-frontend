@@ -3,7 +3,7 @@ import { LearnerSecuritySettings } from "@/components/PageComponents/student/set
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShieldCogCorner, UserRoundCog } from "lucide-react";
 
-export const LearnerSettings = () => {
+export const StudentSettings = () => {
   return (
     <>
       <Tabs defaultValue="details" className="flex-1 pt-2 pb-1 px-1 md:px-10">

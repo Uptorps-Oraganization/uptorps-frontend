@@ -22,13 +22,13 @@ import { SignUp } from "@/pages/auth/SignUp";
 import { AdminQuizQuestionsViewPage } from "@/pages/extras/admin/QuizQuestionsViewPage";
 import { UserAccountActivity } from "@/pages/extras/admin/UserAccountActivity";
 import { QuizFlowDisplay } from "@/pages/extras/learner/QuizFlowDisplay";
-import { LearnerCourses } from "@/pages/student/Courses";
-import { LearnerDashboard } from "@/pages/student/Dashboard";
-import { LearnerActionLayout } from "@/pages/student/LearnerActionLayout";
-import { LearnerQuizzes } from "@/pages/student/Quizzes";
-import { LearnerReferrals } from "@/pages/student/Referrals";
-import { LearnerSettings } from "@/pages/student/Settings";
-import { LearnerWallet } from "@/pages/student/Wallet";
+import { StudentCourses } from "@/pages/student/Courses";
+import { StudentDashboard } from "@/pages/student/Dashboard";
+import { StudentQuizzes } from "@/pages/student/Quizzes";
+import { StudentReferrals } from "@/pages/student/Referrals";
+import { StudentSettings } from "@/pages/student/Settings";
+import { StudentLayout } from "@/pages/student/StudentLayout";
+import { StudentWallet } from "@/pages/student/Wallet";
 import { TutorCourses } from "@/pages/teacher/Courses";
 import { TutorDashboard } from "@/pages/teacher/Dashboard";
 import { TutorQuizzes } from "@/pages/teacher/Quizzes";
@@ -99,16 +99,16 @@ function App() {
             <Route path="userpage">
               <Route index element={<Navigate to="/auth/signin" replace />} />
 
-              <Route path="learneractionpage" element={<LearnerActionLayout />}>
+              <Route path="learneractionpage" element={<StudentLayout />}>
                 <Route index element={<Navigate to="dashboard" replace />} />
 
                 <Route element={<ProtectedRoutes />}>
-                  <Route path="dashboard" element={<LearnerDashboard />} />
-                  <Route path="courses" element={<LearnerCourses />} />
-                  <Route path="quizzes" element={<LearnerQuizzes />} />
-                  <Route path="referrals" element={<LearnerReferrals />} />
-                  <Route path="wallet" element={<LearnerWallet />} />
-                  <Route path="settings" element={<LearnerSettings />} />
+                  <Route path="dashboard" element={<StudentDashboard />} />
+                  <Route path="courses" element={<StudentCourses />} />
+                  <Route path="quizzes" element={<StudentQuizzes />} />
+                  <Route path="referrals" element={<StudentReferrals />} />
+                  <Route path="wallet" element={<StudentWallet />} />
+                  <Route path="settings" element={<StudentSettings />} />
                 </Route>
               </Route>
 

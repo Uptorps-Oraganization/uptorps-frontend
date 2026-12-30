@@ -9,7 +9,7 @@ import { Separator } from "@/components/ui/separator";
 import { pendingQuizzes } from "@/lib/data";
 import { BrainIcon, CoinsIcon, GraduationCapIcon, UserGroupIcon, WalletIcon } from "@animateicons/react/lucide";
 
-export const LearnerDashboard = () => {
+export const StudentDashboard = () => {
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">

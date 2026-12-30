@@ -7,7 +7,7 @@ import { userMenuOptions } from "@/lib/data";
 import { useState } from "react";
 import { Outlet, useLocation } from "react-router";
 
-export const LearnerActionLayout = () => {
+export const StudentLayout = () => {
   const currentLocation = useLocation();
   const [isNotificationSheetOpen, setIsNotificationSheetOpen] = useState<boolean>(false);
 

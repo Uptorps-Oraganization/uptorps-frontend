@@ -7,7 +7,7 @@ import { useLearnerWalletStore } from "@/statemanagers/student/LearnerWalletStor
 import { useIconHover } from "@animateicons/react";
 import { BanknoteArrowDownIcon, CoinsIcon, WalletIcon } from "@animateicons/react/lucide";
 
-export const LearnerWallet = () => {
+export const StudentWallet = () => {
   const { ref: WithdrawalIconRef, triggerProps } = useIconHover({ trigger: "hover" });
 
   const { payoutRequestDialogShow, setPayoutRequestDialogShow } = useLearnerWalletStore();
