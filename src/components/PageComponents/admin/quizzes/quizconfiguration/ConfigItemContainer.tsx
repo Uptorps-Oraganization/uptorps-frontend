@@ -166,7 +166,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
                 <Badge className={`md:self-center badge_in_table ${uploadStatus === "success" ? "text-green-600 bg-green-600/10" : "text-destructive bg-destructive/10"}`}>
                   {uploadStatus === "success" ? <LayersIcon className="size-3" /> : <XIcon className="size-3" />}
                   {props.configType[0].toUpperCase() + props.configType.slice(1)}
-                  {uploadStatus === "success" ? "Added" : "Not Added"}
+                  {uploadStatus === "success" ? " Added" : " Not Added"}
                 </Badge>
               )}
             </section>

@@ -15,9 +15,9 @@ import { CircleDotIcon, PlusIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 
 export const AdminQuizzes = () => {
-  const { data, isLoading } = useQuizStats();
-
   const { quizCreationDialogOpen, quizDetailDialogOpen, quizEditDialogOpen, quizDeletionDialogOpen, setQuizCreationDialogOpen, resetQuizPageStoreState } = useAdminQuizStore();
+
+  const { data, isLoading } = useQuizStats();
 
   const { isFetching: quizConfigLoading } = useQuizConfigData();
 

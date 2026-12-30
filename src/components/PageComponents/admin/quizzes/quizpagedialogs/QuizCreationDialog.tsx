@@ -1,3 +1,4 @@
+import { useCreateQuiz } from "@/api/requests/quiz";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
@@ -9,14 +10,14 @@ import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
 import { quizCreationSchema, type QuizCreationType } from "@/typesnschemas/schemas/QuizSchema";
 import { PlusIcon, XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
+import { toast } from "sonner";
 import { QuizConfigSelection, QuizCostSelection, QuizTimingSelection } from "../../../sharedcomponents/QuizConfigSelection";
 
 export const QuizCreationDialog = () => {
   const { setQuizCreationDialogOpen } = useAdminQuizStore();
-  const [submitLoading, setSubmitLoading] = useState(false);
+
+  const { mutate: createQuiz, isPending } = useCreateQuiz();
 
   const {
     register,
@@ -28,13 +29,28 @@ export const QuizCreationDialog = () => {
   });
 
   const handleQuizCreationSubmit: SubmitHandler<QuizCreationType> = (data) => {
-    setSubmitLoading(true);
-    setTimeout(() => {
-      console.log(data);
-      setSubmitLoading(false);
+    createQuiz(data, {
+      onSuccess: () => {
+        showToast(true);
+      },
+      onError: () => {
+        showToast(false);
+      },
+    });
+  };
 
-      // Show Toast For SuccessFul Quiz Creation();
-    }, 1000);
+  const showToast = (status: boolean) => {
+    if (status) {
+      return toast.success("Quiz created successfully", {
+        className: "text-green-600!",
+        duration: 2000,
+      });
+    }
+
+    return toast.error("Unable to create quiz", {
+      className: "text-destructive!",
+      duration: 2000,
+    });
   };
 
   return (
@@ -88,8 +104,8 @@ export const QuizCreationDialog = () => {
             </div>
 
             <DialogFooter className="justify-center!">
-              <Button type="submit" form="quiz-creation-form" className="px-6 h-10 min-w-50">
-                {submitLoading && <SpinnerWheel />}
+              <Button type="submit" form="quiz-creation-form" className="px-6 h-10 min-w-50" disabled={isPending}>
+                {isPending && <SpinnerWheel />}
                 Confirm Quiz Creation
               </Button>
             </DialogFooter>
