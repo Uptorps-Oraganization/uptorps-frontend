@@ -4,7 +4,7 @@ import axios from "axios";
 import { useEffect, type ReactNode } from "react";
 import { useNavigate } from "react-router";
 import { api } from "./mainapisetup";
-import { CURRENT_USER_QUERY_KEY } from "./requests/authqueries";
+import { CURRENT_USER_QUERY_KEY } from "./requests/auth";
 
 const apiBaseURL = import.meta.env.VITE_API_BASE_URL;
 

@@ -1,4 +1,4 @@
-import { usePasswordConfirmReset } from "@/api/requests/authqueries";
+import { usePasswordConfirmReset } from "@/api/requests/auth";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { Button } from "@/components/ui/button";

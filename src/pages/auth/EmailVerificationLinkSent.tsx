@@ -1,4 +1,4 @@
-import { useResendEmailVerificationLink } from "@/api/requests/authqueries";
+import { useResendEmailVerificationLink } from "@/api/requests/auth";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { Button } from "@/components/ui/button";
 import { SpinnerWheel } from "@/components/ui/spinner";

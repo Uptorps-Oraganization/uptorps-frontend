@@ -1,5 +1,5 @@
 import { AuthInterceptorProvider } from "@/api/AuthInterceptorProvider";
-import { useSignInUser } from "@/api/requests/authqueries";
+import { useSignInUser } from "@/api/requests/auth";
 import { AuthMobileHeader } from "@/components/PageComponents/auth/AuthMobileHeader";
 import { PasswordInputField } from "@/components/PageComponents/auth/PasswordInputField";
 import { TextInputField } from "@/components/PageComponents/auth/TextInputField";

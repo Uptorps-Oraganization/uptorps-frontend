@@ -1,4 +1,4 @@
-import { useQuizConfigData } from "@/api/requests/quizqueries";
+import { useQuizConfigData } from "@/api/requests/quiz";
 import { useQuizConfigDisplayContext } from "@/contextproviders/QuizConfigDisplayProvider";
 import { useQuizConfigSelectionContext } from "@/contextproviders/QuizConfigSelectionProvider";
 import { quizConfigData } from "@/lib/data";

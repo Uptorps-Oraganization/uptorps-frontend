@@ -1,4 +1,4 @@
-import { useQuizConfigData } from "@/api/requests/quizqueries";
+import { useQuizConfigData } from "@/api/requests/quiz";
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { SpinnerCircle } from "@/components/ui/spinner";

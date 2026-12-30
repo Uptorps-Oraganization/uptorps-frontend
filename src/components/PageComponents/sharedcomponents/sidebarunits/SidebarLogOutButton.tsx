@@ -1,4 +1,4 @@
-import { useLogOutUser } from "@/api/requests/authqueries";
+import { useLogOutUser } from "@/api/requests/auth";
 import { SidebarMenuButton } from "@/components/ui/sidebar";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { useAuthState } from "@/contextproviders/AuthContextProvider";

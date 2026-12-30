@@ -1,4 +1,4 @@
-import { useDeleteCourse, useDeleteLevel, useDeleteProgramme } from "@/api/requests/quizqueries";
+import { useDeleteCourse, useDeleteLevel, useDeleteProgramme } from "@/api/requests/quiz";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SpinnerWheel } from "@/components/ui/spinner";

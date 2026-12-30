@@ -1,3 +1,4 @@
+import { useQuizStats } from "@/api/requests/quiz";
 import { ConfigContainerCard } from "@/components/PageComponents/admin/quizzes/quizconfiguration/ConfigContainerCard";
 import { QuizDisplayCard } from "@/components/PageComponents/admin/quizzes/quizdisplayparts/QuizDisplayCard";
 import { QuizCreationDialog } from "@/components/PageComponents/admin/quizzes/quizpagedialogs/QuizCreationDialog";
@@ -6,6 +7,7 @@ import { QuizDetailDialog } from "@/components/PageComponents/admin/quizzes/quiz
 import { QuizEditDialog } from "@/components/PageComponents/admin/quizzes/quizpagedialogs/QuizEditDialog";
 import { ButtonWithMotionIcon } from "@/components/PageComponents/sharedcomponents/ButtonWithMotionIcon";
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
+import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/StatsCardSkeleton";
 import { Separator } from "@/components/ui/separator";
 import { QuizConfigDisplayProvider } from "@/contextproviders/QuizConfigDisplayProvider";
 import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
@@ -13,6 +15,8 @@ import { BrainIcon, CircleDotIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 
 export const AdminQuizzes = () => {
+  const { data, isLoading } = useQuizStats();
+
   const { quizCreationDialogOpen, quizDetailDialogOpen, quizEditDialogOpen, quizDeletionDialogOpen, setQuizCreationDialogOpen, resetQuizPageStoreState } = useAdminQuizStore();
 
   useEffect(() => {
@@ -25,13 +29,23 @@ export const AdminQuizzes = () => {
         <section className="px-2 md:px-4">
           <p className="font-semibold">Quizzes Statistics</p>
 
-          <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
-            <StatsCard title={"Total Quizzes"} figure={10} trendicon={CircleDotIcon} />
+          {isLoading && (
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
+              {Array.from({ length: 3 }).map((_, index) => (
+                <StatsCardSkeleton key={index} />
+              ))}
+            </div>
+          )}
 
-            <StatsCard title={"Total Free Quizzes"} figure={6} trendicon={CircleDotIcon} />
+          {data && (
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(240px,1fr))] gap-4 pt-2">
+              <StatsCard title={"Total Quizzes"} figure={data.stats["total_quizzes"]} trendicon={CircleDotIcon} />
 
-            <StatsCard title={"Total Premium Quizzes"} figure={4} trendicon={CircleDotIcon} />
-          </div>
+              <StatsCard title={"Total Free Quizzes"} figure={data.stats["free_quizzes"]} trendicon={CircleDotIcon} />
+
+              <StatsCard title={"Total Premium Quizzes"} figure={data.stats["premium_quizzes"]} trendicon={CircleDotIcon} />
+            </div>
+          )}
         </section>
 
         <section className="px-2 md:px-4">

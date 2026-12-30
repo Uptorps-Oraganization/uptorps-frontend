@@ -1,5 +1,5 @@
 import { setAccessToken } from "@/api/mainapisetup";
-import { CURRENT_USER_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/authqueries";
+import { CURRENT_USER_QUERY_KEY, useAuthRefreshQuery } from "@/api/requests/auth";
 import type { AuthContextProviderType, AuthResponse } from "@/typesnschemas/types/DataTypes";
 import { createContext, useContext, useEffect, type ReactNode } from "react";
 import { queryClient } from "./QueryProvider";

@@ -4,13 +4,12 @@ import { useMutation, useQuery } from "@tanstack/react-query";
 import { api } from "../mainapisetup";
 
 export const QUIZ_CONFIG_DATA = ["quiz_config_data"] as const;
-export const QUIZ_STATS = ["quiz_stats"] as const;
 
 export const useQuizStats = () => {
   const { getAuthData } = useAuthState();
 
   return useQuery({
-    queryKey: QUIZ_STATS,
+    queryKey: ["quiz_stats"],
     queryFn: async () => {
       const { data } = await api.get("/quizz/stats/");
       return data;

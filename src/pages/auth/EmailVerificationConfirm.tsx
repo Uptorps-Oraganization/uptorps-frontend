@@ -1,4 +1,4 @@
-import { useVerifyUserEmail } from "@/api/requests/authqueries";
+import { useVerifyUserEmail } from "@/api/requests/auth";
 import { Button } from "@/components/ui/button";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { CheckmarkCircle01Icon, type CheckmarkCircle01IconHandle } from "@animateicons/react/huge";

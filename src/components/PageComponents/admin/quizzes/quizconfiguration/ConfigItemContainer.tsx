@@ -1,4 +1,4 @@
-import { useAddCourse, useAddLevel, useAddProgramme } from "@/api/requests/quizqueries";
+import { useAddCourse, useAddLevel, useAddProgramme } from "@/api/requests/quiz";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";

@@ -1,4 +1,4 @@
-import { useGetUsersStats } from "@/api/requests/authqueries";
+import { useGetUsersStats } from "@/api/requests/auth";
 import { AccountDisplayCard } from "@/components/PageComponents/admin/accounts/AccountDisplayCard";
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
 import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/StatsCardSkeleton";
