@@ -59,7 +59,7 @@ export const StudentDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <BadgeLink title={"Go to Quizzes"} iconSize={18} link={"/userpage/learneractionpage/quizzes"} style={"p-0"} />
+            <BadgeLink title={"Go to Quizzes"} iconSize={18} link={"/accesspage/student/quizzes"} style={"p-0"} />
           </div>
         </section>
 
@@ -74,7 +74,7 @@ export const StudentDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <BadgeLink title={"Go to Courses"} iconSize={18} link={"/userpage/learneractionpage/courses"} style={"p-0"} />
+            <BadgeLink title={"Go to Courses"} iconSize={18} link={"/accesspage/student/courses"} style={"p-0"} />
           </div>
         </section>
 

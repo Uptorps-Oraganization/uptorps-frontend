@@ -2,11 +2,18 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { accountQueryChoiceOptions } from "@/lib/data";
+
 import { FilterIcon, SearchIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
 import { DisplayTableFooter } from "../../sharedcomponents/tableunits/DisplayTableFooter";
 import { AccountDetailTable } from "./AccountDetailTable";
+
+const accountQueryChoiceOptions = [
+  { label: "All Users", value: "allusers" },
+  { label: "Students", value: "students" },
+  { label: "Teachers", value: "teachers" },
+  { label: "Administrators", value: "administrators" },
+];
 
 export const AccountDisplayCard = () => {
   const [tabValue, setTabValue] = useState("all");

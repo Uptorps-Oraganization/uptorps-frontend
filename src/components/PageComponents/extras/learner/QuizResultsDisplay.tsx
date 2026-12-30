@@ -44,7 +44,7 @@ export const QuizResultsDisplay = () => {
           </section>
 
           <section>
-            <Button onClick={() => navigate("/userpage/learneractionpage/quizzes")} className="p-5 px-10" {...triggerProps}>
+            <Button onClick={() => navigate("/accesspage/student/quizzes")} className="p-5 px-10" {...triggerProps}>
               <ArrowUpRight ref={ref} />
               Go to Quizzes
             </Button>

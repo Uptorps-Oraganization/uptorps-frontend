@@ -47,26 +47,18 @@ export const adminMenuOptions = [
 ];
 
 export const userMenuOptions = [
-  { name: "Dashboard", link: "/userpage/learneractionpage/dashboard", icon: LayoutDashboard },
-  { name: "Quizzes", link: "/userpage/learneractionpage/quizzes", icon: BrainIcon },
-  { name: "Courses", link: "/userpage/learneractionpage/courses", icon: GraduationCapIcon },
-  { name: "Referrals", link: "/userpage/learneractionpage/referrals", icon: UserGroupIcon },
-  { name: "Wallet", link: "/userpage/learneractionpage/wallet", icon: WalletIcon },
+  { name: "Dashboard", link: "/accesspage/student/dashboard", icon: LayoutDashboard },
+  { name: "Quizzes", link: "/accesspage/student/quizzes", icon: BrainIcon },
+  { name: "Courses", link: "/accesspage/student/courses", icon: GraduationCapIcon },
+  { name: "Referrals", link: "/accesspage/student/referrals", icon: UserGroupIcon },
+  { name: "Wallet", link: "/accesspage/student/wallet", icon: WalletIcon },
 ];
 
 export const tutorMenuOptions = [
-  { name: "Dashboard", link: "/userpage/tutoractionpage/dashboard", icon: LayoutDashboard },
-  { name: "Quizzes", link: "/userpage/tutoractionpage/quizzes", icon: BrainIcon },
-  { name: "Courses", link: "/userpage/tutoractionpage/courses", icon: GraduationCapIcon },
-  { name: "Wallet", link: "/userpage/tutoractionpage/wallet", icon: WalletIcon },
-];
-
-//Table Query Options
-export const accountQueryChoiceOptions = [
-  { label: "All Users", value: "allusers" },
-  { label: "Learners", value: "learners" },
-  { label: "Tutors", value: "tutors" },
-  { label: "Administrators", value: "administrators" },
+  { name: "Dashboard", link: "/accesspage/teacher/dashboard", icon: LayoutDashboard },
+  { name: "Quizzes", link: "/accesspage/teacher/quizzes", icon: BrainIcon },
+  { name: "Courses", link: "/accesspage/teacher/courses", icon: GraduationCapIcon },
+  { name: "Wallet", link: "/accesspage/teacher/wallet", icon: WalletIcon },
 ];
 
 export const rowsPerPageOption = [

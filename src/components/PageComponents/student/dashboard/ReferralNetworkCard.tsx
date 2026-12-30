@@ -31,7 +31,7 @@ export const ReferralNetworkCard = () => {
         </CardContent>
 
         <CardFooter className="justify-center">
-          <Button onClick={() => navigate("/userpage/learneractionpage/referrals")} className="text-green-600 bg-green-600/10" variant="ghost" {...triggerProps}>
+          <Button onClick={() => navigate("/accesspage/student/referrals")} className="text-green-600 bg-green-600/10" variant="ghost" {...triggerProps}>
             <EyeIcon ref={eyeRef} />
             View Full Referral Tree
           </Button>

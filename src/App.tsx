@@ -96,10 +96,10 @@ function App() {
               </Route>
             </Route>
 
-            <Route path="userpage">
+            <Route path="accesspage">
               <Route index element={<Navigate to="/auth/signin" replace />} />
 
-              <Route path="learneractionpage" element={<StudentLayout />}>
+              <Route path="student" element={<StudentLayout />}>
                 <Route index element={<Navigate to="dashboard" replace />} />
 
                 <Route element={<ProtectedRoutes />}>
@@ -112,7 +112,7 @@ function App() {
                 </Route>
               </Route>
 
-              <Route path="tutoractionpage" element={<TutorActionLayout />}>
+              <Route path="teacher" element={<TutorActionLayout />}>
                 <Route index element={<Navigate to="dashboard" replace />} />
 
                 {/* <Route element={<ProtectedRoutes />}> */}

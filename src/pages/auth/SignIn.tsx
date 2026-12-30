@@ -57,8 +57,8 @@ export const SignIn = () => {
         className: "text-green-600!",
         onAutoClose: () => {
           const redirectRoutes: Record<UserRoles, string> = {
-            STUDENT: "/userpage/learneractionpage/dashboard",
-            TEACHER: "/userpage/tutoractionpage/dashboard",
+            STUDENT: "/accesspage/student/dashboard",
+            TEACHER: "/accesspage/teacher/dashboard",
             ADMIN: "/adminpage/dashboard",
           };
 

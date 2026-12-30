@@ -33,7 +33,7 @@ export const TutorActionLayout = () => {
                     ),
                 )}
 
-                {pageUrl == "/userpage/tutoractionpage/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
+                {pageUrl == "/accesspage/teacher/settings" && <h1 className="text-sm font-bold">Account Settings</h1>}
               </article>
             </section>
 

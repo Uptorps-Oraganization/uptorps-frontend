@@ -4,7 +4,7 @@ export const AuthStateCheckLoader = (props: { showText: boolean }) => {
   return (
     <>
       <div className="flex flex-1 flex-col items-center justify-center text-primary">
-        <SpinnerCircle className="size-6 md:size-8 lg:size-10" />
+        <SpinnerCircle className="size-4 md:size-6 lg:size-8" />
 
         {props.showText && (
           <section className="mt-4">

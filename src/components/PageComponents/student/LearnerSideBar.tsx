@@ -39,7 +39,7 @@ export const LearnerSideBar = () => {
           </SidebarMenuItem>
 
           <SidebarMenuItem>
-            <SidebarMenuButtonWithIcon name={"Account Settings"} link={"/userpage/learneractionpage/settings"} icon={Settings} />
+            <SidebarMenuButtonWithIcon name={"Account Settings"} link={"/accesspage/student/settings"} icon={Settings} />
           </SidebarMenuItem>
 
           <SidebarMenuItem>

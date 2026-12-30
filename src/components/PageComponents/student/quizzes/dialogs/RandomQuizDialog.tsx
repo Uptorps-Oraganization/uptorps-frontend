@@ -32,7 +32,7 @@ export const RandomQuizDialog = () => {
       console.log(data);
       setSubmitLoading(false);
 
-      navigate("/userpage/extras/quizflow/e213dw-32dqdw-321213", { replace: false });
+      navigate("/accesspage/extras/quizflow/e213dw-32dqdw-321213", { replace: false });
     }, 1000);
   };
 
