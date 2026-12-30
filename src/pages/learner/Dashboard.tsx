@@ -2,28 +2,15 @@ import { PendingCourseCard } from "@/components/PageComponents/learner/courses/P
 import { RecentActivityCard } from "@/components/PageComponents/learner/dashboard/RecentActivityCard";
 import { ReferralNetworkCard } from "@/components/PageComponents/learner/dashboard/ReferralNetworkCard";
 import { PendingQuizCard } from "@/components/PageComponents/learner/quizzes/PendingQuizCard";
+import { BadgeLink } from "@/components/PageComponents/sharedcomponents/BadgeLink";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
-import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { pendingQuizzes } from "@/lib/data";
-import { useIconHover } from "@animateicons/react";
 import { ArrowRight02Icon } from "@animateicons/react/huge";
 import { BrainIcon, CoinsIcon, GraduationCapIcon, UserGroupIcon, WalletIcon } from "@animateicons/react/lucide";
-import { useNavigate } from "react-router";
-
-const iconTriggerConfig = [
-  { icon: "quizzes", trigger: "hover" },
-  { icon: "courses", trigger: "hover" },
-] as const;
 
 export const LearnerDashboard = () => {
-  const navigate = useNavigate();
-  const {
-    icon: { quizzes, courses },
-    trigger,
-  } = useIconHover({ trigger: iconTriggerConfig });
-
   return (
     <>
       <div className="p-1 pt-2 pb-10 space-y-6">
@@ -73,10 +60,7 @@ export const LearnerDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <Badge onClick={() => navigate("/userpage/learneractionpage/quizzes")} className="p-0" variant="link" {...trigger}>
-              Go to Quizzes
-              <ArrowRight02Icon {...quizzes} size={18} />
-            </Badge>
+            <BadgeLink title={"Go to Quizzes"} icon={ArrowRight02Icon} iconSize={18} link={"/userpage/learneractionpage/quizzes"} style={"p-0"} />
           </div>
         </section>
 
@@ -91,10 +75,7 @@ export const LearnerDashboard = () => {
           </div>
 
           <div className="flex flex-row justify-center pt-2">
-            <Badge onClick={() => navigate("/userpage/learneractionpage/courses")} className="p-0" variant="link" {...trigger}>
-              Go to Courses
-              <ArrowRight02Icon {...courses} size={18} />
-            </Badge>
+            <BadgeLink title={"Go to Courses"} icon={ArrowRight02Icon} iconSize={18} link={"/userpage/learneractionpage/courses"} style={"p-0"} />
           </div>
         </section>
 
