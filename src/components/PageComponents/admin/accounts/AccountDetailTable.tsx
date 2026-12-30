@@ -59,7 +59,7 @@ export const AccountDetailTable = () => {
   );
 };
 
-export const AccountUserDetailRow = (props: AccountDetailTableRowType) => {
+const AccountUserDetailRow = (props: AccountDetailTableRowType) => {
   const navigate = useNavigate();
   const { ref, triggerProps } = useIconHover({ trigger: "hover" });
 

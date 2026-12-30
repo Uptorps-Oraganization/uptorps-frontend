@@ -51,7 +51,7 @@ export const AccountTransactionTable = () => {
   );
 };
 
-export const AccountTransactionTableRow = (props: AccountTransactionTableRowType) => {
+const AccountTransactionTableRow = (props: AccountTransactionTableRowType) => {
   const formattedDate = format(props.date_created, "do MMMM, yyyy 'at' h:mm a");
 
   return (
