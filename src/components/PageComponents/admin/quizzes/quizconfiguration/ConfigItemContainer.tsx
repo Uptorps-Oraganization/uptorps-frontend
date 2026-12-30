@@ -1,4 +1,4 @@
-import { useAddCourse, useAddLevel, useAddProgramme } from "@/api/requests/quiz";
+import { QUIZ_CONFIG_DATA, useAddCourse, useAddLevel, useAddProgramme } from "@/api/requests/quiz";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -46,7 +46,7 @@ export const ConfigItemContainer = (props: { configType: QuizConfigType }) => {
         showUploadStatusBadge("success");
 
         setTimeout(() => {
-          queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
+          queryClient.invalidateQueries({ queryKey: QUIZ_CONFIG_DATA });
         }, 2000);
       },
       onError: () => showUploadStatusBadge("failure"),

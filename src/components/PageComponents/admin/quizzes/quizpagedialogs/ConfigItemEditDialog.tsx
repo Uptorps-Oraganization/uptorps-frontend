@@ -1,4 +1,4 @@
-import { useEditCourse, useEditLevel, useEditProgramme } from "@/api/requests/quiz";
+import { QUIZ_CONFIG_DATA, useEditCourse, useEditLevel, useEditProgramme } from "@/api/requests/quiz";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
@@ -42,7 +42,7 @@ export const ConfigItemEditDialog = (props: ConfigItemDialogType) => {
         props.setDialogState(false);
 
         setTimeout(() => {
-          queryClient.invalidateQueries({ queryKey: ["quizConfigData"] });
+          queryClient.invalidateQueries({ queryKey: QUIZ_CONFIG_DATA });
         }, 2000);
       },
       onError: () => {
