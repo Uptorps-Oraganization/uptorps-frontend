@@ -4,7 +4,7 @@ import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, D
 import { FieldGroup } from "@/components/ui/field";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contextproviders/QuizConfigSelectionProvider";
-import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
+import { useLearnerQuizStore } from "@/statemanagers/student/LearnerQuizStore";
 import { type RandomQuizType, randomQuizSchema } from "@/typesnschemas/schemas/QuizSchema";
 import { XIcon } from "@animateicons/react/lucide";
 

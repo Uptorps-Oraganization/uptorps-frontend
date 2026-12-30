@@ -1,5 +1,5 @@
-import { LearnerProfileSettings } from "@/components/PageComponents/learner/settings/LearnerProfileSettings";
-import { LearnerSecuritySettings } from "@/components/PageComponents/learner/settings/LearnerSecuritySettings";
+import { LearnerProfileSettings } from "@/components/PageComponents/student/settings/LearnerProfileSettings";
+import { LearnerSecuritySettings } from "@/components/PageComponents/student/settings/LearnerSecuritySettings";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { ShieldCogCorner, UserRoundCog } from "lucide-react";
 

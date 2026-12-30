@@ -2,7 +2,7 @@ import { TextInputField } from "@/components/PageComponents/auth/TextInputField"
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
+import { useSettingsStore } from "@/statemanagers/admin/SettingsStore";
 import { twoFactorAuthCodeSchema, type TwoFactorAuthCodeType } from "@/typesnschemas/schemas/AccountSchema";
 import { ShieldLock, XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";

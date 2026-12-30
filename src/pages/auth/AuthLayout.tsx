@@ -10,7 +10,7 @@ export const AuthLayout = () => {
 
   return (
     <>
-      <div className="grid lg:grid-cols-2 w-dvw h-dvh text-primary-foreground">
+      <div className="h-dvh grid lg:grid-cols-2 text-primary-foreground">
         <section
           className={`relative hidden lg:flex flex-col justify-center items-center space-y-4 bg-green-600 ${theme == "dark" ? "bg-[url('@/assets/noisepatterndark.svg')]" : "bg-[url('@/assets/noisepatternlight.svg')]"}`}
         >

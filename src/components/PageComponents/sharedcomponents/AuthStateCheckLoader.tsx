@@ -3,7 +3,7 @@ import { SpinnerCircle } from "@/components/ui/spinner";
 export const AuthStateCheckLoader = (props: { showText: boolean }) => {
   return (
     <>
-      <div className="h-dvh flex flex-col items-center justify-center text-primary">
+      <div className="flex flex-1 flex-col items-center justify-center text-primary">
         <SpinnerCircle className="size-6 md:size-8 lg:size-10" />
 
         {props.showText && (

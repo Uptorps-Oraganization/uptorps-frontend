@@ -4,7 +4,7 @@ import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { useLearnerWalletStore } from "@/statemanagers/learnerpagestore/LearnerWalletStore";
+import { useLearnerWalletStore } from "@/statemanagers/student/LearnerWalletStore";
 import { payoutSchema, type PayoutRequestType } from "@/typesnschemas/schemas/PayoutSchema";
 import { XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";

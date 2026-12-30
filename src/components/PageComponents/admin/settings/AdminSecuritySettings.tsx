@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
 import { SpinnerWheel } from "@/components/ui/spinner";
 import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
-import { useSettingsStore } from "@/statemanagers/adminpagestore/SettingsStore";
+import { useSettingsStore } from "@/statemanagers/admin/SettingsStore";
 import { accountPasswordSettingsSchema, type AccountPasswordSettingsType } from "@/typesnschemas/schemas/AccountSchema";
 import { ShieldOff } from "@animateicons/react/huge";
 import { zodResolver } from "@hookform/resolvers/zod";

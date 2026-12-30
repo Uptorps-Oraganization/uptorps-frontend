@@ -62,9 +62,9 @@ export const AdminActionLayout = () => {
           </header>
 
           <Outlet />
-
-          <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
         </SidebarInset>
+
+        <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
       </SidebarProvider>
     </AuthInterceptorProvider>
   );

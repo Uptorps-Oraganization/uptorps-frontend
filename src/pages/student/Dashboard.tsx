@@ -1,10 +1,10 @@
-import { PendingCourseCard } from "@/components/PageComponents/learner/courses/PendingCourseCard";
-import { RecentActivityCard } from "@/components/PageComponents/learner/dashboard/RecentActivityCard";
-import { ReferralNetworkCard } from "@/components/PageComponents/learner/dashboard/ReferralNetworkCard";
-import { PendingQuizCard } from "@/components/PageComponents/learner/quizzes/PendingQuizCard";
 import { BadgeLink } from "@/components/PageComponents/sharedcomponents/BadgeLink";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
+import { PendingCourseCard } from "@/components/PageComponents/student/courses/PendingCourseCard";
+import { RecentActivityCard } from "@/components/PageComponents/student/dashboard/RecentActivityCard";
+import { ReferralNetworkCard } from "@/components/PageComponents/student/dashboard/ReferralNetworkCard";
+import { PendingQuizCard } from "@/components/PageComponents/student/quizzes/PendingQuizCard";
 import { Separator } from "@/components/ui/separator";
 import { pendingQuizzes } from "@/lib/data";
 import { BrainIcon, CoinsIcon, GraduationCapIcon, UserGroupIcon, WalletIcon } from "@animateicons/react/lucide";

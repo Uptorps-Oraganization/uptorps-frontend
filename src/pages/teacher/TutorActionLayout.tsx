@@ -1,6 +1,6 @@
 import { NotificationSheet } from "@/components/PageComponents/sharedcomponents/NotificationSheet";
 import { PageAccountHeader } from "@/components/PageComponents/sharedcomponents/PageAccountHeader";
-import { TutorSideBar } from "@/components/PageComponents/tutor/TutorSideBar";
+import { TutorSideBar } from "@/components/PageComponents/teacher/TutorSideBar";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { tutorMenuOptions } from "@/lib/data";
@@ -47,9 +47,9 @@ export const TutorActionLayout = () => {
         </header>
 
         <Outlet />
-
-        <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
       </SidebarInset>
+
+      <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
     </SidebarProvider>
   );
 };

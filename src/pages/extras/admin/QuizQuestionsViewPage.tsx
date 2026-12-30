@@ -6,7 +6,7 @@ import { QuestionCreationDialog } from "@/components/PageComponents/admin/quizze
 import { QuestionDeleteDialog } from "@/components/PageComponents/admin/quizzes/quizquestiondialogs/QuestionDeleteDialog";
 import { QuestionEditDialog } from "@/components/PageComponents/admin/quizzes/quizquestiondialogs/QuestionEditDialog";
 import { Button } from "@/components/ui/button";
-import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
+import { useQuestionPageStore } from "@/statemanagers/admin/QuestionPageStore";
 import { CirclePlusIcon, RefreshCw } from "lucide-react";
 import { useParams } from "react-router";
 

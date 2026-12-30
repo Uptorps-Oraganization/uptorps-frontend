@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { formatAmountToTwoDecimalPlaces } from "@/lib/utils";
-import { usePayoutPendingStore } from "@/statemanagers/adminpagestore/PayoutStore";
+import { usePayoutPendingStore } from "@/statemanagers/admin/PayoutStore";
 import type { PayoutPendingTableRowType } from "@/typesnschemas/types/DataTypes";
 import { useIconHover } from "@animateicons/react";
 import { CancelSquareIcon, CheckmarkSquare01Icon } from "@animateicons/react/huge";

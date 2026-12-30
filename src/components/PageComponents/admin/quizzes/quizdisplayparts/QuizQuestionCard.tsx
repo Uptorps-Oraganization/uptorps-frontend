@@ -2,7 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useResponsiveScreen } from "@/hooks/useResponsiveScreen";
-import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
+import { useQuestionPageStore } from "@/statemanagers/admin/QuestionPageStore";
 import { SquarePenIcon, Trash2Icon } from "@animateicons/react/lucide";
 import { CirclePlusIcon } from "lucide-react";
 import { QuizQuestionAnswerCard } from "./QuizQuestionAnswerCard";

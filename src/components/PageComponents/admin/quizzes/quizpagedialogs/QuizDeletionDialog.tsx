@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
+import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
 

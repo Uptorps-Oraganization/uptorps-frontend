@@ -1,6 +1,6 @@
-import { LearnerSideBar } from "@/components/PageComponents/learner/LearnerSideBar";
 import { NotificationSheet } from "@/components/PageComponents/sharedcomponents/NotificationSheet";
 import { PageAccountHeader } from "@/components/PageComponents/sharedcomponents/PageAccountHeader";
+import { LearnerSideBar } from "@/components/PageComponents/student/LearnerSideBar";
 import { Separator } from "@/components/ui/separator";
 import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { userMenuOptions } from "@/lib/data";
@@ -47,9 +47,9 @@ export const LearnerActionLayout = () => {
         </header>
 
         <Outlet />
-
-        <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
       </SidebarInset>
+
+      <NotificationSheet isSheetOpen={isNotificationSheetOpen} setIsSheetOpen={setIsNotificationSheetOpen} />
     </SidebarProvider>
   );
 };

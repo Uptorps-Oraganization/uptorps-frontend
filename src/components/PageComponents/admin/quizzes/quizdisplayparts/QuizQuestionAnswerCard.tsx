@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useQuestionPageStore } from "@/statemanagers/adminpagestore/QuestionPageStore";
+import { useQuestionPageStore } from "@/statemanagers/admin/QuestionPageStore";
 import { SquarePenIcon, Trash2Icon } from "@animateicons/react/lucide";
 
 export const QuizQuestionAnswerCard = () => {

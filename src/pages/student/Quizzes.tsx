@@ -1,10 +1,10 @@
-import { AvailableQuizzesPanel } from "@/components/PageComponents/learner/quizzes/AvailableQuizzesPanel";
-import { RandomQuizDialog } from "@/components/PageComponents/learner/quizzes/dialogs/RandomQuizDialog";
-import { PendingQuizzesContainer } from "@/components/PageComponents/learner/quizzes/PendingQuizzesContainer";
-import { QuizzesResultDisplayCard } from "@/components/PageComponents/learner/quizzes/quizresultdisplaytable/QuizzesResultDisplayCard";
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
+import { AvailableQuizzesPanel } from "@/components/PageComponents/student/quizzes/AvailableQuizzesPanel";
+import { RandomQuizDialog } from "@/components/PageComponents/student/quizzes/dialogs/RandomQuizDialog";
+import { PendingQuizzesContainer } from "@/components/PageComponents/student/quizzes/PendingQuizzesContainer";
+import { QuizzesResultDisplayCard } from "@/components/PageComponents/student/quizzes/quizresultdisplaytable/QuizzesResultDisplayCard";
 import { Button } from "@/components/ui/button";
-import { useLearnerQuizStore } from "@/statemanagers/learnerpagestore/LearnerQuizStore";
+import { useLearnerQuizStore } from "@/statemanagers/student/LearnerQuizStore";
 import { useIconHover } from "@animateicons/react";
 import { BrainIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";

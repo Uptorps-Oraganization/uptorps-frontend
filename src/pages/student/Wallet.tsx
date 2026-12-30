@@ -1,9 +1,9 @@
 import { AccountTransactionDisplayCard } from "@/components/PageComponents/extras/admin/usertransactiontable/AccountTransactionDisplayCard";
-import { PayoutRequestDialog } from "@/components/PageComponents/learner/wallet/PayoutRequestDialog";
-import { PayoutDisplayCard } from "@/components/PageComponents/learner/wallet/pendingpayoutrequesttable/PayoutRequestDisplayCard";
 import { RevenueStatCard } from "@/components/PageComponents/sharedcomponents/RevenueStatCard";
+import { PayoutRequestDialog } from "@/components/PageComponents/student/wallet/PayoutRequestDialog";
+import { PayoutDisplayCard } from "@/components/PageComponents/student/wallet/pendingpayoutrequesttable/PayoutRequestDisplayCard";
 import { Button } from "@/components/ui/button";
-import { useLearnerWalletStore } from "@/statemanagers/learnerpagestore/LearnerWalletStore";
+import { useLearnerWalletStore } from "@/statemanagers/student/LearnerWalletStore";
 import { useIconHover } from "@animateicons/react";
 import { BanknoteArrowDownIcon, CoinsIcon, WalletIcon } from "@animateicons/react/lucide";
 

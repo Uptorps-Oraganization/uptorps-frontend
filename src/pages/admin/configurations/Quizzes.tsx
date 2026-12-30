@@ -10,7 +10,7 @@ import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCar
 import { StatsCardSkeleton } from "@/components/PageComponents/sharedcomponents/StatsCardSkeleton";
 import { Separator } from "@/components/ui/separator";
 import { QuizConfigDisplayProvider } from "@/contextproviders/QuizConfigDisplayProvider";
-import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
+import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
 import { CircleDotIcon, PlusIcon } from "@animateicons/react/lucide";
 import { useEffect } from "react";
 

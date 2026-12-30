@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { SpinnerWheel } from "@/components/ui/spinner";
-import { usePayoutPendingStore } from "@/statemanagers/adminpagestore/PayoutStore";
+import { usePayoutPendingStore } from "@/statemanagers/admin/PayoutStore";
 import { XIcon } from "@animateicons/react/lucide";
 import { useState } from "react";
 

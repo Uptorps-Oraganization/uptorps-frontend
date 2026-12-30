@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
-import { useAdminQuizStore } from "@/statemanagers/adminpagestore/AdminQuizStore";
+import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
 import { XIcon } from "@animateicons/react/lucide";
 
 export const QuizDetailDialog = () => {

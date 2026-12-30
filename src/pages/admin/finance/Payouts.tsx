@@ -4,7 +4,7 @@ import { PayoutManagementDisplay } from "@/components/PageComponents/admin/finan
 import { PayoutPendingApprovalDialog } from "@/components/PageComponents/admin/finance/payouts/payoutpending/dialogs/PayoutPendingApprovalDialog";
 import { PayoutPendingRejectDialog } from "@/components/PageComponents/admin/finance/payouts/payoutpending/dialogs/PayoutPendingRejectDialog";
 import { StatsCard } from "@/components/PageComponents/sharedcomponents/StatsCard";
-import { usePayoutApprovalStore, usePayoutPendingStore } from "@/statemanagers/adminpagestore/PayoutStore";
+import { usePayoutApprovalStore, usePayoutPendingStore } from "@/statemanagers/admin/PayoutStore";
 import { CircleDotIcon } from "@animateicons/react/lucide";
 
 export const AdminPayouts = () => {
