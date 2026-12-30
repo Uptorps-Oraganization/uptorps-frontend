@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Field, FieldGroup } from "@/components/ui/field";
 import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
+import { Settings02Icon } from "@animateicons/react/huge";
 import { XIcon } from "@animateicons/react/lucide";
 
 export const QuizDetailDialog = () => {
@@ -16,7 +17,10 @@ export const QuizDetailDialog = () => {
           </Button>
 
           <DialogHeader className="text-green-600!">
-            <DialogTitle>Quiz Details</DialogTitle>
+            <DialogTitle className="flex flex-row items-center gap-2">
+              <Settings02Icon size={14} /> Quiz Properties
+            </DialogTitle>
+
             <DialogDescription>Full details of the quiz configuration</DialogDescription>
           </DialogHeader>
 

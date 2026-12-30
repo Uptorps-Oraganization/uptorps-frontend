@@ -7,8 +7,9 @@ import { SpinnerWheel } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contextproviders/QuizConfigSelectionProvider";
 import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
 import { quizCreationSchema, type QuizCreationType } from "@/typesnschemas/schemas/QuizSchema";
-import { XIcon } from "@animateicons/react/lucide";
+import { PlusIcon, XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
+
 import { useState } from "react";
 import { useForm, type SubmitHandler } from "react-hook-form";
 import { QuizConfigSelection, QuizCostSelection, QuizTimingSelection } from "../../../sharedcomponents/QuizConfigSelection";
@@ -46,7 +47,9 @@ export const QuizCreationDialog = () => {
             </Button>
 
             <DialogHeader className="text-green-600!">
-              <DialogTitle>Create Quiz</DialogTitle>
+              <DialogTitle className="flex flex-row items-center gap-2">
+                <PlusIcon size={14} /> Create New Quiz
+              </DialogTitle>
               <DialogDescription>Setup a quiz that can be accessed by learners</DialogDescription>
             </DialogHeader>
 

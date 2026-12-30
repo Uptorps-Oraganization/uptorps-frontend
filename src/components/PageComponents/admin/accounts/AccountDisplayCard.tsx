@@ -12,7 +12,6 @@ const accountQueryChoiceOptions = [
   { label: "All Users", value: "allusers" },
   { label: "Students", value: "students" },
   { label: "Teachers", value: "teachers" },
-  { label: "Administrators", value: "administrators" },
 ];
 
 export const AccountDisplayCard = () => {
@@ -22,7 +21,7 @@ export const AccountDisplayCard = () => {
     <>
       <Card>
         <CardHeader>
-          <section className="flex flex-row justify-between items-center gap-1 md:gap-6 h-8">
+          <section className="flex flex-row justify-between items-center">
             <InputGroup className="w-full md:max-w-120">
               <InputGroupAddon align="inline-start">
                 <SearchIcon className="size-4 cursor-auto" />

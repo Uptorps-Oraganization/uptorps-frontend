@@ -7,6 +7,7 @@ import { SpinnerWheel } from "@/components/ui/spinner";
 import { QuizConfigSelectionProvider } from "@/contextproviders/QuizConfigSelectionProvider";
 import { useAdminQuizStore } from "@/statemanagers/admin/AdminQuizStore";
 import { quizCreationSchema, type QuizCreationType } from "@/typesnschemas/schemas/QuizSchema";
+import { Edit02Icon } from "@animateicons/react/huge";
 import { XIcon } from "@animateicons/react/lucide";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useState } from "react";
@@ -46,7 +47,10 @@ export const QuizEditDialog = () => {
             </Button>
 
             <DialogHeader className="text-green-600!">
-              <DialogTitle>Edit Quiz</DialogTitle>
+              <DialogTitle className="flex flex-row items-center gap-2">
+                <Edit02Icon size={14} /> Edit Quiz
+              </DialogTitle>
+
               <DialogDescription>Change quiz configurations</DialogDescription>
             </DialogHeader>
 
